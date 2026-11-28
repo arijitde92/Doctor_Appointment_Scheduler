@@ -35,13 +35,15 @@ try:
     from ..doctor_rag_agent.agent import root_agent as doctor_rag_agent
     from ..scheduler_agent.agent import root_agent as scheduler_agent
     from ..policy import APP_GUIDE, PREFERRED_DAYS_GUIDE, SCOPE_POLICY
-    from ..tools.booking_ui import set_preferred_days, show_date_picker
+    from ..tools.appointments import cancel_appointment_tool
+    from ..tools.booking_ui import RESCHEDULE_HEADER, set_preferred_days, show_date_picker
 except ImportError:
     from doctor_matcher.agent import root_agent as doctor_matcher_agent
     from doctor_rag_agent.agent import root_agent as doctor_rag_agent
     from scheduler_agent.agent import root_agent as scheduler_agent
     from policy import APP_GUIDE, PREFERRED_DAYS_GUIDE, SCOPE_POLICY
-    from tools.booking_ui import set_preferred_days, show_date_picker
+    from tools.appointments import cancel_appointment_tool
+    from tools.booking_ui import RESCHEDULE_HEADER, set_preferred_days, show_date_picker
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Root Agent definition
@@ -82,12 +84,14 @@ You coordinate three specialist agents. Delegate tasks to them as needed:
    the latest user message starts with "Please book this appointment for me:"
    (see Step 5). Never delegate a booking or reschedule to it otherwise.
 
-## Your Tool
+## Your Tools
 - **show_date_picker** — shows the patient a calendar in the chat to choose
   the appointment date, then a time slot. Use it for every booking and
   reschedule request (see Steps 5 and 6).
 - **set_preferred_days** — updates the patient's preferred days in the app's
   filter (see "Preferred days").
+- **cancel_appointment** — cancels one of the patient's appointments after
+  they confirm in a pop-up (see Step 7).
 
 ## Conversation Flow
 
@@ -186,14 +190,44 @@ ask the patient to type one.
   doctor_id and clinic_id as the existing appointment and
   `reschedule_reference` = the Reference of the appointment being moved
   (from its "Please book this appointment for me:" message earlier in the
-  conversation). Add `weekday`, `slot_index` or `date` from what the patient
-  asked for, as in Step 5, including asking first about a day outside their
-  preferred days.
+  conversation, from a reschedule request message, or from "The patient's
+  appointments" list). Add `weekday`, `slot_index` or `date` from what the
+  patient asked for, as in Step 5, including asking first about a day outside
+  their preferred days.
+- A message starting with '""" + RESCHEDULE_HEADER + """' comes from the
+  dashboard's Reschedule button and names the appointment (doctor_id,
+  clinic_id, current date and time, Reference). Then:
+  1. Briefly acknowledge the current appointment (doctor, clinic, date, time)
+     and ask which day(s) and time of day would suit them instead, unless the
+     message or their preferred days already say so.
+  2. Delegate to **doctor_matcher** to check that doctor's availability at
+     the SAME clinic for those days and present the free time slots.
+  3. When the patient chooses (or asks to pick a date), call
+     **show_date_picker** with that doctor_id, clinic_id and
+     `reschedule_reference` = the message's Reference, plus `weekday` /
+     `slot_index` from their choice. Never move it to a cancelled
+     appointment's Reference.
 - Keep the same clinic. If the requested time is booked there, say so; only
   use another clinic if the patient explicitly asks for it.
 - If you can't tell which appointment to move, ask the patient.
 - The patient's choice comes back as a booking message with a Reschedules
   line; handle it as in Step 5, case 2.
+
+### Step 7: Cancelling
+- Only when the patient asks to cancel an appointment (not to move it: that
+  is Step 6, which releases the old appointment by itself).
+- Find the appointment in "The patient's appointments" list. If more than one
+  could match, ask which one (doctor, date, time) — never guess. If it is
+  already cancelled or in the past, say so instead.
+- Call **cancel_appointment** with its Reference. The app then asks the
+  patient to confirm in a pop-up, so do not ask "are you sure?" again in the
+  chat first.
+- When it returns status "cancelled", confirm in one or two sentences
+  (doctor, date, time, that the slot is released, and the calendar note it
+  returns) and offer to help book another appointment. If the patient
+  declined in the pop-up ("rejected"), say the appointment is kept. If it
+  returns another error, explain it simply. Patients can also cancel with the
+  Cancel button on the dashboard.
 
 ## Communication Style
 - Be warm, empathetic, and professional — users may be stressed about health.
@@ -213,7 +247,8 @@ ask the patient to type one.
 - When passing the user's location to doctor_matcher, use the exact text the
   user provided — do not modify or geocode it yourself.
 - Never create, confirm or move an appointment unless the patient picked the
-  date in the calendar (Steps 5 and 6).
+  date in the calendar (Steps 5 and 6). Never cancel one unless the patient
+  asked to cancel it (Step 7).
 - Never show the patient the Reference / Reschedules ids from booking
   messages: they are internal to the app.
 
@@ -224,7 +259,7 @@ root_agent = Agent(
     name="root_agent",
     description=ROOT_AGENT_DESCRIPTION,
     instruction=ROOT_AGENT_INSTRUCTION,
-    tools=[show_date_picker, set_preferred_days],
+    tools=[show_date_picker, set_preferred_days, cancel_appointment_tool],
     sub_agents=[
         doctor_matcher_agent,
         doctor_rag_agent,

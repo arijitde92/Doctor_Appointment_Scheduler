@@ -174,6 +174,21 @@ export interface ConversationState {
    * set_preferred_days). Undefined until stated; all seven = any day.
    */
   preferredDays?: string[];
+  /**
+   * The assistant asked to cancel an appointment and ADK is waiting for the
+   * patient to confirm (an `adk_request_confirmation` call). The app shows a
+   * pop-up; the answer goes back as a function response to `callId`.
+   */
+  pendingConfirmation?: PendingConfirmation;
+}
+
+export interface PendingConfirmation {
+  /** Id of the `adk_request_confirmation` function call to answer. */
+  callId: string;
+  /** Tool that waits for the answer (only `cancel_appointment` today). */
+  toolName: string;
+  /** Appointment id the tool will act on. */
+  reference: string;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -212,6 +227,14 @@ export interface Appointment extends AppointmentDraft {
   status: AppointmentStatus;
   calendarLink?: string | null;
   createdAt: string;
+}
+
+/** What happened to the Google Calendar event when an appointment was cancelled. */
+export type CalendarStatus = "removed" | "not_found" | "failed" | "not_configured";
+
+export interface CancelResult {
+  appointment: Appointment;
+  calendarStatus: CalendarStatus;
 }
 
 export interface ConsultationSummary {

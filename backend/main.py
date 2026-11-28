@@ -57,7 +57,10 @@ Application API (/app-api, see backend/app_api)
     ``careconnect_app``) when INSTANCE_CONNECTION_NAME is set, otherwise a
     local SQLite file (.careconnect_app.db). Tables are created at startup.
     ConsultationLogPlugin (an ADK plugin) stores every message, agent reply and
-    tool call of each consultation.
+    tool call of each consultation. AppointmentContextPlugin adds the patient's
+    upcoming and recently cancelled appointments to the root agent's
+    instruction. POST /app-api/appointments/{id}/cancel cancels without any
+    agent (backend/app_api/cancellation.py).
 
 Run locally (from the repository root):
     uvicorn backend.main:app --port 8000
@@ -304,8 +307,12 @@ app = get_fast_api_app(
     web=False,  # API only — the React frontend is a separate Cloud Run service.
     trace_to_cloud=TRACE_TO_CLOUD,
     lifespan=lifespan,
-    # Stores every consultation turn in the application database.
-    extra_plugins=["backend.app_api.log_plugin.consultation_log_plugin"],
+    # Stores every consultation turn in the application database, and gives the
+    # root agent the patient's current appointments (incl. cancellations).
+    extra_plugins=[
+        "backend.app_api.log_plugin.consultation_log_plugin",
+        "backend.app_api.appointment_context.appointment_context_plugin",
+    ],
 )
 app.include_router(app_api_router)
 

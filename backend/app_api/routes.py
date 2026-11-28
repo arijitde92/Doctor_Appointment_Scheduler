@@ -18,13 +18,15 @@ from sqlalchemy import func, insert, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection
 
+from .cancellation import CancelError, cancel_appointment
 from .db import get_engine
-from .models import appointments, auth_sessions, consultation_messages, consultations, users
+from .models import appointment_events, appointments, auth_sessions, consultation_messages, consultations, users
 from .schemas import (
     AppointmentCreate,
     AppointmentOut,
     AppointmentUpdate,
     AuthResult,
+    CancelResult,
     ConsultationCreate,
     ConsultationOut,
     LoginRequest,
@@ -376,5 +378,29 @@ async def update_appointment(appointment_id: str, body: AppointmentUpdate, user_
             await conn.execute(update(appointments).where(appointments.c.id == appointment_id).values(**values))
     except IntegrityError:
         raise HTTPException(status.HTTP_409_CONFLICT, detail="That time slot has since been booked by someone else.")
+    if body.status == "cancelled" and row.status != "cancelled":
+        # The app only PATCHes "cancelled" for the old appointment of a reschedule
+        # (the scheduler has already moved its calendar event, so it isn't deleted).
+        # Patients cancel through POST /appointments/{id}/cancel.
+        await conn.execute(
+            insert(appointment_events).values(
+                appointment_id=appointment_id,
+                user_id=user_id,
+                kind="cancelled",
+                source="reschedule",
+                calendar_status=None,
+                created_at=values["updated_at"],
+            )
+        )
     row = (await conn.execute(select(appointments).where(appointments.c.id == appointment_id))).one()
     return _appointment_out(row)
+
+
+@router.post("/appointments/{appointment_id}/cancel", response_model=CancelResult, response_model_by_alias=True)
+async def cancel_appointment_(appointment_id: str, user_id: UserId) -> CancelResult:
+    """Cancel from the dashboard: frees the slot and deletes the Google Calendar event (no agent involved)."""
+    try:
+        outcome = await cancel_appointment(user_id, appointment_id, source="dashboard")
+    except CancelError as err:
+        raise HTTPException(err.status_code, detail=err.message)
+    return CancelResult(appointment=_appointment_out(outcome.appointment), calendar_status=outcome.calendar_status)

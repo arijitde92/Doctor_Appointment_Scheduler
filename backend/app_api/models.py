@@ -5,6 +5,7 @@ auth_sessions          one row per login (per-user, per-session)
 consultations          one row per chat consultation (= ADK session id)
 consultation_messages  the full conversation of each consultation
 appointments           appointments booked through the app
+appointment_events     what happened to an appointment after booking (cancellations)
 """
 
 from __future__ import annotations
@@ -122,4 +123,20 @@ appointments = Table(
     Column("updated_at", DateTime, nullable=False),
     Index("ix_appointments_user", "user_id", "appointment_date"),
     Index("ix_appointments_slot", "doctor_id", "clinic_id", "appointment_date"),
+)
+
+appointment_events = Table(
+    "appointment_events",
+    metadata,
+    Column("id", BigId, primary_key=True, autoincrement=True),
+    Column("appointment_id", String(36), ForeignKey("appointments.id", ondelete="CASCADE"), nullable=False),
+    Column("user_id", String(36), nullable=False),
+    # cancelled
+    Column("kind", String(16), nullable=False),
+    # dashboard | chat (patient cancelled) | reschedule (replaced by a new booking)
+    Column("source", String(16), nullable=False),
+    # removed | not_found | failed | not_configured; NULL when the calendar wasn't touched
+    Column("calendar_status", String(16), nullable=True),
+    Column("created_at", DateTime, nullable=False),
+    Index("ix_appointment_events_user", "user_id", "created_at"),
 )

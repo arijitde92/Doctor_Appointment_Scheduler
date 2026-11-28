@@ -53,6 +53,7 @@ Unlike a typical healthcare chatbot or doctor directory, this solution is action
 - Patient accounts (register / log in / log out) with per-user isolation of consultations and appointments
 - Calendar-based booking: pick a date on a month calendar, then a time slot in a pop-up; double-booking is prevented
 - A personal dashboard with an appointment calendar, consultation transcripts and one-click rebooking of a past doctor
+- Reschedule or cancel an upcoming appointment from the dashboard or by asking in the chat. Cancelling always asks for confirmation in a pop-up, then plain Python (no LLM) frees the slot, records the cancellation and deletes the Google Calendar event; the assistant is told about every cancellation
 
 ## User Interface
 
@@ -67,7 +68,7 @@ The patient-facing web app in [frontend/](frontend) is built with React, TypeScr
   - A 7-slot availability grid per doctor, clinic and day
   - Appointment cards that move from *requested* to *confirmed*, with an "Open in Google Calendar" link
 - **Calendar booking.** "Book at this clinic" opens a month calendar (next 60 days). Choosing a date opens a time-slot pop-up that combines the doctor's weekly schedule (fetched by the agent) with slots already booked through the app on that date. Dates and times are in the clinic's local time, and each slot also shows your own time when it differs. Confirming reserves the slot, then asks the scheduler agent to create the Google Calendar event in the clinic's time zone.
-- **Dashboard.** Appointments on a month calendar with the doctor's name, status colours, details (with the clinic's local time and yours), recent consultations with their full transcripts, and **Book again**, which opens a new consultation with that doctor already selected so you only choose the clinic, date and time.
+- **Dashboard.** Appointments on a month calendar with the doctor's name, status colours, details (with the clinic's local time and yours), recent consultations with their full transcripts, and **Book again**, which opens a new consultation with that doctor already selected so you only choose the clinic, date and time. Upcoming appointments also have **Reschedule** (opens a chat where the assistant finds other free slots with the same doctor and clinic) and **Cancel appointment** (confirmation pop-up, then the slot is released and the Google Calendar event removed).
 - **One-click actions.** "Patient reviews", availability checks and bookings all send ordinary chat messages to the root agent. The agents, tools and prompts are unchanged.
 - **Persistent consultations.** Sessions live in Cloud SQL, so reloading the page restores the full conversation and results. Every message, agent reply and tool call is also logged per user, per login session and per consultation.
 - **Secure logout.** Sessions are HttpOnly cookies revoked on the server at logout; signed-in pages and API responses are never cached, so the Back button can't show a signed-in page afterwards.

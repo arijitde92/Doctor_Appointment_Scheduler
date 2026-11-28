@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType }
 import { useLocation, useNavigate } from "react-router";
 
 import { useAuth } from "../auth/AuthContext";
+import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { ChatPanel, type RenderWidget } from "../components/ChatPanel";
 import { IntakePanel } from "../components/IntakePanel";
 import { ResultsPanel } from "../components/ResultsPanel";
@@ -16,7 +17,7 @@ import { SiteHeader } from "../components/layout/SiteHeader";
 import { Button } from "../components/ui";
 import { DAYS, SLOT_TIMES, type Day } from "../config/catalog";
 import { useConversation } from "../hooks/useConversation";
-import { createAppointment, updateAppointment } from "../lib/api";
+import { createAppointment, listAppointments, updateAppointment } from "../lib/api";
 import { weekdayName } from "../lib/calendar";
 import { toIsoDate } from "../lib/dates";
 import {
@@ -28,10 +29,11 @@ import {
   parsePreferredDays,
   preferredDaysSentence,
   rebookPrompt,
+  reschedulePrompt,
   stripDr,
 } from "../lib/prompts";
 import { clinicTimeZone } from "../lib/timezones";
-import type { DatePickerWidget, RebookRequest, User } from "../lib/types";
+import type { Appointment, DatePickerWidget, RebookRequest, User } from "../lib/types";
 
 type Tab = "intake" | "chat" | "results";
 
@@ -42,6 +44,8 @@ type BookingFlow =
 export interface ConsultNavState {
   /** Rebook a doctor from the dashboard. */
   rebook?: RebookRequest;
+  /** Reschedule this appointment (dashboard "Reschedule" button). */
+  reschedule?: Appointment;
   /** Start a new, empty consultation. */
   fresh?: boolean;
 }
@@ -54,7 +58,8 @@ export default function ConsultPage() {
 
 function Consultation({ user }: { user: User }) {
   useDocumentTitle("Consultation");
-  const { state, busy, restoring, send, reset, stop, seedDoctor, currentSessionId } = useConversation(user.id);
+  const { state, busy, restoring, send, sendConfirmation, reset, stop, seedDoctor, currentSessionId } =
+    useConversation(user.id);
   const [tab, setTab] = useState<Tab>("chat");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [flow, setFlow] = useState<BookingFlow | null>(null);
@@ -116,13 +121,25 @@ function Consultation({ user }: { user: User }) {
   const navState = location.state as ConsultNavState | null;
   const handledNav = useRef(false);
   useEffect(() => {
-    if (restoring || handledNav.current || !navState || (!navState.rebook && !navState.fresh)) return;
+    if (restoring || handledNav.current || !navState || (!navState.rebook && !navState.reschedule && !navState.fresh)) return;
     handledNav.current = true;
     // Drop the state so a refresh doesn't start another consultation.
     navigate(location.pathname, { replace: true, state: null });
     newConsultation();
-    const rebook = navState.rebook;
-    if (rebook) {
+    const { rebook, reschedule } = navState;
+    if (reschedule) {
+      // Seed the doctor AND clinic so the in-chat calendar can open for them straight away.
+      seedDoctor(
+        { id: reschedule.doctorId, name: reschedule.doctorName, specialization: reschedule.specialization ?? undefined },
+        {
+          id: reschedule.clinicId,
+          name: reschedule.clinicName,
+          address: reschedule.clinicAddress ?? "",
+          timeZone: reschedule.timeZone ?? undefined,
+        },
+      );
+      void send(reschedulePrompt(reschedule));
+    } else if (rebook) {
       seedDoctor({ id: rebook.doctorId, name: rebook.doctorName, specialization: rebook.specialization ?? undefined });
       void send(rebookPrompt({ id: rebook.doctorId, name: rebook.doctorName, specialization: rebook.specialization }));
     }
@@ -148,6 +165,29 @@ function Consultation({ user }: { user: User }) {
       }
     }
   }, [state.bookings]);
+
+  // ── The assistant asks to cancel an appointment: confirm in a pop-up ────
+  // ADK waits (adk_request_confirmation) until the patient answers; only
+  // "Yes, cancel" lets the cancel_appointment tool run.
+  const pending = state.pendingConfirmation;
+  const [confirmAppointment, setConfirmAppointment] = useState<Appointment | null | undefined>(undefined);
+  useEffect(() => {
+    setConfirmAppointment(undefined);
+    if (!pending) return;
+    let stale = false;
+    listAppointments()
+      .then((list) => !stale && setConfirmAppointment(list.find((a) => a.id === pending.reference) ?? null))
+      .catch(() => !stale && setConfirmAppointment(null));
+    return () => {
+      stale = true;
+    };
+  }, [pending]);
+
+  const answerConfirmation = (confirmed: boolean) => {
+    if (!pending) return;
+    setTab("chat");
+    void sendConfirmation(pending.callId, confirmed);
+  };
 
   // ── Booking flow: calendar -> time slot pop-up -> booking request ────────
   async function confirmBooking(target: BookingTarget, date: Date, slotIndex: number, rescheduleOf?: string) {
@@ -313,6 +353,14 @@ function Consultation({ user }: { user: User }) {
             <IntakePanel busy={busy} onSubmit={ask} defaultLocation={user.address} days={days} onDaysChange={setDays} />
           </div>
         </div>
+      )}
+
+      {pending && !busy && (
+        <CancelAppointmentDialog
+          appointment={confirmAppointment}
+          onConfirm={() => answerConfirmation(true)}
+          onKeep={() => answerConfirmation(false)}
+        />
       )}
 
       {flow?.step === "date" && (

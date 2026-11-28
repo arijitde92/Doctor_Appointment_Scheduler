@@ -32,6 +32,7 @@ const SUMMARY_STEPS: Array<{ phrase: string; matches: (name: string) => boolean 
   { phrase: "read patient reviews", matches: (n) => n === "query_doctor_reviews" },
   { phrase: "updated your preferred days", matches: (n) => n === "set_preferred_days" },
   { phrase: "opened the calendar", matches: (n) => n === "show_date_picker" },
+  { phrase: "asked you to confirm the cancellation", matches: (n) => n === "cancel_appointment" },
   { phrase: "updated your Google Calendar", matches: (n) => n.startsWith("COMPOSIO_") || n.startsWith("GOOGLECALENDAR_") },
 ];
 
@@ -78,6 +79,8 @@ export function describeToolCall(name: string, args: Record<string, unknown> = {
       return { label: "Opening the calendar" };
     case "set_preferred_days":
       return { label: "Updating your preferred days" };
+    case "cancel_appointment":
+      return { label: "Cancelling the appointment", source: "CareConnect" };
     case "COMPOSIO_SEARCH_TOOLS":
       return { label: "Preparing Google Calendar", source: "Google Calendar" };
     case "COMPOSIO_MULTI_EXECUTE_TOOL": {

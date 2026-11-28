@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
 import { conversationReducer, initialConversation } from "../lib/adkEvents";
-import { ApiError, createSession, getSession, streamChat } from "../lib/api";
-import type { Doctor } from "../lib/types";
+import { ApiError, createSession, getSession, streamChat, type ConfirmationAnswer } from "../lib/api";
+import type { Clinic, Doctor } from "../lib/types";
 
 /** The open consultation is remembered per signed-in user (cleared on logout). */
 const sessionKey = (userId: string) => `careconnect.sessionId.${userId}`;
@@ -78,20 +78,25 @@ export function useConversation(userId: string) {
     return session.id;
   }, [key]);
 
-  const send = useCallback(
-    async (rawText: string) => {
-      const text = rawText.trim();
-      if (!text || busyRef.current) return;
+  /** Run one agent turn: a text message, or the answer to a confirmation pop-up. */
+  const run = useCallback(
+    async (input: { message: string } | { confirmation: ConfirmationAnswer }) => {
+      if (busyRef.current) return;
       setBusyBoth(true);
-      dispatch({ type: "userMessage", id: newId(), text });
+      if ("message" in input) {
+        dispatch({ type: "userMessage", id: newId(), text: input.message });
+      } else {
+        const { functionCallId, confirmed } = input.confirmation;
+        dispatch({ type: "confirmationAnswer", id: newId(), callId: functionCallId, confirmed });
+      }
       const controller = new AbortController();
       abortRef.current = controller;
 
-      const run = async (retryOnMissingSession: boolean): Promise<void> => {
+      const attempt = async (retryOnMissingSession: boolean): Promise<void> => {
         const sessionId = await ensureSession();
         try {
           await streamChat(
-            { sessionId, message: text },
+            { sessionId, ...input },
             {
               onEvent: (event) => dispatch({ type: "event", event }),
               onError: (message) => {
@@ -102,17 +107,18 @@ export function useConversation(userId: string) {
             controller.signal,
           );
         } catch (err) {
-          if (retryOnMissingSession && err instanceof ApiError && err.status === 404) {
+          // A confirmation belongs to its session: never replay it in a new one.
+          if (retryOnMissingSession && "message" in input && err instanceof ApiError && err.status === 404) {
             sessionIdRef.current = null;
             storageSet(key, null);
-            return run(false);
+            return attempt(false);
           }
           throw err;
         }
       };
 
       try {
-        await run(true);
+        await attempt(true);
         dispatch({ type: "streamEnd" });
       } catch (err) {
         if (controller.signal.aborted) return;
@@ -132,6 +138,20 @@ export function useConversation(userId: string) {
     [ensureSession, key],
   );
 
+  const send = useCallback(
+    async (rawText: string) => {
+      const text = rawText.trim();
+      if (text) await run({ message: text });
+    },
+    [run],
+  );
+
+  /** Answer the assistant's pending confirmation (e.g. "cancel this appointment?"). */
+  const sendConfirmation = useCallback(
+    (functionCallId: string, confirmed: boolean) => run({ confirmation: { functionCallId, confirmed } }),
+    [run],
+  );
+
   const reset = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -148,12 +168,12 @@ export function useConversation(userId: string) {
     dispatch({ type: "streamEnd" });
   }, []);
 
-  const seedDoctor = useCallback((doctor: Pick<Doctor, "id" | "name" | "specialization">) => {
-    dispatch({ type: "seedDoctor", doctor });
+  const seedDoctor = useCallback((doctor: Pick<Doctor, "id" | "name" | "specialization">, clinic?: Clinic) => {
+    dispatch({ type: "seedDoctor", doctor, clinic });
   }, []);
 
   /** Current consultation id (null before the first message). */
   const currentSessionId = useCallback(() => sessionIdRef.current, []);
 
-  return { state, busy, restoring, send, reset, stop, seedDoctor, currentSessionId };
+  return { state, busy, restoring, send, sendConfirmation, reset, stop, seedDoctor, currentSessionId };
 }

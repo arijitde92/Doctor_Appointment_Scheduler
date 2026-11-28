@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CalendarClock,
   CalendarDays,
+  CalendarX2,
   CheckCircle2,
   CircleAlert,
   Clock,
@@ -16,11 +17,13 @@ import {
   Plus,
   Repeat2,
   Stethoscope,
+  X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { useAuth } from "../auth/AuthContext";
+import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { Markdown } from "../components/Markdown";
 import { Modal } from "../components/Modal";
 import { MonthCalendar } from "../components/MonthCalendar";
@@ -28,11 +31,11 @@ import { PageShell } from "../components/layout/PageShell";
 import { Button, Card, SectionTitle } from "../components/ui";
 import { agentName } from "../config/catalog";
 import { summarizeSteps } from "../lib/activities";
-import { consultationMessages, listAppointments, listConsultations } from "../lib/api";
+import { ApiError, cancelAppointment, consultationMessages, listAppointments, listConsultations } from "../lib/api";
 import { formatLongDate, parseIsoDate, startOfDay } from "../lib/calendar";
 import { displayMessage } from "../lib/prompts";
 import { isValidTimeZone, todayInZone, zoneCity, zonedInstant, zoneLabel } from "../lib/timezones";
-import type { Appointment, AppointmentStatus, ConsultationSummary, LogMessage } from "../lib/types";
+import type { Appointment, AppointmentStatus, CalendarStatus, ConsultationSummary, LogMessage } from "../lib/types";
 import type { ConsultNavState } from "./ConsultPage";
 
 const STATUS_STYLE: Record<AppointmentStatus, { label: string; chip: string; badge: string }> = {
@@ -46,6 +49,17 @@ const PAST_CHIP = "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-2
 /** Past at the clinic: compare with "today" in the appointment's own time zone. */
 const isPast = (a: Appointment, today: Date) =>
   parseIsoDate(a.appointmentDate) < (isValidTimeZone(a.timeZone) ? todayInZone(a.timeZone) : today);
+
+/** Upcoming and still active: can be rescheduled or cancelled. */
+const isChangeable = (a: Appointment, today: Date) =>
+  !isPast(a, today) && (a.status === "confirmed" || a.status === "pending");
+
+const CALENDAR_NOTICE: Record<CalendarStatus, string> = {
+  removed: "It has been removed from your Google Calendar.",
+  not_found: "There was no Google Calendar event left to remove.",
+  failed: "We couldn't remove it from your Google Calendar. Please delete the event there yourself.",
+  not_configured: "Please remove it from your Google Calendar if you added it there.",
+};
 
 /** "10:00 AM (Paris)" when the appointment's time zone is known. */
 function timeWithZone(a: Appointment) {
@@ -73,6 +87,10 @@ export default function DashboardPage() {
   const [selectedDay, setSelectedDay] = useState<Date | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [transcript, setTranscript] = useState<ConsultationSummary | null>(null);
+  const [cancelling, setCancelling] = useState<Appointment | null>(null);
+  const [cancelBusy, setCancelBusy] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ title: string; detail: string; warn: boolean } | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -120,6 +138,40 @@ export default function DashboardPage() {
     navigate("/consult", { state });
   }
 
+  function reschedule(a: Appointment) {
+    const state: ConsultNavState = { reschedule: a };
+    navigate("/consult", { state });
+  }
+
+  function askCancel(a: Appointment) {
+    setCancelError(null);
+    setCancelling(a);
+  }
+
+  async function confirmCancel() {
+    if (!cancelling) return;
+    setCancelBusy(true);
+    setCancelError(null);
+    try {
+      const result = await cancelAppointment(cancelling.id);
+      setCancelling(null);
+      setSelectedId(null);
+      setNotice({
+        title: `Your appointment with Dr. ${result.appointment.doctorName} on ${formatLongDate(parseIsoDate(result.appointment.appointmentDate))} is cancelled.`,
+        detail: `The time slot has been released. ${CALENDAR_NOTICE[result.calendarStatus]}`,
+        warn: result.calendarStatus === "failed",
+      });
+      setAppointments((list) => list?.map((a) => (a.id === result.appointment.id ? result.appointment : a)) ?? list);
+    } catch (err) {
+      setCancelError(
+        err instanceof ApiError && err.status !== 502 ? err.message : "We couldn't cancel the appointment. Please try again.",
+      );
+      if (err instanceof ApiError && err.status === 409) void load(); // it changed meanwhile
+    } finally {
+      setCancelBusy(false);
+    }
+  }
+
   function select(a: Appointment) {
     setSelectedId(a.id);
     setSelectedDay(parseIsoDate(a.appointmentDate));
@@ -153,6 +205,27 @@ export default function DashboardPage() {
           <Stat icon={History} label="Past visits" value={past.length} tone="bg-sky-50 text-sky-700" />
           <Stat icon={Stethoscope} label="Doctors seen" value={doctorsSeen} tone="bg-violet-50 text-violet-700" />
         </div>
+
+        {notice && (
+          <div
+            role="status"
+            className={clsx(
+              "mt-6 flex items-start justify-between gap-3 rounded-2xl px-4 py-3 text-sm ring-1",
+              notice.warn ? "bg-amber-50 text-amber-900 ring-amber-200" : "bg-emerald-50 text-emerald-900 ring-emerald-200",
+            )}
+          >
+            <span className="flex items-start gap-2">
+              <CalendarX2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <span>
+                <span className="block font-semibold">{notice.title}</span>
+                {notice.detail}
+              </span>
+            </span>
+            <button type="button" onClick={() => setNotice(null)} className="rounded-lg p-1 opacity-70 hover:opacity-100" aria-label="Dismiss">
+              <X className="size-4" aria-hidden />
+            </button>
+          </div>
+        )}
 
         {error && (
           <div role="alert" className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-800 ring-1 ring-rose-200">
@@ -270,7 +343,14 @@ export default function DashboardPage() {
           {/* Side panel */}
           <div className="flex flex-col gap-6">
             {selected ? (
-              <AppointmentDetails a={selected} today={today} onRebook={() => rebook(selected)} onClose={() => setSelectedId(null)} />
+              <AppointmentDetails
+                a={selected}
+                today={today}
+                onRebook={() => rebook(selected)}
+                onReschedule={() => reschedule(selected)}
+                onCancel={() => askCancel(selected)}
+                onClose={() => setSelectedId(null)}
+              />
             ) : selectedDay && dayAppointments.length > 1 ? (
               <Card className="p-5">
                 <SectionTitle>{formatLongDate(selectedDay)}</SectionTitle>
@@ -337,6 +417,15 @@ export default function DashboardPage() {
       </div>
 
       {transcript && <TranscriptDialog consultation={transcript} onClose={() => setTranscript(null)} />}
+      {cancelling && (
+        <CancelAppointmentDialog
+          appointment={cancelling}
+          busy={cancelBusy}
+          error={cancelError}
+          onConfirm={() => void confirmCancel()}
+          onKeep={() => setCancelling(null)}
+        />
+      )}
     </PageShell>
   );
 }
@@ -445,7 +534,21 @@ function EmptyUpcoming({ hasPast }: { hasPast: boolean }) {
   );
 }
 
-function AppointmentDetails({ a, today, onRebook, onClose }: { a: Appointment; today: Date; onRebook: () => void; onClose: () => void }) {
+function AppointmentDetails({
+  a,
+  today,
+  onRebook,
+  onReschedule,
+  onCancel,
+  onClose,
+}: {
+  a: Appointment;
+  today: Date;
+  onRebook: () => void;
+  onReschedule: () => void;
+  onCancel: () => void;
+  onClose: () => void;
+}) {
   const date = parseIsoDate(a.appointmentDate);
   const pastVisit = isPast(a, today);
   const zone = isValidTimeZone(a.timeZone) ? a.timeZone : undefined;
@@ -505,7 +608,19 @@ function AppointmentDetails({ a, today, onRebook, onClose }: { a: Appointment; t
           </a>
         )}
       </dl>
-      <div className="flex gap-2 border-t border-slate-100 p-4">
+      {isChangeable(a, today) && (
+        <div className="flex gap-2 border-t border-slate-100 px-4 pt-4">
+          <Button variant="subtle" className="flex-1" onClick={onReschedule}>
+            <CalendarClock className="size-4" aria-hidden />
+            Reschedule
+          </Button>
+          <Button variant="dangerOutline" className="flex-1" onClick={onCancel}>
+            <CalendarX2 className="size-4" aria-hidden />
+            Cancel appointment
+          </Button>
+        </div>
+      )}
+      <div className={clsx("flex gap-2 p-4", !isChangeable(a, today) && "border-t border-slate-100")}>
         <Button variant="secondary" onClick={onClose}>
           Close
         </Button>

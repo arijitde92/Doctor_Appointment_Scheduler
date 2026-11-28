@@ -32,6 +32,16 @@ def password_problems(password: str) -> list[str]:
     return problems
 
 
+def clinic_today(time_zone: str | None) -> date:
+    """Today's date at the clinic (server date when the zone is unknown)."""
+    if time_zone:
+        try:
+            return datetime.now(ZoneInfo(time_zone)).date()
+        except (ZoneInfoNotFoundError, ValueError):
+            pass
+    return date.today()
+
+
 class ApiModel(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True, str_strip_whitespace=True)
 
@@ -182,8 +192,7 @@ class AppointmentCreate(ApiModel):
     def _future(self) -> "AppointmentCreate":
         # "Today" at the clinic, so a booking isn't rejected (or allowed) just
         # because the server runs in UTC.
-        today = datetime.now(ZoneInfo(self.time_zone)).date() if self.time_zone else date.today()
-        if self.appointment_date < today:
+        if self.appointment_date < clinic_today(self.time_zone):
             raise ValueError("Appointments can't be booked in the past.")
         return self
 
@@ -210,3 +219,12 @@ class AppointmentOut(ApiModel):
     status: AppointmentStatus
     calendar_link: str | None
     created_at: datetime
+
+
+CalendarStatus = Literal["removed", "not_found", "failed", "not_configured"]
+
+
+class CancelResult(ApiModel):
+    appointment: AppointmentOut
+    # What happened to the Google Calendar event.
+    calendar_status: CalendarStatus
