@@ -6,7 +6,7 @@
  * doctor_matcher tools need (doctor_id, clinic_id).
  */
 import { DAYS, type Day } from "../config/catalog";
-import type { BookingDetails, Clinic, Doctor } from "./types";
+import type { Appointment, BookingDetails, Clinic, Doctor } from "./types";
 
 export interface IntakeInput {
   specialization: string;
@@ -114,16 +114,48 @@ export function bookingPrompt(details: BookingDetails): string {
   return lines.join("\n");
 }
 
+// Keep in sync with RESCHEDULE_HEADER in agents/tools/booking_ui/booking_message.py.
+export const RESCHEDULE_HEADER = "I'd like to reschedule this appointment:";
+
+/**
+ * Sent by the dashboard's "Reschedule" button. Gives the assistant everything
+ * it needs (doctor_id, clinic_id, current slot, Reference) to look for other
+ * slots with the same doctor at the same clinic and then open the date picker.
+ */
+export function reschedulePrompt(
+  a: Pick<
+    Appointment,
+    "id" | "doctorId" | "doctorName" | "specialization" | "clinicId" | "clinicName" | "clinicAddress" | "appointmentDate" | "startTime" | "timeZone"
+  >,
+): string {
+  const lines = [
+    RESCHEDULE_HEADER,
+    `- Doctor: Dr. ${stripDr(a.doctorName)} (doctor_id ${a.doctorId})`,
+    a.specialization ? `- Specialization: ${a.specialization}` : "",
+    `- Clinic: ${a.clinicName} (clinic_id ${a.clinicId})`,
+    a.clinicAddress ? `- Address: ${a.clinicAddress}` : "",
+    `- Current date: ${a.appointmentDate}`,
+    `- Current time: ${a.startTime}${a.timeZone ? ` (${a.timeZone})` : ""}`,
+    `- Reference: ${a.id}`,
+    "Please help me find another date and time with the same doctor at the same clinic.",
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
+/** Chat bubbles for the patient's answer to the cancel pop-up. */
+export const CANCEL_CONFIRMED_TEXT = "Yes, cancel this appointment.";
+export const CANCEL_DECLINED_TEXT = "No, keep this appointment.";
+
 /** Booking-message fields the app and agents use internally; never shown to the patient. */
 const INTERNAL_BOOKING_LABELS = ["reference", "reschedules"];
 
 /**
- * A user message as the patient should see it: booking messages lose their
- * internal Reference / Reschedules lines (appointment ids the scheduler needs).
- * Every other message is returned unchanged.
+ * A user message as the patient should see it: booking and reschedule
+ * messages lose their internal Reference / Reschedules lines (appointment ids
+ * the agents need). Every other message is returned unchanged.
  */
 export function displayMessage(text: string): string {
-  if (!text.startsWith(BOOKING_HEADER)) return text;
+  if (!text.startsWith(BOOKING_HEADER) && !text.startsWith(RESCHEDULE_HEADER)) return text;
   return text
     .split("\n")
     .filter((line) => {

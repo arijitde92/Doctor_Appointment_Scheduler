@@ -7,7 +7,13 @@
  */
 import { CALENDAR_WRITE_SLUGS, calendarSlugs, describeToolCall } from "./activities";
 import { DAYS } from "../config/catalog";
-import { normalizeDays, parseBookingPrompt, parsePreferredDays } from "./prompts";
+import {
+  CANCEL_CONFIRMED_TEXT,
+  CANCEL_DECLINED_TEXT,
+  normalizeDays,
+  parseBookingPrompt,
+  parsePreferredDays,
+} from "./prompts";
 import {
   matchClinicForRoute,
   mcpPayload,
@@ -18,7 +24,22 @@ import {
   parseFindDoctors,
   parseRoute,
 } from "./results";
-import type { Activity, AdkEvent, Clinic, ConversationState, DatePickerWidget, Doctor, Reply, Turn } from "./types";
+import type {
+  Activity,
+  AdkEvent,
+  Clinic,
+  ConversationState,
+  DatePickerWidget,
+  Doctor,
+  PendingConfirmation,
+  Reply,
+  Turn,
+} from "./types";
+
+/** ADK's tool-confirmation request (human in the loop). */
+export const CONFIRMATION_CALL = "adk_request_confirmation";
+/** Root-agent tools whose confirmation the app asks for in a pop-up. */
+const CONFIRMABLE_TOOLS = ["cancel_appointment"];
 
 export type ConversationAction =
   | { type: "reset" }
@@ -27,8 +48,10 @@ export type ConversationAction =
   | { type: "streamError"; message: string }
   | { type: "streamEnd" }
   | { type: "hydrate"; events: AdkEvent[] }
-  /** Pre-select a doctor (rebooking from the dashboard). */
-  | { type: "seedDoctor"; doctor: Pick<Doctor, "id" | "name" | "specialization"> };
+  /** The patient answered a tool-confirmation pop-up. */
+  | { type: "confirmationAnswer"; id: string; callId: string; confirmed: boolean }
+  /** Pre-select a doctor (rebooking / rescheduling from the dashboard), optionally at a clinic. */
+  | { type: "seedDoctor"; doctor: Pick<Doctor, "id" | "name" | "specialization">; clinic?: Clinic };
 
 export const initialConversation: ConversationState = {
   turns: [],
@@ -63,15 +86,26 @@ export function conversationReducer(state: ConversationState, action: Conversati
       return updateLastTurn(state, (turn) => finalizeTurn(turn));
     case "hydrate":
       return hydrate(action.events);
+    case "confirmationAnswer":
+      return answerConfirmation(state, action.id, action.confirmed);
     case "seedDoctor": {
       const { id, name, specialization } = action.doctor;
       const existing = state.doctors[id];
+      const clinic = action.clinic;
+      const clinicIds = existing?.clinicIds ?? [];
       return {
         ...state,
         doctors: {
           ...state.doctors,
-          [id]: { ...existing, id, name, specialization: specialization ?? existing?.specialization, clinicIds: existing?.clinicIds ?? [] },
+          [id]: {
+            ...existing,
+            id,
+            name,
+            specialization: specialization ?? existing?.specialization,
+            clinicIds: clinic && !clinicIds.includes(clinic.id) ? [...clinicIds, clinic.id] : clinicIds,
+          },
         },
+        clinics: clinic ? { ...state.clinics, [clinic.id]: { ...state.clinics[clinic.id], ...clinic } } : state.clinics,
         selectedDoctorId: id,
         resultsVersion: state.resultsVersion + 1,
       };
@@ -88,6 +122,13 @@ export function hydrate(events: AdkEvent[]): ConversationState {
       if (text) {
         state = updateLastTurn(state, finalizeTurn);
         state = startTurn(state, event.id ?? nextId("turn"), text);
+      }
+      for (const part of event.content?.parts ?? []) {
+        const fr = part.functionResponse;
+        if (fr?.name === CONFIRMATION_CALL && fr.id) {
+          state = updateLastTurn(state, finalizeTurn);
+          state = answerConfirmation(state, event.id ?? nextId("turn"), confirmedIn(fr.response));
+        }
       }
       continue;
     }
@@ -109,12 +150,44 @@ function startTurn(state: ConversationState, id: string, text: string): Conversa
   return {
     ...state,
     preferredDays: days ?? state.preferredDays,
+    // A new message abandons any confirmation the assistant was waiting for.
+    pendingConfirmation: undefined,
     turns: [...state.turns, turn],
     bookings: booking
       ? [{ id, details: booking, status: "pending", appointmentId: booking.reference }, ...state.bookings]
       : state.bookings,
     resultsVersion: booking ? state.resultsVersion + 1 : state.resultsVersion,
   };
+}
+
+/** The patient answered a confirmation pop-up: a new turn showing their choice. */
+function answerConfirmation(state: ConversationState, id: string, confirmed: boolean): ConversationState {
+  return startTurn(state, id, confirmed ? CANCEL_CONFIRMED_TEXT : CANCEL_DECLINED_TEXT);
+}
+
+/** `confirmed` from an `adk_request_confirmation` response ({confirmed} or {response: {confirmed}}). */
+function confirmedIn(response: unknown): boolean {
+  if (!response || typeof response !== "object") return false;
+  const r = response as Record<string, unknown>;
+  if (typeof r.confirmed === "boolean") return r.confirmed;
+  return r.response !== undefined ? confirmedIn(typeof r.response === "string" ? safeJson(r.response) : r.response) : false;
+}
+
+function safeJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+/** A pop-up to show for an `adk_request_confirmation` call, or null for tools the app doesn't confirm. */
+function confirmationRequest(callId: string, args: Record<string, unknown>): PendingConfirmation | null {
+  const original = args.originalFunctionCall as { name?: unknown; args?: Record<string, unknown> } | undefined;
+  const toolName = typeof original?.name === "string" ? original.name : "";
+  const reference = typeof original?.args?.reference === "string" ? original.args.reference.trim() : "";
+  if (!CONFIRMABLE_TOOLS.includes(toolName) || !reference) return null;
+  return { callId, toolName, reference };
 }
 
 function finalizeTurn(turn: Turn): Turn {
@@ -184,6 +257,13 @@ export function applyEvent(input: ConversationState, event: AdkEvent): Conversat
   if (event.partial) return state;
 
   for (const part of parts) {
+    if (part.functionCall?.name === CONFIRMATION_CALL) {
+      // Not an activity: the app asks the patient in a pop-up.
+      const call = part.functionCall;
+      const request = call.id ? confirmationRequest(call.id, (call.args ?? {}) as Record<string, unknown>) : null;
+      if (request) state = { ...state, pendingConfirmation: request };
+      continue;
+    }
     if (part.functionCall) {
       const call = part.functionCall;
       const id = call.id ?? nextId("call");
@@ -220,6 +300,11 @@ export function applyEvent(input: ConversationState, event: AdkEvent): Conversat
   return state;
 }
 
+function awaitingConfirmation(response: unknown): boolean {
+  const error = (response as Record<string, unknown> | null)?.error;
+  return typeof error === "string" && error.includes("requires confirmation");
+}
+
 function responseFailed(response: unknown): boolean {
   if (!response || typeof response !== "object") return false;
   const r = response as Record<string, unknown>;
@@ -233,7 +318,8 @@ function applyFunctionResponse(
 ): ConversationState {
   const call = fr.id ? state.pendingCalls[fr.id] : undefined;
   const args = call?.args ?? {};
-  const failed = responseFailed(fr.response);
+  // ADK's placeholder result while a tool waits for the patient's confirmation is not a failure.
+  const failed = responseFailed(fr.response) && !awaitingConfirmation(fr.response);
 
   // Mark the activity complete.
   state = updateLastTurn(state, (turn) => {

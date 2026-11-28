@@ -3,7 +3,16 @@
  * carry no user id; the BFF derives it from the cookie.
  */
 import { readSseStream } from "./sse";
-import type { AdkEvent, AdkSession, Appointment, AppointmentDraft, ConsultationSummary, LogMessage, User } from "./types";
+import type {
+  AdkEvent,
+  AdkSession,
+  Appointment,
+  AppointmentDraft,
+  CancelResult,
+  ConsultationSummary,
+  LogMessage,
+  User,
+} from "./types";
 import type { RegistrationForm } from "./validation";
 
 export class ApiError extends Error {
@@ -146,6 +155,11 @@ export function updateAppointment(
   return request<Appointment>(`/api/appointments/${encodeURIComponent(id)}`, { method: "PATCH", body: json(update) });
 }
 
+/** Cancel an appointment (no agent involved): frees the slot and removes the Google Calendar event. */
+export function cancelAppointment(id: string): Promise<CancelResult> {
+  return request<CancelResult>(`/api/appointments/${encodeURIComponent(id)}/cancel`, { method: "POST" });
+}
+
 export function bookedSlots(doctorId: number, clinicId: number, date: string): Promise<number[]> {
   const qs = new URLSearchParams({ doctorId: String(doctorId), clinicId: String(clinicId), date });
   return request<number[]>(`/api/appointments/booked-slots?${qs}`);
@@ -158,9 +172,18 @@ export interface StreamHandlers {
   onError: (message: string) => void;
 }
 
-/** Send a message and stream ADK events back (POST /api/chat -> /run_sse). */
+/** The patient's answer to an `adk_request_confirmation` call (e.g. the cancel pop-up). */
+export interface ConfirmationAnswer {
+  functionCallId: string;
+  confirmed: boolean;
+}
+
+/**
+ * Send a message — or the answer to a tool confirmation — and stream ADK
+ * events back (POST /api/chat -> /run_sse).
+ */
 export async function streamChat(
-  params: { sessionId: string; message: string },
+  params: { sessionId: string; message: string } | { sessionId: string; confirmation: ConfirmationAnswer },
   handlers: StreamHandlers,
   signal?: AbortSignal,
 ): Promise<void> {

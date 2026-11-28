@@ -2,7 +2,7 @@
 import clsx from "clsx";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "subtle";
+type Variant = "primary" | "secondary" | "ghost" | "subtle" | "danger" | "dangerOutline";
 type Size = "sm" | "md";
 
 export function Button({
@@ -24,6 +24,8 @@ export function Button({
           "border border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800",
         variant === "ghost" && "text-slate-600 hover:bg-slate-100 hover:text-ink",
         variant === "subtle" && "bg-brand-50 text-brand-800 hover:bg-brand-100",
+        variant === "danger" && "bg-rose-600 text-white shadow-sm hover:bg-rose-700 active:bg-rose-800",
+        variant === "dangerOutline" && "border border-rose-200 bg-white text-rose-700 hover:border-rose-300 hover:bg-rose-50",
         className,
       )}
     >

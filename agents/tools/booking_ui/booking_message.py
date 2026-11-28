@@ -33,6 +33,10 @@ import re
 from typing import Any
 
 BOOKING_HEADER = "Please book this appointment for me:"
+# First line of the message the dashboard's "Reschedule" button sends (built by
+# reschedulePrompt in frontend/src/lib/prompts.ts). It only starts a
+# conversation about a new date; it is never a booking the scheduler acts on.
+RESCHEDULE_HEADER = "I'd like to reschedule this appointment:"
 
 # (key, label) in the order the frontend writes them. Keep in sync with
 # BOOKING_FIELDS in frontend/src/lib/prompts.ts.

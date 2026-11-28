@@ -15,13 +15,16 @@
  *
  *        POST /api/sessions                      -> start a consultation (ADK session)
  *        GET  /api/sessions/:sessionId           -> fetch a consultation (history)
- *        POST /api/chat                          -> stream an agent run (SSE)
+ *        POST /api/chat                          -> stream an agent run (SSE); the body is a
+ *                                                   message, or the patient's answer to a
+ *                                                   tool confirmation (cancel pop-up)
  *
  *        GET  /api/consultations                 -> past consultations
  *        GET  /api/consultations/:id/messages    -> stored transcript
  *        GET  /api/appointments                  -> the patient's appointments
  *        POST /api/appointments                  -> hold a slot (pending)
- *        PATCH /api/appointments/:id             -> confirm / fail / cancel
+ *        PATCH /api/appointments/:id             -> confirm / fail / release (reschedule)
+ *        POST /api/appointments/:id/cancel       -> patient cancels (slot + Google Calendar)
  *        GET  /api/appointments/booked-slots     -> slots taken on a date
  *
  *    The browser never reaches arbitrary routes on the private backend.
@@ -64,6 +67,8 @@ const ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_MESSAGE_CHARS = 4000;
+// ADK's name for a tool-confirmation request; the patient's answer is a function response to it.
+const CONFIRMATION_CALL = "adk_request_confirmation";
 const SSE_HEARTBEAT_MS = 15_000;
 
 const COOKIE_NAME = "cc_session";
@@ -372,13 +377,37 @@ api.get(
   }),
 );
 
+/**
+ * The new user message for /run_sse: either text, or the patient's answer to
+ * a tool confirmation ({ functionCallId, confirmed }) — e.g. the "cancel this
+ * appointment?" pop-up. Returns an error string for invalid input.
+ */
+function newMessageFrom(body) {
+  const { message, confirmation } = body ?? {};
+  if (confirmation !== undefined) {
+    const { functionCallId, confirmed } = confirmation ?? {};
+    if (typeof functionCallId !== "string" || !ID_PATTERN.test(functionCallId) || typeof confirmed !== "boolean") {
+      return { error: "Invalid confirmation." };
+    }
+    return {
+      newMessage: {
+        role: "user",
+        parts: [{ functionResponse: { id: functionCallId, name: CONFIRMATION_CALL, response: { confirmed } } }],
+      },
+    };
+  }
+  if (typeof message !== "string" || !message.trim() || message.length > MAX_MESSAGE_CHARS) {
+    return { error: `Message must be 1-${MAX_MESSAGE_CHARS} characters.` };
+  }
+  return { newMessage: { role: "user", parts: [{ text: message.trim() }] } };
+}
+
 // Send a message and stream the agents' events back as Server-Sent Events.
 api.post("/chat", chatLimiter, requireUser, async (req, res) => {
-  const { sessionId, message } = req.body ?? {};
+  const { sessionId } = req.body ?? {};
   if (typeof sessionId !== "string" || !ID_PATTERN.test(sessionId)) return badRequest(res, "Invalid sessionId.");
-  if (typeof message !== "string" || !message.trim() || message.length > MAX_MESSAGE_CHARS) {
-    return badRequest(res, `Message must be 1-${MAX_MESSAGE_CHARS} characters.`);
-  }
+  const { newMessage, error } = newMessageFrom(req.body);
+  if (error) return badRequest(res, error);
 
   const controller = new AbortController();
   res.on("close", () => {
@@ -394,7 +423,7 @@ api.post("/chat", chatLimiter, requireUser, async (req, res) => {
         appName: APP_NAME,
         userId: req.user.id, // from the session cookie, never from the browser
         sessionId,
-        newMessage: { role: "user", parts: [{ text: message.trim() }] },
+        newMessage,
         streaming: true,
       }),
       signal: controller.signal,
@@ -500,6 +529,21 @@ api.patch(
       method: "PATCH",
       userId: req.user.id,
       body: req.body ?? {},
+    });
+    await relayJson(upstream, res);
+  }),
+);
+
+// Cancel from the dashboard: deterministic (no agent), frees the slot and removes the calendar event.
+api.post(
+  "/appointments/:id/cancel",
+  dataLimiter,
+  requireUser,
+  handle(async (req, res) => {
+    if (!UUID_PATTERN.test(req.params.id)) return badRequest(res, "Invalid id.");
+    const upstream = await backendFetch(`/app-api/appointments/${req.params.id}/cancel`, {
+      method: "POST",
+      userId: req.user.id,
     });
     await relayJson(upstream, res);
   }),

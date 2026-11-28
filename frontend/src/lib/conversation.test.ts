@@ -5,7 +5,18 @@ import { allowedWeekdays, datePickerHint } from "../components/booking/DatePicke
 import { summarizeSteps } from "./activities";
 import { conversationReducer, hydrate, initialConversation, type ConversationAction } from "./adkEvents";
 import { upcomingDates, toIsoDate } from "./dates";
-import { bookingPrompt, displayMessage, intakePrompt, parseBookingPrompt, parsePreferredDays, preferredDaysSentence } from "./prompts";
+import {
+  bookingPrompt,
+  CANCEL_CONFIRMED_TEXT,
+  CANCEL_DECLINED_TEXT,
+  displayMessage,
+  intakePrompt,
+  parseBookingPrompt,
+  parsePreferredDays,
+  preferredDaysSentence,
+  RESCHEDULE_HEADER,
+  reschedulePrompt,
+} from "./prompts";
 import { parseAvailability, parseCalendarResult, parseRoute, toolboxRows } from "./results";
 import { createSseParser, readSseStream } from "./sse";
 import type { AdkEvent, ConversationState } from "./types";
@@ -368,5 +379,159 @@ describe("prompts & dates", () => {
     const monday = new Date(2026, 10, 16); // Mon 16 Nov 2026
     expect(upcomingDates("Monday", 2, monday).map(toIsoDate)).toEqual(["2026-11-23", "2026-11-30"]);
     expect(upcomingDates("Tuesday", 1, monday).map(toIsoDate)).toEqual(["2026-11-17"]);
+  });
+});
+
+describe("reschedule & cancel", () => {
+  const appointment = {
+    id: "9e1c2b7a-0000-4000-8000-000000000001",
+    doctorId: 12,
+    doctorName: "Thomas Gerber",
+    specialization: "Orthopedic",
+    clinicId: 5,
+    clinicName: "Praxis Limmatblick",
+    clinicAddress: "Limmatstrasse 50, 8005 Zürich, Switzerland",
+    appointmentDate: "2026-12-19",
+    startTime: "12:00 PM",
+    timeZone: "Europe/Zurich",
+  };
+
+  it("builds a reschedule request the agent can act on and hides its Reference", () => {
+    const text = reschedulePrompt(appointment);
+    expect(text.split("\n")[0]).toBe(RESCHEDULE_HEADER);
+    expect(text).toContain("- Doctor: Dr. Thomas Gerber (doctor_id 12)");
+    expect(text).toContain("- Clinic: Praxis Limmatblick (clinic_id 5)");
+    expect(text).toContain("- Current date: 2026-12-19");
+    expect(text).toContain("- Current time: 12:00 PM (Europe/Zurich)");
+    expect(text).toContain(`- Reference: ${appointment.id}`);
+    // Not a booking the scheduler acts on, and not a preferred-days sentence.
+    expect(parseBookingPrompt(text)).toBeNull();
+    expect(parsePreferredDays(text)).toBeNull();
+    const shown = displayMessage(text);
+    expect(shown).not.toContain("Reference");
+    expect(shown).toContain("Praxis Limmatblick");
+    expect(reschedulePrompt({ ...appointment, specialization: null, clinicAddress: null, timeZone: null })).not.toMatch(
+      /Specialization|Address|\(Europe/,
+    );
+  });
+
+  it("seeds the doctor and the clinic so the in-chat calendar can open", () => {
+    const state = conversationReducer(initialConversation, {
+      type: "seedDoctor",
+      doctor: { id: 12, name: "Thomas Gerber", specialization: "Orthopedic" },
+      clinic: { id: 5, name: "Praxis Limmatblick", address: "Limmatstrasse 50", timeZone: "Europe/Zurich" },
+    });
+    expect(state.selectedDoctorId).toBe(12);
+    expect(state.doctors[12].clinicIds).toEqual([5]);
+    expect(state.clinics[5]).toMatchObject({ name: "Praxis Limmatblick", timeZone: "Europe/Zurich" });
+    // Seeding again doesn't duplicate the clinic.
+    const again = conversationReducer(state, { type: "seedDoctor", doctor: { id: 12, name: "Thomas Gerber" }, clinic: state.clinics[5] });
+    expect(again.doctors[12].clinicIds).toEqual([5]);
+  });
+
+  const cancelEvents = (reference: string): AdkEvent[] => [
+    { author: "root_agent", content: { parts: [{ functionCall: { id: "adk-c1", name: "cancel_appointment", args: { reference } } }] } },
+    {
+      author: "root_agent",
+      content: {
+        parts: [
+          {
+            functionResponse: {
+              id: "adk-c1",
+              name: "cancel_appointment",
+              response: { error: "This tool call requires confirmation, please approve or reject." },
+            },
+          },
+        ],
+      },
+    },
+    {
+      author: "root_agent",
+      content: {
+        parts: [
+          {
+            functionCall: {
+              id: "adk-confirm-1",
+              name: "adk_request_confirmation",
+              args: {
+                originalFunctionCall: { id: "adk-c1", name: "cancel_appointment", args: { reference } },
+                toolConfirmation: { hint: "Please approve or reject", confirmed: false },
+              },
+            },
+          },
+        ],
+      },
+    },
+  ];
+
+  it("turns ADK's confirmation request into a pending pop-up", () => {
+    const state = [
+      { type: "userMessage", id: "t1", text: "Please cancel my appointment with Dr. Gerber" } as ConversationAction,
+      ...cancelEvents("appt-1").map((event) => ({ type: "event", event }) as ConversationAction),
+      { type: "streamEnd" } as ConversationAction,
+    ].reduce(conversationReducer, initialConversation);
+    expect(state.pendingConfirmation).toEqual({ callId: "adk-confirm-1", toolName: "cancel_appointment", reference: "appt-1" });
+    const turn = state.turns[0];
+    // The waiting tool is not shown as failed, and the confirmation request is not an activity.
+    expect(turn.activities.map((a) => [a.name, a.status])).toEqual([["cancel_appointment", "done"]]);
+
+    const answered = conversationReducer(state, { type: "confirmationAnswer", id: "t2", callId: "adk-confirm-1", confirmed: true });
+    expect(answered.pendingConfirmation).toBeUndefined();
+    expect(answered.turns[1].userText).toBe(CANCEL_CONFIRMED_TEXT);
+    const declined = conversationReducer(state, { type: "confirmationAnswer", id: "t2", callId: "adk-confirm-1", confirmed: false });
+    expect(declined.turns[1].userText).toBe(CANCEL_DECLINED_TEXT);
+  });
+
+  it("ignores confirmation requests for other tools", () => {
+    const event: AdkEvent = {
+      author: "root_agent",
+      content: {
+        parts: [
+          {
+            functionCall: {
+              id: "adk-confirm-2",
+              name: "adk_request_confirmation",
+              args: { originalFunctionCall: { id: "x", name: "something_else", args: { reference: "r" } } },
+            },
+          },
+        ],
+      },
+    };
+    expect(conversationReducer(initialConversation, { type: "event", event }).pendingConfirmation).toBeUndefined();
+  });
+
+  it("restores a pending confirmation after a reload, but not an answered one", () => {
+    const asked: AdkEvent[] = [
+      { id: "u1", author: "user", content: { role: "user", parts: [{ text: "Cancel my Gerber appointment" }] } },
+      ...cancelEvents("appt-1"),
+    ];
+    expect(hydrate(asked).pendingConfirmation?.callId).toBe("adk-confirm-1");
+
+    const answer: AdkEvent = {
+      id: "u2",
+      author: "user",
+      content: {
+        role: "user",
+        parts: [{ functionResponse: { id: "adk-confirm-1", name: "adk_request_confirmation", response: { confirmed: true } } }],
+      },
+    };
+    const reply: AdkEvent = { author: "root_agent", content: { parts: [{ text: "Your appointment is cancelled." }] } };
+    const restored = hydrate([...asked, answer, reply]);
+    expect(restored.pendingConfirmation).toBeUndefined();
+    expect(restored.turns.map((t) => t.userText)).toEqual(["Cancel my Gerber appointment", CANCEL_CONFIRMED_TEXT]);
+    expect(restored.turns[1].replies[0].text).toBe("Your appointment is cancelled.");
+  });
+
+  it("a new message abandons a pending confirmation", () => {
+    const state = cancelEvents("appt-1").reduce(
+      (s, event) => conversationReducer(s, { type: "event", event }),
+      conversationReducer(initialConversation, { type: "userMessage", id: "t1", text: "Cancel it" }),
+    );
+    expect(state.pendingConfirmation).toBeDefined();
+    expect(conversationReducer(state, { type: "userMessage", id: "t2", text: "Actually, never mind" }).pendingConfirmation).toBeUndefined();
+  });
+
+  it("summarises a cancellation step", () => {
+    expect(summarizeSteps(["cancel_appointment"])).toBe("Asked you to confirm the cancellation");
   });
 });

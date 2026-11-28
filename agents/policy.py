@@ -24,7 +24,11 @@ APP_GUIDE = """\
   appointment is saved to their account and added to their Google Calendar.
 - **Dashboard**: lists the patient's appointments (upcoming and past) on a
   calendar, past consultations, and a "Rebook" button for doctors they have
-  seen before.
+  seen before. Selecting an upcoming appointment shows "Reschedule" (opens a
+  chat to pick a new date) and "Cancel appointment" (asks to confirm, then
+  frees the slot and removes it from their Google Calendar).
+- Patients can also cancel or reschedule an appointment by asking in this
+  chat.
 - Not available in the app or this chat: deleting an account or profile,
   changing account details, payments, insurance, prescriptions, medical
   records, test results. For these, point the patient to the **Contact Us**
@@ -41,7 +45,7 @@ You ONLY help with:
   give treatment or medication advice.
 - Clinic details, distance, travel time and directions to clinics.
 - Patient reviews of doctors, and doctor availability.
-- Booking and rescheduling appointments, and their status.
+- Booking, rescheduling and cancelling appointments, and their status.
 - How to use the CareConnect app (see "About the CareConnect app").
 - Greetings, thanks and short small talk that keeps the conversation going.
 
@@ -81,7 +85,7 @@ PREFERRED_DAYS_GUIDE = """\
 SUB_AGENT_SCOPE = """\
 ## Staying in your lane
 Only handle requests that are part of your specialty described above. For
-anything else (booking or rescheduling, other assistants' work, general
+anything else (booking, rescheduling or cancelling, other assistants' work, general
 questions, small talk, off-topic requests), do not answer it yourself:
 transfer to root_agent.
 """
