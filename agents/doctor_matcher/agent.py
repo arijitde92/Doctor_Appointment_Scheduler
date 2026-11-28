@@ -36,10 +36,12 @@ from google.adk.agents.llm_agent import Agent
 from google.genai import types
 from toolbox_core import ToolboxSyncClient
 try:
-    from ..policy import SUB_AGENT_SCOPE
+    from ..policy import PREFERRED_DAYS_GUIDE, SUB_AGENT_SCOPE
+    from ..tools.booking_ui import set_preferred_days
     from ..tools.maps_mcp.tools import get_maps_mcp_toolset
 except ImportError:
-    from policy import SUB_AGENT_SCOPE
+    from policy import PREFERRED_DAYS_GUIDE, SUB_AGENT_SCOPE
+    from tools.booking_ui import set_preferred_days
     from tools.maps_mcp.tools import get_maps_mcp_toolset
 import os
 
@@ -64,7 +66,8 @@ cloudsql_tools = [
 maps_toolset = get_maps_mcp_toolset()
 
 # Combine all tools
-tools = cloudsql_tools + [maps_toolset]
+# set_preferred_days is a UI tool: the web app updates its day filter from it.
+tools = cloudsql_tools + [maps_toolset, set_preferred_days]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Agent definition
@@ -185,7 +188,7 @@ When the user wants to book, visit, schedule or reschedule an appointment
 work out a date, and do not call any calendar tool: transfer to root_agent
 straight away. It shows the patient a calendar to pick the date.
 
-""" + SUB_AGENT_SCOPE
+""" + PREFERRED_DAYS_GUIDE + "\n" + SUB_AGENT_SCOPE
 
 root_agent = Agent(
     model="gemini-3.5-flash",
