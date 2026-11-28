@@ -1,0 +1,49 @@
+Doctor: Dr. Irfan Momin
+Doctor ID: 6893
+Specialization: Cardiology
+Gender: Male
+Years of experience: 20
+City: Mumbai, India
+Clinics: Sea Breeze Clinic (clinic ID 895); Seven Isles Medical Centre (clinic ID 896); Tulsi Health Centre (clinic ID 899)
+
+Review 1 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 6/10
+Clinic visited: Seven Isles Medical Centre
+Description: I liked the advice I got from Dr. Irfan Momin, but I would have liked more time to ask follow-up questions before the visit ended.
+
+Review 2 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 5/10
+Clinic visited: Seven Isles Medical Centre
+Description: Good bedside manner from Dr. Irfan Momin, but the parking near Seven Isles Medical Centre is limited and I had to circle for fifteen minutes.
+
+Review 3 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 8/10
+Clinic visited: Tulsi Health Centre
+Description: Dr. Irfan Momin drew a quick sketch to explain what was going on, which helped me remember it afterwards. Results of my cardiac CT were sent through the portal the same day with a call to talk me through them.
+
+Review 4 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 7/10
+Clinic visited: Tulsi Health Centre
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 5 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 6/10
+Clinic visited: Tulsi Health Centre
+Description: Dr. Irfan Momin adjusted my blood pressure medication carefully, though I had to call twice for a refill. The telehealth visit was convenient, though the connection dropped twice and we had to restart. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 6 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 5/10
+Clinic visited: Sea Breeze Clinic
+Description: Booking was easy online, but the confirmation email contained the wrong address for Sea Breeze Clinic. Thorough exam and a good plan, yet the stress test appointment was almost a month away.
+
+Review 7 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 4/10
+Clinic visited: Seven Isles Medical Centre
+Description: My worries about side effects from my medication were waved off, and nobody offered an alternative. My referral was sent to the wrong specialist and I lost a month before the mistake was found.
+
+Review 8 for Dr. Irfan Momin, Cardiology, Mumbai
+Rating: 6/10
+Clinic visited: Tulsi Health Centre
+Description: Reassuring about my palpitations, though I felt a bit more discussion of triggers would have helped. The treatment plan from Dr. Irfan Momin made sense, but I wished it had been written down for me to take away. I will give it one more visit before I decide whether to stay.
+
+Overall rating for Dr. Irfan Momin, Cardiology, Mumbai: 5.88/10 from 8 reviews

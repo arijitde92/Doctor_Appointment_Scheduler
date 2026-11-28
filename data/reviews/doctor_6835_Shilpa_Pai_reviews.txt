@@ -1,0 +1,54 @@
+Doctor: Dr. Shilpa Pai
+Doctor ID: 6835
+Specialization: General
+Gender: Female
+Years of experience: 29
+City: Bangalore, India
+Clinics: Hoysala Medical Centre (clinic ID 886)
+
+Review 1 for Dr. Shilpa Pai, General, Bangalore
+Rating: 9/10
+Clinic visited: Hoysala Medical Centre
+Description: As a new patient in Bangalore, I felt welcomed at Hoysala Medical Centre, and my whole history was reviewed in one relaxed visit.
+
+Review 2 for Dr. Shilpa Pai, General, Bangalore
+Rating: 7/10
+Clinic visited: Hoysala Medical Centre
+Description: Referrals from Dr. Shilpa Pai are handled well, but getting test results back took longer than I was told to expect. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 3 for Dr. Shilpa Pai, General, Bangalore
+Rating: 9/10
+Clinic visited: Hoysala Medical Centre
+Description: By the time I left the room, Dr. Shilpa Pai had sorted the sick note, referral letter and prescription refill.
+
+Review 4 for Dr. Shilpa Pai, General, Bangalore
+Rating: 7/10
+Clinic visited: Hoysala Medical Centre
+Description: The advice on my weight and sleep was sensible, though I wished for more concrete targets and a written plan. The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. I would come back, but only if the waiting time improves.
+
+Review 5 for Dr. Shilpa Pai, General, Bangalore
+Rating: 9/10
+Clinic visited: Hoysala Medical Centre
+Description: My referral letter was written on the spot, and the specialist's office had my details before I called. Five stars from me, and I would book again tomorrow.
+
+Review 6 for Dr. Shilpa Pai, General, Bangalore
+Rating: 6/10
+Clinic visited: Hoysala Medical Centre
+Description: Dr. Shilpa Pai is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end. The doctor was kind, though the clinic's evening hours are very limited for working people.
+
+Review 7 for Dr. Shilpa Pai, General, Bangalore
+Rating: 6/10
+Clinic visited: Hoysala Medical Centre
+Description: Dr. Shilpa Pai was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out. I like that she listens to the full story, even if it means the appointment runs behind schedule.
+
+Review 8 for Dr. Shilpa Pai, General, Bangalore
+Rating: 9/10
+Clinic visited: Hoysala Medical Centre
+Description: Best family doctor I have had; She treats the whole person and not just the symptom list.
+
+Review 9 for Dr. Shilpa Pai, General, Bangalore
+Rating: 7/10
+Clinic visited: Hoysala Medical Centre
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable.
+
+Overall rating for Dr. Shilpa Pai, General, Bangalore: 7.67/10 from 9 reviews

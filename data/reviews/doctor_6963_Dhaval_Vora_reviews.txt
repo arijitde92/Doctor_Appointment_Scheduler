@@ -1,0 +1,69 @@
+Doctor: Dr. Dhaval Vora
+Doctor ID: 6963
+Specialization: Pathology
+Gender: Male
+Years of experience: 13
+City: Mumbai, India
+Clinics: Monsoon Family Clinic (clinic ID 904)
+
+Review 1 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 4/10
+Clinic visited: Monsoon Family Clinic
+Description: The staff were curt and impatient when I asked how to read the reference ranges on my report. My questions were answered by Dr. Dhaval Vora with short, vague replies, and I left without a clear plan.
+
+Review 2 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: I was called in within five minutes of my appointment time at Monsoon Family Clinic, which is rare and much appreciated. The biopsy report was returned in three days, and Dr. Dhaval Vora took time on the phone to explain every term in it.
+
+Review 3 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Dhaval Vora looked me in the eye, listened to the whole story and only then started typing. The lab at Monsoon Family Clinic had a quick, friendly blood draw and the phlebotomist found my vein on the first try.
+
+Review 4 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 5 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Dhaval Vora took the time to correlate the findings with my symptoms and recommended a repeat test only when necessary.
+
+Review 6 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: I appreciated that he offered more than one option and let me choose what suited my life.
+
+Review 7 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Dhaval Vora drew a quick sketch to explain what was going on, which helped me remember it afterwards. Blood test results were clearly laid out with reference ranges and short notes in plain language.
+
+Review 8 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Dhaval Vora was thoughtful and clear, though the front desk was disorganized and lost my first referral form. Helpful in clarifying a borderline result, though Dr. Dhaval Vora gave little guidance about whether to repeat it. I will give it one more visit before I decide whether to stay.
+
+Review 9 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Dhaval Vora double-checked my allergy list before prescribing anything, and that careful habit earned my trust. I was nervous about the biopsy result, and the call from Dr. Dhaval Vora was gentle, honest and unhurried.
+
+Review 10 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 6/10
+Clinic visited: Monsoon Family Clinic
+Description: Professional staff and a clean lab, but the sample drop-off hours are limited and inconvenient for working people. Good bedside manner from Dr. Dhaval Vora, but the parking near Monsoon Family Clinic is limited and I had to circle for fifteen minutes.
+
+Review 11 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Accurate results and quick service, but the report used a lot of jargon, and I needed my doctor to translate. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Review 12 for Dr. Dhaval Vora, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: Clear sample collection instructions, a labelled container and a courier option that saved me a trip across Mumbai.
+
+Overall rating for Dr. Dhaval Vora, Pathology, Mumbai: 7.50/10 from 12 reviews

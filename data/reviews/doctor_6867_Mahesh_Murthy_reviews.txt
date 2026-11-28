@@ -1,0 +1,64 @@
+Doctor: Dr. Mahesh Murthy
+Doctor ID: 6867
+Specialization: Psychiatry
+Gender: Male
+Years of experience: 24
+City: Bangalore, India
+Clinics: Nandi Health Centre (clinic ID 891); Sandalwood Family Clinic (clinic ID 893); Lalbagh Family Clinic (clinic ID 894)
+
+Review 1 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Lalbagh Family Clinic
+Description: I got what I needed, but the next available appointment was three weeks away. Helpful diagnosis, though the billing for my first long assessment was confusing.
+
+Review 2 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 8/10
+Clinic visited: Nandi Health Centre
+Description: He always asks about my sleep, appetite and mood before touching my prescriptions, which makes me feel truly looked after. Everything was explained in plain English by Dr. Mahesh Murthy, and nothing was left to guess.
+
+Review 3 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Sandalwood Family Clinic
+Description: Supportive in crisis, but follow-up between visits could have been more regular.
+
+Review 4 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Nandi Health Centre
+Description: Good listener, yet the refill process at Nandi Health Centre is slow and requires several phone calls.
+
+Review 5 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 7/10
+Clinic visited: Sandalwood Family Clinic
+Description: The new medication helped, although side effects were not explained as fully as I would have liked. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Review 6 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 8/10
+Clinic visited: Lalbagh Family Clinic
+Description: I felt heard by Dr. Mahesh Murthy during a very hard time, and nobody rushed me out of the room. Worth every minute of travel, and I would go again without a second thought.
+
+Review 7 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 4/10
+Clinic visited: Lalbagh Family Clinic
+Description: Dr. Mahesh Murthy seemed to focus on the paperwork, and I did not feel I could share what was really going on.
+
+Review 8 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Lalbagh Family Clinic
+Description: Careful with prescribing and very kind, but the appointments are short and often feel like medication checks only.
+
+Review 9 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 7/10
+Clinic visited: Nandi Health Centre
+Description: Dr. Mahesh Murthy is knowledgeable, though I waited several weeks for my first appointment.
+
+Review 10 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 4/10
+Clinic visited: Lalbagh Family Clinic
+Description: Requests for a refill went unanswered for days, and I ran out of my medication. The staff at Lalbagh Family Clinic were curt on the phone, and it took four attempts to book a simple follow-up.
+
+Review 11 for Dr. Mahesh Murthy, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Lalbagh Family Clinic
+Description: I like the measured approach, but sometimes I wanted more discussion of non-medication options. Helpful visit overall, although I only found out about an extra charge after I had paid. I will give it one more visit before I decide whether to stay.
+
+Overall rating for Dr. Mahesh Murthy, Psychiatry, Bangalore: 6.18/10 from 11 reviews

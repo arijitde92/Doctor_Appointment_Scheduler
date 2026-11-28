@@ -4,7 +4,7 @@
 
 Doctor Appointment Scheduler is an AI-powered, multi-agent doctor appointment booking solution built to simplify the complete patient journey in a single conversational experience. Instead of forcing users to search across clinic portals, compare doctors manually, read reviews from separate sources, calculate travel time, check availability, and then book on another platform, this system brings all of those steps together through coordinated AI agents and MCP-based tool integrations. It helps users discover suitable doctors by specialization and city, evaluate options using clinic location and patient feedback, choose convenient time slots, and finally schedule the appointment directly on Google Calendar, making the overall process faster, smarter, and more user-friendly.
 
-Patients sign in to a web app, describe what they need, and the agents search clinics in 170 cities across 44 countries. Every clinic has its own time zone. Slots are shown and booked in the clinic's local time, with the patient's own time alongside. Booked appointments, consultation transcripts and rebooking live on a personal dashboard.
+Patients sign in to a web app, describe what they need, and the agents search clinics in 173 cities across 44 countries, including Kolkata, Delhi, Mumbai and Bangalore. Every clinic has its own time zone. Slots are shown and booked in the clinic's local time, with the patient's own time alongside. Booked appointments, consultation transcripts and rebooking live on a personal dashboard.
 
 ## Live Demo
 
@@ -42,7 +42,7 @@ Unlike a typical healthcare chatbot or doctor directory, this solution is action
 
 ## Features
 
-- Doctor, clinic, and doctor availability search via Cloud SQL MCP, over 874 clinics in 170 cities across 44 countries and 12 specializations
+- Doctor, clinic, and doctor availability search via Cloud SQL MCP, over 904 clinics in 173 cities across 44 countries and 12 specializations
 - Time-zone aware booking: each clinic has an IANA time zone, slots are in clinic local time, the patient's own time is shown next to them, and the Google Calendar event is created in the clinic's zone
 - Distance and travel time calculation from the user's location to the clinic via Google Maps MCP
 - Doctor review discovery through a Vertex AI RAG pipeline
@@ -292,8 +292,8 @@ The root [requirements.txt](requirements.txt) installs everything the backend an
 
 ## Repository Highlights
 
-- Synthetic global dataset: 874 clinics at real addresses in 170 cities across 44 countries, each with its IANA time zone, plus 6,749 doctors with common local names, 12 specializations and about 62,000 weekly schedules (one per doctor, clinic and weekday, each with seven slots from 10 AM to 5 PM clinic time)
-- Review corpus with one review file per doctor (6,749 files) for RAG-based doctor feedback retrieval
+- Synthetic global dataset: 904 clinics at real addresses in 173 cities across 44 countries (in India: Kolkata, Delhi, Mumbai and Bangalore), each with its IANA time zone, plus 6,968 doctors with common local names, 12 specializations and about 64,000 weekly schedules (one per doctor, clinic and weekday, each with seven slots from 10 AM to 5 PM clinic time)
+- Review corpus with one review file per doctor (6,968 files) for RAG-based doctor feedback retrieval
 - Multi-agent orchestration using Google ADK
 - MCP integrations for Cloud SQL, Google Maps, and Google Calendar
 - Deployment-oriented Google Cloud architecture for scaling beyond the prototype stage

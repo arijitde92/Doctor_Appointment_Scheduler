@@ -4,7 +4,8 @@ Generate synthetic seed data for the Doctor Appointment Scheduler.
 Inputs (next to this script):
 - clinics_list.csv   clinic_id, clinic_name, address, city, state_region, country,
                      postal_code, time_zone (IANA name, e.g. Europe/Paris)
-- name_pools.json    common given/family names per country (see synthetic_data_creation_strategy.md)
+- name_pools.json    common given/family names per country, with optional per-city
+                     overrides under "cities" (see synthetic_data_creation_strategy.md)
 
 Outputs:
 - data/seed_sql/: drop_tables.sql, create_tables.sql, create_indices.sql,
@@ -194,10 +195,17 @@ def _zone_exists(zoneinfo, name: str) -> bool:
 def load_name_pools() -> dict:
     pools = json.loads(NAME_POOLS_JSON.read_text(encoding="utf-8"))
     for country, p in pools.items():
-        for sub in p.get("communities", [p]):
-            assert len(sub["family_male"]) == len(sub["family_female"]), \
-                f"{country}: family lists differ in length"
+        for label, pool in [(country, p), *((f"{country}/{c}", cp) for c, cp in p.get("cities", {}).items())]:
+            for sub in pool.get("communities", [pool]):
+                assert len(sub["family_male"]) == len(sub["family_female"]), \
+                    f"{label}: family lists differ in length"
     return pools
+
+
+def city_pool(pools: dict, country: str, city: str) -> dict:
+    """A country's pool, or its per-city override (e.g. India -> Delhi / Mumbai)."""
+    pool = pools[country]
+    return pool.get("cities", {}).get(city, pool)
 
 
 # -------------------------------
@@ -320,6 +328,7 @@ def generate(frozen_cities: list[str]) -> dict:
         if country not in pools:
             raise SystemExit(f"name_pools.json has no entry for {country}")
         rng = random.Random(f"{SEED}:{country}:{city}")
+        pool = city_pool(pools, country, city)
         staff, pairs = staff_city(city_clinics, rng)
 
         genders = ["Male", "Female"] * (len(staff) // 2 + 1)
@@ -331,7 +340,7 @@ def generate(frozen_cities: list[str]) -> dict:
             exp = random_experience(rng)
             doctors.append({
                 "id": next_doc,
-                "name": make_name(rng, pools[country], gender, taken),
+                "name": make_name(rng, pool, gender, taken),
                 "gender": gender,
                 "age": exp + rng.randint(24, 35),
                 "experience": exp,

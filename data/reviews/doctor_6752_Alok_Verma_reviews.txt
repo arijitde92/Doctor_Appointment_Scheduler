@@ -1,0 +1,49 @@
+Doctor: Dr. Alok Verma
+Doctor ID: 6752
+Specialization: Orthopedic
+Gender: Male
+Years of experience: 17
+City: Delhi, India
+Clinics: Gulmohar Family Clinic (clinic ID 875)
+
+Review 1 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first. I will give it one more visit before I decide whether to stay.
+
+Review 2 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: Good result from my shoulder injection, although the cost was higher than the estimate I received.
+
+Review 3 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 8/10
+Clinic visited: Gulmohar Family Clinic
+Description: The receptionist at Gulmohar Family Clinic remembered my name and had my forms ready, so check-in took less than a minute.
+
+Review 4 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: I liked the advice I got from Dr. Alok Verma, but I would have liked more time to ask follow-up questions before the visit ended.
+
+Review 5 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: Friendly and knowledgeable, though the office was hard to reach by phone for post-operative questions. The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Review 6 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 5/10
+Clinic visited: Gulmohar Family Clinic
+Description: The cast was applied well, but the instructions for showering and sleeping were rushed. Dr. Alok Verma was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 7 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 6/10
+Clinic visited: Gulmohar Family Clinic
+Description: Quick appointment and a fair price in Delhi, but the staff seemed overwhelmed and a bit curt on the phone.
+
+Review 8 for Dr. Alok Verma, Orthopedic, Delhi
+Rating: 6/10
+Clinic visited: Gulmohar Family Clinic
+Description: The explanation of my results was clear, but the printed report came late and had a typo in my date of birth. Recovery has gone well, yet the pain control in the first week was not discussed in advance.
+
+Overall rating for Dr. Alok Verma, Orthopedic, Delhi: 6.62/10 from 8 reviews

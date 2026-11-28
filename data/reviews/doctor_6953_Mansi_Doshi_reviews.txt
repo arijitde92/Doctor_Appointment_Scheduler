@@ -1,0 +1,54 @@
+Doctor: Dr. Mansi Doshi
+Doctor ID: 6953
+Specialization: Orthopedic
+Gender: Female
+Years of experience: 7
+City: Mumbai, India
+Clinics: Western Ghats Clinic (clinic ID 902)
+
+Review 1 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 2 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: After my knee replacement, Dr. Mansi Doshi explained the entire recovery timeline, and I was walking with a cane by week three. I have no hesitation sending my own relatives here.
+
+Review 3 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 5/10
+Clinic visited: Western Ghats Clinic
+Description: Dr. Mansi Doshi explained surgery options clearly, though the physiotherapy referral took weeks to arrive.
+
+Review 4 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: Getting around Mumbai on crutches was hard, but the accessible entrance and short waiting time at Western Ghats Clinic helped a lot. I felt like a person rather than a case number, and she asked about my life as well as my symptoms.
+
+Review 5 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Friendly and knowledgeable, though the office was hard to reach by phone for post-operative questions. Clear explanations, but the follow-up call took a week longer than I had been told. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 6 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: My son's fracture was handled gently, and the explanation was pitched at his level as well as mine.
+
+Review 7 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: The pain plan after my shoulder surgery was effective and kept my use of strong medication to a minimum. She was upfront about what could and could not be treated, and did not oversell any option.
+
+Review 8 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: Getting to Western Ghats Clinic by public transport in Mumbai was easy, and there is a step-free entrance for wheelchairs.
+
+Review 9 for Dr. Mansi Doshi, Orthopedic, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: The cast was applied well, but the instructions for showering and sleeping were rushed. I might recommend this doctor, with the caveat that you should expect delays.
+
+Overall rating for Dr. Mansi Doshi, Orthopedic, Mumbai: 7.22/10 from 9 reviews

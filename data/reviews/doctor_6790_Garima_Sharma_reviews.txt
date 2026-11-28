@@ -1,0 +1,49 @@
+Doctor: Dr. Garima Sharma
+Doctor ID: 6790
+Specialization: Pediatrics
+Gender: Female
+Years of experience: 13
+City: Delhi, India
+Clinics: Amaltas Clinic (clinic ID 880)
+
+Review 1 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 6/10
+Clinic visited: Amaltas Clinic
+Description: I got what I needed, but the next available appointment was three weeks away. Good advice on sleep routines, but I would have liked a bit more time to ask about behavior. Worth trying, but I would not call it the best option in the area.
+
+Review 2 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Amaltas Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day. Friendly with the kids, yet some of my questions about alternative diets got a hurried answer. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 3 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 9/10
+Clinic visited: Amaltas Clinic
+Description: My toddler was terrified of doctors, but Dr. Garima Sharma sat on the floor, played with a stuffed toy and examined everything without a single tear. I appreciated that she offered more than one option and let me choose what suited my life. I will be recommending this clinic to anyone who asks me for advice.
+
+Review 4 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 10/10
+Clinic visited: Amaltas Clinic
+Description: I phoned after hours about a fever and was called back within the hour with calm, sensible advice. She was upfront about what could and could not be treated, and did not oversell any option.
+
+Review 5 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 8/10
+Clinic visited: Amaltas Clinic
+Description: The waiting room in Delhi has a play corner and separate seating for sick children, which I really valued. I was impressed by how well the nurse, receptionist and doctor shared information, so I never had to repeat myself.
+
+Review 6 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 10/10
+Clinic visited: Amaltas Clinic
+Description: I came away understanding my condition better than I have in years of previous appointments. Our family has been coming for years, and she remembers each child's history and personality.
+
+Review 7 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 8/10
+Clinic visited: Amaltas Clinic
+Description: Kind to anxious parents, Dr. Garima Sharma never showed a hint of impatience when I felt silly asking about a rash. Five stars from me, and I would book again tomorrow.
+
+Review 8 for Dr. Garima Sharma, Pediatrics, Delhi
+Rating: 9/10
+Clinic visited: Amaltas Clinic
+Description: The school physical at Amaltas Clinic was quick, thorough and the forms were completed on the spot.
+
+Overall rating for Dr. Garima Sharma, Pediatrics, Delhi: 8.38/10 from 8 reviews

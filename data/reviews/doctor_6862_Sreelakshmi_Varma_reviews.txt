@@ -1,0 +1,69 @@
+Doctor: Dr. Sreelakshmi Varma
+Doctor ID: 6862
+Specialization: Psychology
+Gender: Female
+Years of experience: 2
+City: Bangalore, India
+Clinics: Cubbon Care Clinic (clinic ID 890)
+
+Review 1 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: The first assessment was thorough, but I waited almost three weeks for a follow-up slot. A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 2 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 6/10
+Clinic visited: Cubbon Care Clinic
+Description: My trauma work felt well paced, although the schedule changed several times at Cubbon Care Clinic. Everything about the care was decent, but the cost was higher than I expected for a short appointment. Decent care overall, and I will probably return unless I find something closer.
+
+Review 3 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 4/10
+Clinic visited: Cubbon Care Clinic
+Description: The waiting room at Cubbon Care Clinic was overcrowded and there was nowhere to sit, even for elderly patients. Appointment reminders were chaotic, and I showed up twice to find the session had been moved without notice. I would not recommend this practice, and I have transferred my records elsewhere.
+
+Review 4 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 5 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 6/10
+Clinic visited: Cubbon Care Clinic
+Description: Good tools for managing worry, but cancellations with short notice were handled inflexibly. I liked the advice I got from Dr. Sreelakshmi Varma, but I would have liked more time to ask follow-up questions before the visit ended.
+
+Review 6 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: I like the gentle style, yet I sometimes wanted more direct feedback and fewer open-ended questions. The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Review 7 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: Dr. Sreelakshmi Varma was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 8 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 6/10
+Clinic visited: Cubbon Care Clinic
+Description: Insightful and kind, though progress with Dr. Sreelakshmi Varma felt slow, and I wished for more structured homework between sessions. Clear explanations, but the follow-up call took a week longer than I had been told.
+
+Review 9 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: Dr. Sreelakshmi Varma was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 10 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: I got what I needed, but the next available appointment was three weeks away.
+
+Review 11 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 4/10
+Clinic visited: Cubbon Care Clinic
+Description: The prescription from Dr. Sreelakshmi Varma was not the one we discussed, and I only noticed when I got home.
+
+Review 12 for Dr. Sreelakshmi Varma, Psychology, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: Helpful for my stress, though the cost per session adds up and insurance covered only part of it.
+
+Overall rating for Dr. Sreelakshmi Varma, Psychology, Bangalore: 5.42/10 from 12 reviews

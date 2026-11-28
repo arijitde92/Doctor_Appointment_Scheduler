@@ -1,0 +1,64 @@
+Doctor: Dr. Huma Khan
+Doctor ID: 6763
+Specialization: General
+Gender: Female
+Years of experience: 1
+City: Delhi, India
+Clinics: Neem Tree Health Centre (clinic ID 876); Raisina Medical Centre (clinic ID 879); Chandni Health Clinic (clinic ID 881)
+
+Review 1 for Dr. Huma Khan, General, Delhi
+Rating: 6/10
+Clinic visited: Chandni Health Clinic
+Description: Referrals from Dr. Huma Khan are handled well, but getting test results back took longer than I was told to expect.
+
+Review 2 for Dr. Huma Khan, General, Delhi
+Rating: 10/10
+Clinic visited: Raisina Medical Centre
+Description: I always hear back within a day when I leave a question with the nurse at Raisina Medical Centre, and Dr. Huma Khan follows up on lab results personally. At my visit, Dr. Huma Khan took notes on my medication list, checked for interactions and explained the changes simply.
+
+Review 3 for Dr. Huma Khan, General, Delhi
+Rating: 8/10
+Clinic visited: Neem Tree Health Centre
+Description: The office has a dedicated phone line for urgent concerns, and a real person answered within a minute.
+
+Review 4 for Dr. Huma Khan, General, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: Dr. Huma Khan is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end. The nurse was lovely, yet the check-in process involved a lot of repeated paperwork.
+
+Review 5 for Dr. Huma Khan, General, Delhi
+Rating: 6/10
+Clinic visited: Neem Tree Health Centre
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first.
+
+Review 6 for Dr. Huma Khan, General, Delhi
+Rating: 6/10
+Clinic visited: Chandni Health Clinic
+Description: Friendly manner and careful exam, though I had to ask twice for a copy of my blood work.
+
+Review 7 for Dr. Huma Khan, General, Delhi
+Rating: 9/10
+Clinic visited: Raisina Medical Centre
+Description: The waiting room at Raisina Medical Centre was clean, quiet and comfortable, with enough seating and water available. I went in with months of tiredness, and Dr. Huma Khan ordered thyroid and iron tests that finally explained it. The plan was simple and my energy is back.
+
+Review 8 for Dr. Huma Khan, General, Delhi
+Rating: 9/10
+Clinic visited: Chandni Health Clinic
+Description: By the time I left the room, Dr. Huma Khan had sorted the sick note, referral letter and prescription refill. Dr. Huma Khan used a calm, steady voice that settled my nerves before a stressful procedure.
+
+Review 9 for Dr. Huma Khan, General, Delhi
+Rating: 7/10
+Clinic visited: Raisina Medical Centre
+Description: The advice on my weight and sleep was sensible, though I wished for more concrete targets and a written plan. Worth trying, but I would not call it the best option in the area.
+
+Review 10 for Dr. Huma Khan, General, Delhi
+Rating: 8/10
+Clinic visited: Chandni Health Clinic
+Description: Vaccination advice from Dr. Huma Khan for my travel plans was thorough and specific to the countries I was visiting. Prescriptions from Dr. Huma Khan were sent to my pharmacy before I even left the building, and the dosage instructions were written down.
+
+Review 11 for Dr. Huma Khan, General, Delhi
+Rating: 8/10
+Clinic visited: Neem Tree Health Centre
+Description: My annual check-up with Dr. Huma Khan took forty minutes, with every screening explained and nothing rushed. Getting to Neem Tree Health Centre by public transport in Delhi was easy, and there is a step-free entrance for wheelchairs.
+
+Overall rating for Dr. Huma Khan, General, Delhi: 7.64/10 from 11 reviews

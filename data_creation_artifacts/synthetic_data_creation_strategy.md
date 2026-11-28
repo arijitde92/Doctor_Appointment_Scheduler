@@ -3,8 +3,9 @@
 We will generate synthetic data based on the following strategy:
 
 ## 🎯 Target
-- **Clinics**: the 14 original Kolkata clinics plus **5 clinics in each of 4 cities/towns** for
-  each of 43 countries (172 cities, 860 new clinics)
+- **Clinics**: the 14 original Kolkata clinics, **10 clinics each in Delhi, Bangalore and
+  Mumbai**, plus **5 clinics in each of 4 cities/towns** for each of 43 other countries
+  (904 clinics in 173 cities)
 - **10 doctors** per (new) clinic, with some doctors shared across clinics in the same city
   - So each city of 5 clinics has ≈ **35–45 unique doctors**
 - Clinic names are **fictitious**; clinic addresses are **real street addresses** that can be
@@ -19,7 +20,13 @@ We will generate synthetic data based on the following strategy:
 | Eastern Europe & East Asia | Ukraine, Russia, China, Japan, South Korea, Taiwan |
 | South-East Asia & Oceania | Singapore, Malaysia, Philippines, Vietnam, Indonesia, Thailand, Australia, New Zealand |
 | South Asia, Middle East & Africa | Bangladesh, Sri Lanka, Pakistan, South Africa, Egypt, UAE, Qatar |
-| India (original) | Kolkata (14 clinics, kept as-is) |
+| India | Kolkata (14 original clinics, kept as-is); Delhi, Bangalore, Mumbai (10 clinics each, IDs 875–904) |
+
+- New cities are appended at the end of `clinics_list.csv`, so existing clinic, doctor,
+  mapping and availability IDs (and review files) stay the same.
+- Indian cities are stored as `Delhi`, `Bangalore` and `Mumbai`; their addresses use the
+  official names (`New Delhi`, `Bengaluru`). The Doctor Matcher maps New Delhi, Bengaluru,
+  Bombay and Calcutta to the stored names.
 
 - City values use English, unaccented spellings (`Zurich`, `Krakow`, `Sao Paulo`); the
   database collation (`utf8mb4_0900_ai_ci`) also matches the accented forms.
@@ -70,8 +77,12 @@ single city, so in a single country).
   pool is split into weighted `communities`, and a doctor's given and family names always come
   from the same community, with that community's name order (`Tan Wei Ming`,
   `Ahmad bin Ismail`, `Thulani Dlamini`), never mixes like `Vignesh Lim`.
+- A country can override its pool per city under `cities`. India does: Kolkata (frozen) keeps
+  the Bengali country pool, while Delhi (North Indian, Punjabi, Sikh, Muslim), Mumbai
+  (Marathi, Gujarati, North Indian, Muslim, Catholic) and Bangalore (Kannada, Tamil, Telugu,
+  Malayali, North Indian) have their own weighted communities.
 - Family names have a male and a female form where the language inflects them
-  (Polish Kowalski / Kowalska, Russian Ivanov / Ivanova).
+  (Polish Kowalski / Kowalska, Russian Ivanov / Ivanova, Sikh Singh / Kaur).
 - Name order follows English usage in that country: family name first for China, Taiwan,
   Japan, South Korea and Vietnam (`Wang Wei`, `Kim Min-jun`), given name first elsewhere.
 - Latin script only: native diacritics are kept for Latin-script languages (`José`, `Müller`,
@@ -84,6 +95,9 @@ single city, so in a single country).
 | Country | Male | Female |
 |---------|------|--------|
 | India (Kolkata) | Arindam Sen, Souvik Ghosh | Priyanka Roy, Ananya Banerjee |
+| India (Delhi) | Varun Arora, Manpreet Sodhi | Nidhi Khanna, Jasleen Kaur |
+| India (Mumbai) | Tushar Joshi, Clive D'Souza | Sonali Sawant, Mansi Doshi |
+| India (Bangalore) | Manjunath Hegde, Karthik Raghavan | Ramya Kini, Parvathy Varma |
 | France | Thomas Martin | Camille Dubois |
 | Poland | Piotr Kowalski | Anna Kowalska |
 | Japan | Sato Haruto | Suzuki Yui |
@@ -163,10 +177,10 @@ For each `(doctor_id, clinic_id, day)`, generate random availability.
 
 | Table | Rows |
 |-------|------|
-| Clinic | 874 |
-| Doctor | ~6,000–7,000 |
-| DoctorClinic | ~8,800 |
-| Availability | ~62,000 |
+| Clinic | 904 |
+| Doctor | 6,968 |
+| DoctorClinic | 9,109 |
+| Availability | 63,763 |
 | Review files | one per doctor with a clinic |
 
 ## 🔷 Schema notes
@@ -216,7 +230,7 @@ WHERE dc.doctor_id = ?;
 ## 🔷 Data Validation Checklist
 Before moving to Phase 4:
 
-- [ ] **Clinics**: 874 inserted; ≥ 5 per city; every new address resolves on Google Maps
+- [ ] **Clinics**: 904 inserted; ≥ 5 per city; every new address resolves on Google Maps
 - [ ] **Doctors**: specialization valid, gender balanced, experience realistic, names match the country
 - [ ] **Mapping**: each new clinic has exactly 10 doctors with 10 different specializations
 - [ ] **Availability**: no empty schedules, no double-booked doctors, realistic distribution

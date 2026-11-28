@@ -1,0 +1,59 @@
+Doctor: Dr. Kavita Gupta
+Doctor ID: 6827
+Specialization: General
+Gender: Female
+Years of experience: 14
+City: Bangalore, India
+Clinics: Jacaranda Clinic (clinic ID 885)
+
+Review 1 for Dr. Kavita Gupta, General, Bangalore
+Rating: 8/10
+Clinic visited: Jacaranda Clinic
+Description: My blood pressure had crept up and Dr. Kavita Gupta walked me through diet changes before suggesting anything else. Three months later my readings were normal.
+
+Review 2 for Dr. Kavita Gupta, General, Bangalore
+Rating: 8/10
+Clinic visited: Jacaranda Clinic
+Description: Dr. Kavita Gupta spotted a mole that looked different from last year and arranged a quick referral. It turned out to be harmless, but I appreciated the care.
+
+Review 3 for Dr. Kavita Gupta, General, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: My annual physical covered a lot of ground, yet some of my questions about supplements got a quick wave-off.
+
+Review 4 for Dr. Kavita Gupta, General, Bangalore
+Rating: 6/10
+Clinic visited: Jacaranda Clinic
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first. I like that she listens to the full story, even if it means the appointment runs behind schedule.
+
+Review 5 for Dr. Kavita Gupta, General, Bangalore
+Rating: 6/10
+Clinic visited: Jacaranda Clinic
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. Friendly manner and careful exam, though I had to ask twice for a copy of my blood work. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 6 for Dr. Kavita Gupta, General, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: The doctor was kind, though the clinic's evening hours are very limited for working people. Referrals from Dr. Kavita Gupta are handled well, but getting test results back took longer than I was told to expect.
+
+Review 7 for Dr. Kavita Gupta, General, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: Good clinical judgment on my recurring chest infections, but the follow-up reminders from Jacaranda Clinic were inconsistent. I got what I needed, but the next available appointment was three weeks away.
+
+Review 8 for Dr. Kavita Gupta, General, Bangalore
+Rating: 8/10
+Clinic visited: Jacaranda Clinic
+Description: Best family doctor I have had; She treats the whole person and not just the symptom list.
+
+Review 9 for Dr. Kavita Gupta, General, Bangalore
+Rating: 6/10
+Clinic visited: Jacaranda Clinic
+Description: Dr. Kavita Gupta is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end. Dr. Kavita Gupta was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 10 for Dr. Kavita Gupta, General, Bangalore
+Rating: 6/10
+Clinic visited: Jacaranda Clinic
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Overall rating for Dr. Kavita Gupta, General, Bangalore: 6.90/10 from 10 reviews

@@ -1,0 +1,69 @@
+Doctor: Dr. Vandana Agarwal
+Doctor ID: 6818
+Specialization: Psychology
+Gender: Female
+Years of experience: 10
+City: Delhi, India
+Clinics: Banyan Health Clinic (clinic ID 884)
+
+Review 1 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: I came in skeptical about therapy and left each session feeling lighter. My confidence at work has noticeably grown.
+
+Review 2 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: Dr. Vandana Agarwal adapted the approach when the first method did not suit me, and that flexibility made all the difference.
+
+Review 3 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 9/10
+Clinic visited: Banyan Health Clinic
+Description: The nurse was friendly and efficient, and the whole visit with Dr. Vandana Agarwal felt well organized from start to finish.
+
+Review 4 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 9/10
+Clinic visited: Banyan Health Clinic
+Description: The assessment for my attention difficulties was detailed and gave me a clear report to share with my employer.
+
+Review 5 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 10/10
+Clinic visited: Banyan Health Clinic
+Description: My anxiety about presenting at work eased noticeably thanks to exposure exercises Dr. Vandana Agarwal designed around my actual job. I asked about the cost before the visit and received an honest estimate that matched the final bill. Highly recommended, and I have already told two colleagues about it.
+
+Review 6 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 10/10
+Clinic visited: Banyan Health Clinic
+Description: The receptionist at Banyan Health Clinic remembered my name and had my forms ready, so check-in took less than a minute. I feel lucky to have found this practice in my area.
+
+Review 7 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: The front desk staff were patient with my elderly father and gave him extra time without making a fuss.
+
+Review 8 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: The staff accommodated my hearing difficulty by speaking clearly and writing down key instructions. Sessions with Dr. Vandana Agarwal start on time and end on time, which is a small thing that made me feel respected.
+
+Review 9 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 9/10
+Clinic visited: Banyan Health Clinic
+Description: Finally, a therapist who explained how my sleep problems and my worry loops were connected. I have no hesitation sending my own relatives here.
+
+Review 10 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: After six sessions of cognitive behavioral therapy, my panic attacks went from daily to rare. Dr. Vandana Agarwal gave me practical tools I still use.
+
+Review 11 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 10/10
+Clinic visited: Banyan Health Clinic
+Description: Never once did I feel rushed, even though the clinic was clearly busy that morning.
+
+Review 12 for Dr. Vandana Agarwal, Psychology, Delhi
+Rating: 7/10
+Clinic visited: Banyan Health Clinic
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Overall rating for Dr. Vandana Agarwal, Psychology, Delhi: 8.67/10 from 12 reviews

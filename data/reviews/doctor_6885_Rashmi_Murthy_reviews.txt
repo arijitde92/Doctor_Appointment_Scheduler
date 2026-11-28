@@ -1,0 +1,49 @@
+Doctor: Dr. Rashmi Murthy
+Doctor ID: 6885
+Specialization: General
+Gender: Female
+Years of experience: 29
+City: Bangalore, India
+Clinics: Lalbagh Family Clinic (clinic ID 894)
+
+Review 1 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 5/10
+Clinic visited: Lalbagh Family Clinic
+Description: Dr. Rashmi Murthy is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end.
+
+Review 2 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 8/10
+Clinic visited: Lalbagh Family Clinic
+Description: Best family doctor I have had; She treats the whole person and not just the symptom list.
+
+Review 3 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 9/10
+Clinic visited: Lalbagh Family Clinic
+Description: The visit began with a short, friendly chat that put me at ease before any examination started. My annual check-up with Dr. Rashmi Murthy took forty minutes, with every screening explained and nothing rushed. I left feeling better than when I arrived, and I plan to return for my next visit.
+
+Review 4 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 9/10
+Clinic visited: Lalbagh Family Clinic
+Description: I always hear back within a day when I leave a question with the nurse at Lalbagh Family Clinic, and Dr. Rashmi Murthy follows up on lab results personally. A same-day slot was found for me at Lalbagh Family Clinic when I called with a worrying symptom. Five stars from me, and I would book again tomorrow.
+
+Review 5 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 6/10
+Clinic visited: Lalbagh Family Clinic
+Description: The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Review 6 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 9/10
+Clinic visited: Lalbagh Family Clinic
+Description: I went in with months of tiredness, and Dr. Rashmi Murthy ordered thyroid and iron tests that finally explained it. The plan was simple and my energy is back. The advice was realistic and fit my budget, with generic medicine suggested where it was suitable.
+
+Review 7 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 6/10
+Clinic visited: Lalbagh Family Clinic
+Description: The advice on my weight and sleep was sensible, though I wished for more concrete targets and a written plan.
+
+Review 8 for Dr. Rashmi Murthy, General, Bangalore
+Rating: 7/10
+Clinic visited: Lalbagh Family Clinic
+Description: Dr. Rashmi Murthy was thoughtful and clear, though the front desk was disorganized and lost my first referral form. My annual physical covered a lot of ground, yet some of my questions about supplements got a quick wave-off. Decent care overall, and I will probably return unless I find something closer.
+
+Overall rating for Dr. Rashmi Murthy, General, Bangalore: 7.38/10 from 8 reviews

@@ -1,0 +1,54 @@
+Doctor: Dr. Rukhsana Sayyed
+Doctor ID: 6933
+Specialization: Pulmonology
+Gender: Female
+Years of experience: 11
+City: Mumbai, India
+Clinics: Kesar Clinic (clinic ID 900)
+
+Review 1 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 10/10
+Clinic visited: Kesar Clinic
+Description: Clear, honest answers from Dr. Rukhsana Sayyed about my shortness of breath, and no unnecessary tests were ordered.
+
+Review 2 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Kesar Clinic
+Description: Good advice about triggers, but the clinic's phone line is difficult to get through to. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Review 3 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 4/10
+Clinic visited: Kesar Clinic
+Description: My referral was sent to the wrong specialist and I lost a month before the mistake was found. My persistent cough was labelled as allergies by Dr. Rukhsana Sayyed without any chest examination or breathing test.
+
+Review 4 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 6/10
+Clinic visited: Kesar Clinic
+Description: Knowledgeable about my COPD, though the visits are short and I often think of questions afterwards. The doctor was kind, though the clinic's evening hours are very limited for working people. I will give it one more visit before I decide whether to stay.
+
+Review 5 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Kesar Clinic
+Description: Helpful and honest about my prognosis, Dr. Rukhsana Sayyed could still have given me more written material to take home. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 6 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Kesar Clinic
+Description: Getting to Kesar Clinic by public transport in Mumbai was easy, and there is a step-free entrance for wheelchairs. The spirometry test was explained step by step, and Dr. Rukhsana Sayyed put the results in context with a clear picture of my lung function.
+
+Review 7 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Kesar Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. Pleasant manner and careful lung exam, though the waiting time at Kesar Clinic regularly exceeded forty minutes.
+
+Review 8 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 5/10
+Clinic visited: Kesar Clinic
+Description: Dr. Rukhsana Sayyed adjusted my asthma medication well, but the breathing test appointment was a month away.
+
+Review 9 for Dr. Rukhsana Sayyed, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Kesar Clinic
+Description: The sleep study was thorough, yet I waited several weeks for the report and a call to discuss it.
+
+Overall rating for Dr. Rukhsana Sayyed, Pulmonology, Mumbai: 6.89/10 from 9 reviews

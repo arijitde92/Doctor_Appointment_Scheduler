@@ -1,0 +1,49 @@
+Doctor: Dr. Murali Sundaram
+Doctor ID: 6834
+Specialization: Psychiatry
+Gender: Male
+Years of experience: 14
+City: Bangalore, India
+Clinics: Hoysala Medical Centre (clinic ID 886); Tunga Care Clinic (clinic ID 889); Kanakambara Clinic (clinic ID 892)
+
+Review 1 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Tunga Care Clinic
+Description: The new medication helped, although side effects were not explained as fully as I would have liked. Good bedside manner from Dr. Murali Sundaram, but the parking near Tunga Care Clinic is limited and I had to circle for fifteen minutes. Decent care overall, and I will probably return unless I find something closer.
+
+Review 2 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Tunga Care Clinic
+Description: Careful with prescribing and very kind, but the appointments are short and often feel like medication checks only. I might recommend this doctor, with the caveat that you should expect delays.
+
+Review 3 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 5/10
+Clinic visited: Tunga Care Clinic
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork.
+
+Review 4 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 6/10
+Clinic visited: Hoysala Medical Centre
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable. Good listener, yet the refill process at Hoysala Medical Centre is slow and requires several phone calls. Worth trying, but I would not call it the best option in the area.
+
+Review 5 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 5/10
+Clinic visited: Kanakambara Clinic
+Description: Dr. Murali Sundaram is knowledgeable, though I waited several weeks for my first appointment. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Review 6 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: Dr. Murali Sundaram was thoughtful and clear, though the front desk was disorganized and lost my first referral form. Helpful diagnosis, though the billing for my first long assessment was confusing.
+
+Review 7 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 7/10
+Clinic visited: Hoysala Medical Centre
+Description: The doctor was kind, though the clinic's evening hours are very limited for working people. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 8 for Dr. Murali Sundaram, Psychiatry, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: Appointment reminders came by text and email, and rescheduling took two taps.
+
+Overall rating for Dr. Murali Sundaram, Psychiatry, Bangalore: 6.38/10 from 8 reviews

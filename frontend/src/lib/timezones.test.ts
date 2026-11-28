@@ -18,11 +18,16 @@ import {
 
 describe("city catalog", () => {
   it("lists every seeded city once, each with a valid IANA zone", () => {
-    expect(CITY_CATALOG.length).toBe(170);
+    expect(CITY_CATALOG.length).toBe(173);
     expect(new Set(CITY_CATALOG.map((c) => c.city)).size).toBe(CITY_CATALOG.length);
     expect(CITY_CATALOG.every((c) => isValidTimeZone(c.timeZone))).toBe(true);
     expect(CITIES_BY_COUNTRY.length).toBe(44);
-    expect(CITIES_BY_COUNTRY.find(([country]) => country === "India")?.[1].map((c) => c.city)).toEqual(["Kolkata"]);
+    expect(CITIES_BY_COUNTRY.find(([country]) => country === "India")?.[1].map((c) => c.city)).toEqual([
+      "Bangalore",
+      "Delhi",
+      "Kolkata",
+      "Mumbai",
+    ]);
   });
 
   it("finds cities regardless of case and accents", () => {

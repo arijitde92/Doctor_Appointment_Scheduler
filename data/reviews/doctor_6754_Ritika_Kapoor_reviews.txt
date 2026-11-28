@@ -1,0 +1,59 @@
+Doctor: Dr. Ritika Kapoor
+Doctor ID: 6754
+Specialization: Pathology
+Gender: Female
+Years of experience: 7
+City: Delhi, India
+Clinics: Gulmohar Family Clinic (clinic ID 875); Neem Tree Health Centre (clinic ID 876)
+
+Review 1 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: Good explanation of the biopsy, but the invoice arrived before I understood what was being charged.
+
+Review 2 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 8/10
+Clinic visited: Neem Tree Health Centre
+Description: A translator was arranged for my mother without us asking twice, and Dr. Ritika Kapoor spoke directly to her throughout. The lab at Neem Tree Health Centre had a quick, friendly blood draw and the phlebotomist found my vein on the first try. Five stars from me, and I would book again tomorrow.
+
+Review 3 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time. Helpful in clarifying a borderline result, though Dr. Ritika Kapoor gave little guidance about whether to repeat it.
+
+Review 4 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 8/10
+Clinic visited: Gulmohar Family Clinic
+Description: The staff and Dr. Ritika Kapoor patiently went through my cholesterol and glucose numbers and explained what each meant for me. Booking online at Gulmohar Family Clinic was simple, and I got a confirmation text with clear directions and a reminder the day before.
+
+Review 5 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 8/10
+Clinic visited: Neem Tree Health Centre
+Description: She explained how the pathology findings would shape my treatment, and I felt properly informed for my oncology visit. I would happily recommend this doctor to friends and family.
+
+Review 6 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 9/10
+Clinic visited: Neem Tree Health Centre
+Description: Careful handling of a sensitive pregnancy blood test, with discreet and kind delivery of the news.
+
+Review 7 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 8/10
+Clinic visited: Gulmohar Family Clinic
+Description: The biopsy report was returned in three days, and Dr. Ritika Kapoor took time on the phone to explain every term in it. Dr. Ritika Kapoor looked me in the eye, listened to the whole story and only then started typing.
+
+Review 8 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: Accurate results and quick service, but the report used a lot of jargon, and I needed my doctor to translate.
+
+Review 9 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 4/10
+Clinic visited: Gulmohar Family Clinic
+Description: The waiting room at Gulmohar Family Clinic was overcrowded and there was nowhere to sit, even for elderly patients. My sample was labelled incorrectly and I had to return for a repeat blood draw.
+
+Review 10 for Dr. Ritika Kapoor, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day. The blood draw was painless, but the waiting area at Gulmohar Family Clinic was crowded in the early morning.
+
+Overall rating for Dr. Ritika Kapoor, Pathology, Delhi: 7.30/10 from 10 reviews

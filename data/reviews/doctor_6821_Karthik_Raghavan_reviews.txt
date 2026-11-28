@@ -1,0 +1,49 @@
+Doctor: Dr. Karthik Raghavan
+Doctor ID: 6821
+Specialization: Psychology
+Gender: Male
+Years of experience: 3
+City: Bangalore, India
+Clinics: Jacaranda Clinic (clinic ID 885); Hoysala Medical Centre (clinic ID 886); Champaka Family Clinic (clinic ID 888)
+
+Review 1 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 8/10
+Clinic visited: Champaka Family Clinic
+Description: Warm, patient and honest, Dr. Karthik Raghavan told me what progress to expect and it matched reality. Dr. Karthik Raghavan drew a quick sketch to explain what was going on, which helped me remember it afterwards. Without doubt I will return, and I am glad I stayed with this doctor.
+
+Review 2 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 10/10
+Clinic visited: Champaka Family Clinic
+Description: He has a calm way of asking the difficult questions that makes it feel safe to answer honestly. A translator was arranged for my mother without us asking twice, and Dr. Karthik Raghavan spoke directly to her throughout. I would happily recommend this doctor to friends and family.
+
+Review 3 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 8/10
+Clinic visited: Jacaranda Clinic
+Description: The assessment for my attention difficulties was detailed and gave me a clear report to share with my employer. The telehealth appointment started on time, the video was clear, and a prescription was waiting at my pharmacy within the hour.
+
+Review 4 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 9/10
+Clinic visited: Jacaranda Clinic
+Description: I came in skeptical about therapy and left each session feeling lighter. My confidence at work has noticeably grown.
+
+Review 5 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 9/10
+Clinic visited: Champaka Family Clinic
+Description: I never felt judged by Dr. Karthik Raghavan when talking about my burnout, and the sessions gave me language for things I could not explain before.
+
+Review 6 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 7/10
+Clinic visited: Hoysala Medical Centre
+Description: The explanation of my results was clear, but the printed report came late and had a typo in my date of birth.
+
+Review 7 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 8/10
+Clinic visited: Champaka Family Clinic
+Description: Easy to talk to, quick to respond and clear about next steps, which is all I really ask of a doctor. The office in Bangalore is quiet and private, and the receptionist never mentions anything in front of other patients.
+
+Review 8 for Dr. Karthik Raghavan, Psychology, Bangalore
+Rating: 10/10
+Clinic visited: Jacaranda Clinic
+Description: Working through my grief felt guided but never forced, and we always ended each session with something concrete to try.
+
+Overall rating for Dr. Karthik Raghavan, Psychology, Bangalore: 8.62/10 from 8 reviews

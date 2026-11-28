@@ -1,0 +1,49 @@
+Doctor: Dr. Jignesh Modi
+Doctor ID: 6965
+Specialization: Pulmonology
+Gender: Male
+Years of experience: 22
+City: Mumbai, India
+Clinics: Monsoon Family Clinic (clinic ID 904)
+
+Review 1 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: Never once did I feel rushed, even though the clinic was clearly busy that morning. I will be coming back for all my future check-ups.
+
+Review 2 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 10/10
+Clinic visited: Monsoon Family Clinic
+Description: The practice in Mumbai is easy to find, has parking nearby and opens early enough for me to fit in a visit before work. After years of poorly controlled asthma, Dr. Jignesh Modi reviewed my inhaler technique and adjusted my plan. I now sleep through the night without wheezing.
+
+Review 3 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: The allergy-related asthma triggers we identified have made a visible difference to my winters in Mumbai. Dr. Jignesh Modi double-checked my allergy list before prescribing anything, and that careful habit earned my trust.
+
+Review 4 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: Getting to Monsoon Family Clinic by public transport in Mumbai was easy, and there is a step-free entrance for wheelchairs.
+
+Review 5 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: Quitting smoking felt possible for the first time because the advice from Dr. Jignesh Modi was practical and never preachy. Highly recommended, and I have already told two colleagues about it.
+
+Review 6 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: Staff treated my teenage daughter with respect and gave her a private moment to ask questions. Dr. Jignesh Modi explained my lung nodule follow-up schedule calmly, which took away weeks of worry.
+
+Review 7 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: When I emailed a question, I received a thoughtful reply the next morning, which is far better than I expected. He took my chronic cough seriously, ordered a chest scan and found the cause within two weeks.
+
+Review 8 for Dr. Jignesh Modi, Pulmonology, Mumbai
+Rating: 10/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Jignesh Modi used a calm, steady voice that settled my nerves before a stressful procedure. My sleep apnea diagnosis came with a patient walkthrough of the CPAP machine, mask fitting and troubleshooting.
+
+Overall rating for Dr. Jignesh Modi, Pulmonology, Mumbai: 8.88/10 from 8 reviews

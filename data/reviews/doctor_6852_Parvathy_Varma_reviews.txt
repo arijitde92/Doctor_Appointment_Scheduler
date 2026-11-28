@@ -1,0 +1,54 @@
+Doctor: Dr. Parvathy Varma
+Doctor ID: 6852
+Specialization: Radiology
+Gender: Female
+Years of experience: 19
+City: Bangalore, India
+Clinics: Tunga Care Clinic (clinic ID 889)
+
+Review 1 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Tunga Care Clinic
+Description: Everything was explained in plain English by Dr. Parvathy Varma, and nothing was left to guess. My child's ultrasound was handled gently, and the radiologist chatted with them to keep them calm.
+
+Review 2 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Tunga Care Clinic
+Description: The MRI technologist explained every noise and kept me informed through the headphones, and Dr. Parvathy Varma sent a clear report within a day.
+
+Review 3 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Tunga Care Clinic
+Description: The front desk staff were patient with my elderly father and gave him extra time without making a fuss. Booking a CT scan online at Tunga Care Clinic took two minutes, and I was in and out within forty minutes.
+
+Review 4 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Tunga Care Clinic
+Description: Images from Tunga Care Clinic were uploaded to the patient portal the same afternoon, and sharing them with my specialist was effortless.
+
+Review 5 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Tunga Care Clinic
+Description: I was impressed by how well the nurse, receptionist and doctor shared information, so I never had to repeat myself. I would happily recommend this doctor to friends and family.
+
+Review 6 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Tunga Care Clinic
+Description: She was upfront about what could and could not be treated, and did not oversell any option. The mammogram was quicker and more comfortable than I feared, and the staff and Dr. Parvathy Varma were respectful throughout.
+
+Review 7 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Tunga Care Clinic
+Description: I get claustrophobic in scanners, and the team offered a mild option and a mirror setup that made the MRI manageable.
+
+Review 8 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Tunga Care Clinic
+Description: The visit began with a short, friendly chat that put me at ease before any examination started. I will be coming back for all my future check-ups.
+
+Review 9 for Dr. Parvathy Varma, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Tunga Care Clinic
+Description: The nurse was friendly and efficient, and the whole visit with Dr. Parvathy Varma felt well organized from start to finish. The report from Dr. Parvathy Varma was detailed but written so a non-medical person could follow it, with a short summary at the top. Worth every minute of travel, and I would go again without a second thought.
+
+Overall rating for Dr. Parvathy Varma, Radiology, Bangalore: 8.56/10 from 9 reviews

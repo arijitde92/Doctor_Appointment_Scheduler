@@ -1,0 +1,59 @@
+Doctor: Dr. Priya Tiwari
+Doctor ID: 6941
+Specialization: Pulmonology
+Gender: Female
+Years of experience: 5
+City: Mumbai, India
+Clinics: Banganga Clinic (clinic ID 901)
+
+Review 1 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: The nurse was friendly and efficient, and the whole visit with Dr. Priya Tiwari felt well organized from start to finish. After a bad bout of pneumonia, the follow-up care was careful and I felt fully recovered by the final scan.
+
+Review 2 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: She was upfront about what could and could not be treated, and did not oversell any option.
+
+Review 3 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 8/10
+Clinic visited: Banganga Clinic
+Description: Clear, honest answers from Dr. Priya Tiwari about my shortness of breath, and no unnecessary tests were ordered. A same-day slot was found for me at Banganga Clinic when I called with a worrying symptom.
+
+Review 4 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Banganga Clinic
+Description: Dr. Priya Tiwari adjusted my asthma medication well, but the breathing test appointment was a month away. The explanation of my results was clear, but the printed report came late and had a typo in my date of birth. I would come back, but only if the waiting time improves.
+
+Review 5 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 10/10
+Clinic visited: Banganga Clinic
+Description: I always leave Dr. Priya Tiwari's office with a written summary of my breathing test results and what changed since the last visit.
+
+Review 6 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 10/10
+Clinic visited: Banganga Clinic
+Description: Living with COPD is easier now that I have a written action plan and a pulmonary rehab referral from Dr. Priya Tiwari. The front desk staff were patient with my elderly father and gave him extra time without making a fuss.
+
+Review 7 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: She took my chronic cough seriously, ordered a chest scan and found the cause within two weeks. I felt like a person rather than a case number, and she asked about my life as well as my symptoms.
+
+Review 8 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: She called personally with my scan results and walked me through what the findings did and did not mean. I would happily recommend this doctor to friends and family.
+
+Review 9 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 5/10
+Clinic visited: Banganga Clinic
+Description: The sleep study was thorough, yet I waited several weeks for the report and a call to discuss it. Decent care overall, and I will probably return unless I find something closer.
+
+Review 10 for Dr. Priya Tiwari, Pulmonology, Mumbai
+Rating: 8/10
+Clinic visited: Banganga Clinic
+Description: The practice in Mumbai is easy to find, has parking nearby and opens early enough for me to fit in a visit before work. My sleep apnea diagnosis came with a patient walkthrough of the CPAP machine, mask fitting and troubleshooting. I will be recommending this clinic to anyone who asks me for advice.
+
+Overall rating for Dr. Priya Tiwari, Pulmonology, Mumbai: 8.40/10 from 10 reviews

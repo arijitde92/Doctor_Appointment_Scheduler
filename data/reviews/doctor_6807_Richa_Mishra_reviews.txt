@@ -1,0 +1,54 @@
+Doctor: Dr. Richa Mishra
+Doctor ID: 6807
+Specialization: Gastroenterology
+Gender: Female
+Years of experience: 15
+City: Delhi, India
+Clinics: Peepal Tree Clinic (clinic ID 883)
+
+Review 1 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 7/10
+Clinic visited: Peepal Tree Clinic
+Description: I got what I needed, but the next available appointment was three weeks away.
+
+Review 2 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 7/10
+Clinic visited: Peepal Tree Clinic
+Description: Knowledgeable about my reflux, Dr. Richa Mishra still gave diet advice that felt generic and not tailored to my habits.
+
+Review 3 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 8/10
+Clinic visited: Peepal Tree Clinic
+Description: Results of the biopsy were shared within a week, with a phone call to walk me through them. This is the first doctor I have trusted completely in years.
+
+Review 4 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 6/10
+Clinic visited: Peepal Tree Clinic
+Description: The explanation of my results was clear, but the printed report came late and had a typo in my date of birth.
+
+Review 5 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 6/10
+Clinic visited: Peepal Tree Clinic
+Description: Good care during my endoscopy, although the recovery area was crowded and noisy. Quick appointment and a fair price in Delhi, but the staff seemed overwhelmed and a bit curt on the phone. I would come back, but only if the waiting time improves.
+
+Review 6 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 10/10
+Clinic visited: Peepal Tree Clinic
+Description: My constant bloating was traced to a lactose issue in two visits, with sensible advice and no pointless extra tests. A translator was arranged for my mother without us asking twice, and Dr. Richa Mishra spoke directly to her throughout.
+
+Review 7 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 10/10
+Clinic visited: Peepal Tree Clinic
+Description: Dr. Richa Mishra was honest about which of my symptoms needed tests and which only needed time, and that saved me a lot of worry. The practice in Delhi is easy to find, has parking nearby and opens early enough for me to fit in a visit before work.
+
+Review 8 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 7/10
+Clinic visited: Peepal Tree Clinic
+Description: Dr. Richa Mishra was thoughtful and clear, though the front desk was disorganized and lost my first referral form. Dr. Richa Mishra is thorough, but I waited nearly two months to get the first available slot. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 9 for Dr. Richa Mishra, Gastroenterology, Delhi
+Rating: 5/10
+Clinic visited: Peepal Tree Clinic
+Description: Helpful and kind, but I received results by letter with no explanation and had to book another visit to understand them. I will give it one more visit before I decide whether to stay.
+
+Overall rating for Dr. Richa Mishra, Gastroenterology, Delhi: 7.33/10 from 9 reviews

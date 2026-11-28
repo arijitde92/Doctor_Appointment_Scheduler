@@ -1,0 +1,49 @@
+Doctor: Dr. Nikhil Kohli
+Doctor ID: 6770
+Specialization: Neurology
+Gender: Male
+Years of experience: 6
+City: Delhi, India
+Clinics: Yamuna Care Clinic (clinic ID 877); Raisina Medical Centre (clinic ID 879); Peepal Tree Clinic (clinic ID 883)
+
+Review 1 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 5/10
+Clinic visited: Peepal Tree Clinic
+Description: The migraine plan has helped, though the first medication caused side effects that were not fully explained. Booking was easy online, but the confirmation email contained the wrong address for Peepal Tree Clinic. Worth trying, but I would not call it the best option in the area.
+
+Review 2 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 7/10
+Clinic visited: Peepal Tree Clinic
+Description: Supportive about my diagnosis, yet follow-up appointments with Dr. Nikhil Kohli at Peepal Tree Clinic are difficult to schedule.
+
+Review 3 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 8/10
+Clinic visited: Raisina Medical Centre
+Description: My test results arrived in the portal within two days, together with a short note that made sense.
+
+Review 4 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 8/10
+Clinic visited: Yamuna Care Clinic
+Description: The receptionist at Yamuna Care Clinic remembered my name and had my forms ready, so check-in took less than a minute.
+
+Review 5 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 9/10
+Clinic visited: Raisina Medical Centre
+Description: I felt listened to about my numb hands, and the nerve conduction test was done promptly at Raisina Medical Centre.
+
+Review 6 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 5/10
+Clinic visited: Raisina Medical Centre
+Description: Good thorough exam, but I had to chase the clinic for the written report that my insurer requested.
+
+Review 7 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 5/10
+Clinic visited: Yamuna Care Clinic
+Description: Careful assessment of my memory issues, though I would have liked more information on support services.
+
+Review 8 for Dr. Nikhil Kohli, Neurology, Delhi
+Rating: 6/10
+Clinic visited: Raisina Medical Centre
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. Dr. Nikhil Kohli explained my results well, although the visit felt short for such a complex condition.
+
+Overall rating for Dr. Nikhil Kohli, Neurology, Delhi: 6.62/10 from 8 reviews

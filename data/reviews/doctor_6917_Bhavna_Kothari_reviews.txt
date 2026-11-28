@@ -1,0 +1,49 @@
+Doctor: Dr. Bhavna Kothari
+Doctor ID: 6917
+Specialization: Pathology
+Gender: Female
+Years of experience: 13
+City: Mumbai, India
+Clinics: Mogra Family Clinic (clinic ID 897); Banganga Clinic (clinic ID 901)
+
+Review 1 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Banganga Clinic
+Description: The front desk staff were patient with my elderly father and gave him extra time without making a fuss.
+
+Review 2 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 10/10
+Clinic visited: Banganga Clinic
+Description: The advice was realistic and fit my budget, with generic medicine suggested where it was suitable.
+
+Review 3 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: The visit began with a short, friendly chat that put me at ease before any examination started.
+
+Review 4 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Mogra Family Clinic
+Description: The staff and Dr. Bhavna Kothari patiently went through my cholesterol and glucose numbers and explained what each meant for me.
+
+Review 5 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 10/10
+Clinic visited: Mogra Family Clinic
+Description: I asked about the cost before the visit and received an honest estimate that matched the final bill. Clear sample collection instructions, a labelled container and a courier option that saved me a trip across Mumbai.
+
+Review 6 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 10/10
+Clinic visited: Mogra Family Clinic
+Description: Dr. Bhavna Kothari double-checked my allergy list before prescribing anything, and that careful habit earned my trust. Without doubt I will return, and I am glad I stayed with this doctor.
+
+Review 7 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 10/10
+Clinic visited: Mogra Family Clinic
+Description: The lab at Mogra Family Clinic had a quick, friendly blood draw and the phlebotomist found my vein on the first try. I was called in within five minutes of my appointment time at Mogra Family Clinic, which is rare and much appreciated.
+
+Review 8 for Dr. Bhavna Kothari, Pathology, Mumbai
+Rating: 8/10
+Clinic visited: Banganga Clinic
+Description: The biopsy report was returned in three days, and Dr. Bhavna Kothari took time on the phone to explain every term in it. I felt like a person rather than a case number, and she asked about my life as well as my symptoms.
+
+Overall rating for Dr. Bhavna Kothari, Pathology, Mumbai: 9.12/10 from 8 reviews

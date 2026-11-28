@@ -1,0 +1,59 @@
+Doctor: Dr. Sonali Sawant
+Doctor ID: 6956
+Specialization: Neurology
+Gender: Female
+Years of experience: 2
+City: Mumbai, India
+Clinics: Mangrove Health Centre (clinic ID 903)
+
+Review 1 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 6/10
+Clinic visited: Mangrove Health Centre
+Description: I got what I needed, but the next available appointment was three weeks away.
+
+Review 2 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 6/10
+Clinic visited: Mangrove Health Centre
+Description: Supportive about my diagnosis, yet follow-up appointments with Dr. Sonali Sawant at Mangrove Health Centre are difficult to schedule. I would come back, but only if the waiting time improves.
+
+Review 3 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Mangrove Health Centre
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. The migraine plan has helped, though the first medication caused side effects that were not fully explained. I will give it one more visit before I decide whether to stay.
+
+Review 4 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Mangrove Health Centre
+Description: Highly knowledgeable and kind, but the waiting list for a new appointment stretched to nearly two months.
+
+Review 5 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 8/10
+Clinic visited: Mangrove Health Centre
+Description: My epilepsy medication was adjusted carefully, with clear guidance on driving, sleep and what to do after a missed dose.
+
+Review 6 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 4/10
+Clinic visited: Mangrove Health Centre
+Description: After a long wait, my appointment with Dr. Sonali Sawant lasted a few minutes and ended with a new prescription and no discussion. After this experience I am looking for a new doctor who will take time to listen.
+
+Review 7 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 5/10
+Clinic visited: Mangrove Health Centre
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable.
+
+Review 8 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 6/10
+Clinic visited: Mangrove Health Centre
+Description: Dr. Sonali Sawant explained my results well, although the visit felt short for such a complex condition. I liked the advice I got from Dr. Sonali Sawant, but I would have liked more time to ask follow-up questions before the visit ended. Worth trying, but I would not call it the best option in the area.
+
+Review 9 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Mangrove Health Centre
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 10 for Dr. Sonali Sawant, Neurology, Mumbai
+Rating: 6/10
+Clinic visited: Mangrove Health Centre
+Description: Careful assessment of my memory issues, though I would have liked more information on support services.
+
+Overall rating for Dr. Sonali Sawant, Neurology, Mumbai: 6.20/10 from 10 reviews

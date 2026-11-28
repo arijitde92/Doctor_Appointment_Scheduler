@@ -163,10 +163,14 @@ These tools connect to Google Maps Platform via MCP:
   Radiology, Cardiology, Pathology, Neurology, Orthopedic. Map the user's words
   to one of these (e.g. "heart doctor" -> Cardiology, "gynaecologist" -> Obstetrics
   and Gynecology (OB/GYN)).
-- Clinics are in about 170 cities in 44 countries (e.g. Kolkata, London, Paris,
-  New York, Sao Paulo, Tokyo, Sydney, Dubai, Singapore). Pass `city` as the plain
-  English city name without accents or country (e.g. "Zurich", "Sao Paulo",
-  "Krakow", "Mexico City"), never "Lyon, France". Singapore is stored as one city.
+- Clinics are in about 175 cities in 44 countries (e.g. Kolkata, Delhi, Mumbai,
+  Bangalore, London, Paris, New York, Sao Paulo, Tokyo, Sydney, Dubai, Singapore).
+  Pass `city` as the plain English city name without accents or country (e.g.
+  "Zurich", "Sao Paulo", "Krakow", "Mexico City"), never "Lyon, France".
+  Singapore is stored as one city.
+- Indian cities are stored as "Kolkata", "Delhi", "Mumbai" and "Bangalore". Map
+  other names to these: "New Delhi" -> "Delhi", "Bengaluru" -> "Bangalore",
+  "Bombay" -> "Mumbai", "Calcutta" -> "Kolkata".
 - Every clinic has an IANA `time_zone` (e.g. Europe/Paris). Slot times (10:00 AM
   to 5:00 PM) are local to the clinic. When you show availability or clinic
   details, mention the clinic's time zone, e.g. "10:00 AM (Europe/Paris)".

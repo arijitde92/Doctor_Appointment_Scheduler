@@ -1,0 +1,49 @@
+Doctor: Dr. Praveen Naidu
+Doctor ID: 6822
+Specialization: Radiology
+Gender: Male
+Years of experience: 2
+City: Bangalore, India
+Clinics: Jacaranda Clinic (clinic ID 885); Sampige Clinic (clinic ID 887); Kanakambara Clinic (clinic ID 892)
+
+Review 1 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time. The report from Dr. Praveen Naidu was thorough, though full of technical terms that needed my regular doctor to translate. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 2 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 10/10
+Clinic visited: Jacaranda Clinic
+Description: The MRI technologist explained every noise and kept me informed through the headphones, and Dr. Praveen Naidu sent a clear report within a day. Never once did I feel rushed, even though the clinic was clearly busy that morning.
+
+Review 3 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Jacaranda Clinic
+Description: The staff at Jacaranda Clinic in Bangalore explained the contrast dye and its side effects before I signed anything. Dr. Praveen Naidu looked me in the eye, listened to the whole story and only then started typing. I feel lucky to have found this practice in my area.
+
+Review 4 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 10/10
+Clinic visited: Kanakambara Clinic
+Description: Reviewing my X-ray together with Dr. Praveen Naidu on the screen made it much easier to understand my arthritis. Five stars from me, and I would book again tomorrow.
+
+Review 5 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: My MRI was comfortable, but getting a copy of the images on disc took several requests. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 6 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: I get claustrophobic in scanners, and the team offered a mild option and a mirror setup that made the MRI manageable. I asked about the cost before the visit and received an honest estimate that matched the final bill.
+
+Review 7 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: A translator was arranged for my mother without us asking twice, and Dr. Praveen Naidu spoke directly to her throughout. The report from Dr. Praveen Naidu was detailed but written so a non-medical person could follow it, with a short summary at the top.
+
+Review 8 for Dr. Praveen Naidu, Radiology, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: The doctor was kind, though the clinic's evening hours are very limited for working people. Worth trying, but I would not call it the best option in the area.
+
+Overall rating for Dr. Praveen Naidu, Radiology, Bangalore: 8.50/10 from 8 reviews

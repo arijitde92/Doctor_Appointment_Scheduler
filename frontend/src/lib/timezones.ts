@@ -55,7 +55,10 @@ export function browserTimeZone(): string | undefined {
 
 /** City preselected in the search form: one in the patient's own time zone, else Kolkata. */
 export function defaultCity(timeZone: string | undefined = browserTimeZone()): string {
-  return CITY_CATALOG.find((c) => c.timeZone === timeZone)?.city ?? DEFAULT_CITY;
+  const matches = CITY_CATALOG.filter((c) => c.timeZone === timeZone);
+  if (!matches.length || matches.some((c) => c.city === DEFAULT_CITY)) return DEFAULT_CITY;
+  // Several cities can share a zone (e.g. America/New_York): start on the one with the most clinics.
+  return matches.reduce((best, c) => (c.clinics > best.clinics ? c : best)).city;
 }
 
 /** Minutes that `timeZone` is ahead of UTC at the instant `at`. */

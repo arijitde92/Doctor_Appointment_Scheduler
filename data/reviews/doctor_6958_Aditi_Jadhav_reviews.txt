@@ -1,0 +1,69 @@
+Doctor: Dr. Aditi Jadhav
+Doctor ID: 6958
+Specialization: General
+Gender: Female
+Years of experience: 20
+City: Mumbai, India
+Clinics: Mangrove Health Centre (clinic ID 903)
+
+Review 1 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 7/10
+Clinic visited: Mangrove Health Centre
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 2 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 8/10
+Clinic visited: Mangrove Health Centre
+Description: She remembered my father's diabetes history without me prompting and adjusted my screening schedule accordingly.
+
+Review 3 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 8/10
+Clinic visited: Mangrove Health Centre
+Description: The office has a dedicated phone line for urgent concerns, and a real person answered within a minute. I will be recommending this clinic to anyone who asks me for advice.
+
+Review 4 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 10/10
+Clinic visited: Mangrove Health Centre
+Description: Good at saying 'I don't know yet, let's test for that' instead of guessing. That honesty makes me trust the advice. When I emailed a question, I received a thoughtful reply the next morning, which is far better than I expected. My whole family is switching over after seeing how good the care was.
+
+Review 5 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 8/10
+Clinic visited: Mangrove Health Centre
+Description: The visit began with a short, friendly chat that put me at ease before any examination started. As a new patient in Mumbai, I felt welcomed at Mangrove Health Centre, and my whole history was reviewed in one relaxed visit. Highly recommended, and I have already told two colleagues about it.
+
+Review 6 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 9/10
+Clinic visited: Mangrove Health Centre
+Description: Never once did I feel rushed, even though the clinic was clearly busy that morning. Managing my type 2 diabetes with Dr. Aditi Jadhav has been steady and practical, with quarterly blood sugar reviews and no lectures. Worth every minute of travel, and I would go again without a second thought.
+
+Review 7 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 10/10
+Clinic visited: Mangrove Health Centre
+Description: My annual check-up with Dr. Aditi Jadhav took forty minutes, with every screening explained and nothing rushed. I felt like a person rather than a case number, and she asked about my life as well as my symptoms.
+
+Review 8 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 10/10
+Clinic visited: Mangrove Health Centre
+Description: I went in with months of tiredness, and Dr. Aditi Jadhav ordered thyroid and iron tests that finally explained it. The plan was simple and my energy is back. Sensitive questions were handled by Dr. Aditi Jadhav with discretion and without a hint of judgment. I feel lucky to have found this practice in my area.
+
+Review 9 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 10/10
+Clinic visited: Mangrove Health Centre
+Description: Dr. Aditi Jadhav double-checked my allergy list before prescribing anything, and that careful habit earned my trust.
+
+Review 10 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 8/10
+Clinic visited: Mangrove Health Centre
+Description: Getting to Mangrove Health Centre from across Mumbai was easy, and the same-week appointment saved me an urgent care trip. Everything was explained in plain English by Dr. Aditi Jadhav, and nothing was left to guess.
+
+Review 11 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 10/10
+Clinic visited: Mangrove Health Centre
+Description: Paperwork at Mangrove Health Centre was kept to a minimum, and the staff helped me complete the insurance form.
+
+Review 12 for Dr. Aditi Jadhav, General, Mumbai
+Rating: 10/10
+Clinic visited: Mangrove Health Centre
+Description: My blood pressure had crept up and Dr. Aditi Jadhav walked me through diet changes before suggesting anything else. Three months later my readings were normal. I came away understanding my condition better than I have in years of previous appointments.
+
+Overall rating for Dr. Aditi Jadhav, General, Mumbai: 9.00/10 from 12 reviews

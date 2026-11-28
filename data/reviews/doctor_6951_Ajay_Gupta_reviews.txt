@@ -1,0 +1,49 @@
+Doctor: Dr. Ajay Gupta
+Doctor ID: 6951
+Specialization: Pediatrics
+Gender: Male
+Years of experience: 2
+City: Mumbai, India
+Clinics: Western Ghats Clinic (clinic ID 902)
+
+Review 1 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: A translator was arranged for my mother without us asking twice, and Dr. Ajay Gupta spoke directly to her throughout. Our family has been coming for years, and he remembers each child's history and personality.
+
+Review 2 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: Dr. Ajay Gupta is thorough with exams, but the after-hours phone line at Western Ghats Clinic is hard to reach.
+
+Review 3 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Quick appointment and a fair price in Mumbai, but the staff seemed overwhelmed and a bit curt on the phone. We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait.
+
+Review 4 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: My referral letter was written on the spot, and the specialist's office had my details before I called. The waiting room in Mumbai has a play corner and separate seating for sick children, which I really valued. I feel lucky to have found this practice in my area.
+
+Review 5 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 5/10
+Clinic visited: Western Ghats Clinic
+Description: The developmental screening was useful; the paperwork afterwards was confusing and took several calls to sort out. I got what I needed, but the next available appointment was three weeks away.
+
+Review 6 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day. Caring and gentle with my child, Dr. Ajay Gupta nonetheless ran forty minutes behind schedule at most appointments. Worth trying, but I would not call it the best option in the area.
+
+Review 7 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: I felt like a person rather than a case number, and he asked about my life as well as my symptoms. Our newborn check-ups with Dr. Ajay Gupta were reassuring; every question about feeding and sleep got a calm, practical answer. Five stars from me, and I would book again tomorrow.
+
+Review 8 for Dr. Ajay Gupta, Pediatrics, Mumbai
+Rating: 4/10
+Clinic visited: Western Ghats Clinic
+Description: We were left waiting over an hour with a sick, crying baby and received no apology. The prescription from Dr. Ajay Gupta was not the one we discussed, and I only noticed when I got home. I left disappointed and will take my business to another clinic.
+
+Overall rating for Dr. Ajay Gupta, Pediatrics, Mumbai: 6.62/10 from 8 reviews

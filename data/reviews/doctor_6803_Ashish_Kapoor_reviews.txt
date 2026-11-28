@@ -1,0 +1,54 @@
+Doctor: Dr. Ashish Kapoor
+Doctor ID: 6803
+Specialization: Cardiology
+Gender: Male
+Years of experience: 5
+City: Delhi, India
+Clinics: Aravalli Care Clinic (clinic ID 882)
+
+Review 1 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 7/10
+Clinic visited: Aravalli Care Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. Excellent medical knowledge and clear explanations, but appointments run late because of an overloaded schedule. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 2 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Aravalli Care Clinic
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days. Reassuring about my palpitations, though I felt a bit more discussion of triggers would have helped.
+
+Review 3 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 7/10
+Clinic visited: Aravalli Care Clinic
+Description: Thorough exam and a good plan, yet the stress test appointment was almost a month away. The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Review 4 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Aravalli Care Clinic
+Description: Quick appointment and a fair price in Delhi, but the staff seemed overwhelmed and a bit curt on the phone. The echocardiogram staff were kind, but the results took over a week to be explained to me.
+
+Review 5 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 5/10
+Clinic visited: Aravalli Care Clinic
+Description: Great care in the visit itself, but the billing for the tests at Aravalli Care Clinic was confusing.
+
+Review 6 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Aravalli Care Clinic
+Description: Dr. Ashish Kapoor was thoughtful and clear, though the front desk was disorganized and lost my first referral form. Helpful with my cholesterol, Dr. Ashish Kapoor still gave dietary advice that was a little generic.
+
+Review 7 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 5/10
+Clinic visited: Aravalli Care Clinic
+Description: Clear explanations, but the follow-up call took a week longer than I had been told.
+
+Review 8 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Aravalli Care Clinic
+Description: Dr. Ashish Kapoor adjusted my blood pressure medication carefully, though I had to call twice for a refill.
+
+Review 9 for Dr. Ashish Kapoor, Cardiology, Delhi
+Rating: 9/10
+Clinic visited: Aravalli Care Clinic
+Description: A same-day slot was found for me at Aravalli Care Clinic when I called with a worrying symptom. I feel lucky to have found this practice in my area.
+
+Overall rating for Dr. Ashish Kapoor, Cardiology, Delhi: 6.33/10 from 9 reviews

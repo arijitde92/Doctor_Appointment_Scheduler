@@ -1,0 +1,69 @@
+Doctor: Dr. Divya Kini
+Doctor ID: 6861
+Specialization: General
+Gender: Female
+Years of experience: 2
+City: Bangalore, India
+Clinics: Cubbon Care Clinic (clinic ID 890)
+
+Review 1 for Dr. Divya Kini, General, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: I like that she listens to the full story, even if it means the appointment runs behind schedule. I might recommend this doctor, with the caveat that you should expect delays.
+
+Review 2 for Dr. Divya Kini, General, Bangalore
+Rating: 6/10
+Clinic visited: Cubbon Care Clinic
+Description: The advice on my weight and sleep was sensible, though I wished for more concrete targets and a written plan. The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Review 3 for Dr. Divya Kini, General, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: Dr. Divya Kini is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end.
+
+Review 4 for Dr. Divya Kini, General, Bangalore
+Rating: 8/10
+Clinic visited: Cubbon Care Clinic
+Description: I came away understanding my condition better than I have in years of previous appointments.
+
+Review 5 for Dr. Divya Kini, General, Bangalore
+Rating: 8/10
+Clinic visited: Cubbon Care Clinic
+Description: I went in with months of tiredness, and Dr. Divya Kini ordered thyroid and iron tests that finally explained it. The plan was simple and my energy is back.
+
+Review 6 for Dr. Divya Kini, General, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: My annual physical covered a lot of ground, yet some of my questions about supplements got a quick wave-off. Dr. Divya Kini was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 7 for Dr. Divya Kini, General, Bangalore
+Rating: 6/10
+Clinic visited: Cubbon Care Clinic
+Description: Good bedside manner from Dr. Divya Kini, but the parking near Cubbon Care Clinic is limited and I had to circle for fifteen minutes.
+
+Review 8 for Dr. Divya Kini, General, Bangalore
+Rating: 5/10
+Clinic visited: Cubbon Care Clinic
+Description: Referrals from Dr. Divya Kini are handled well, but getting test results back took longer than I was told to expect.
+
+Review 9 for Dr. Divya Kini, General, Bangalore
+Rating: 8/10
+Clinic visited: Cubbon Care Clinic
+Description: Best family doctor I have had; She treats the whole person and not just the symptom list.
+
+Review 10 for Dr. Divya Kini, General, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: Friendly manner and careful exam, though I had to ask twice for a copy of my blood work. Dr. Divya Kini was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 11 for Dr. Divya Kini, General, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: Good clinical judgment on my recurring chest infections, but the follow-up reminders from Cubbon Care Clinic were inconsistent.
+
+Review 12 for Dr. Divya Kini, General, Bangalore
+Rating: 6/10
+Clinic visited: Cubbon Care Clinic
+Description: I got what I needed, but the next available appointment was three weeks away.
+
+Overall rating for Dr. Divya Kini, General, Bangalore: 6.50/10 from 12 reviews

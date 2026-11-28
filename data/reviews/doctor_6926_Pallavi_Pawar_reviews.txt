@@ -1,0 +1,49 @@
+Doctor: Dr. Pallavi Pawar
+Doctor ID: 6926
+Specialization: Orthopedic
+Gender: Female
+Years of experience: 14
+City: Mumbai, India
+Clinics: Konkan Care Clinic (clinic ID 898)
+
+Review 1 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 7/10
+Clinic visited: Konkan Care Clinic
+Description: Helpful visit overall, although I only found out about an extra charge after I had paid. Thorough exam and honest advice, but the X-ray results were not discussed until a second visit.
+
+Review 2 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 6/10
+Clinic visited: Konkan Care Clinic
+Description: Quick appointment and a fair price in Mumbai, but the staff seemed overwhelmed and a bit curt on the phone.
+
+Review 3 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 9/10
+Clinic visited: Konkan Care Clinic
+Description: A translator was arranged for my mother without us asking twice, and Dr. Pallavi Pawar spoke directly to her throughout. Seen the same day at Konkan Care Clinic after a bad ankle sprain, with an X-ray done and a brace fitted before I left.
+
+Review 4 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 5/10
+Clinic visited: Konkan Care Clinic
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Review 5 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 6/10
+Clinic visited: Konkan Care Clinic
+Description: The cast was applied well, but the instructions for showering and sleeping were rushed. I would come back, but only if the waiting time improves.
+
+Review 6 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 5/10
+Clinic visited: Konkan Care Clinic
+Description: Recovery has gone well, yet the pain control in the first week was not discussed in advance.
+
+Review 7 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 6/10
+Clinic visited: Konkan Care Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 8 for Dr. Pallavi Pawar, Orthopedic, Mumbai
+Rating: 8/10
+Clinic visited: Konkan Care Clinic
+Description: Dr. Pallavi Pawar explained my back scan using a model of the spine, and I finally understood my sciatica.
+
+Overall rating for Dr. Pallavi Pawar, Orthopedic, Mumbai: 6.50/10 from 8 reviews

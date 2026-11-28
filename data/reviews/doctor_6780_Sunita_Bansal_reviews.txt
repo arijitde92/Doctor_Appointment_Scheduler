@@ -1,0 +1,49 @@
+Doctor: Dr. Sunita Bansal
+Doctor ID: 6780
+Specialization: General
+Gender: Female
+Years of experience: 28
+City: Delhi, India
+Clinics: Qutub Wellness Clinic (clinic ID 878); Amaltas Clinic (clinic ID 880); Peepal Tree Clinic (clinic ID 883)
+
+Review 1 for Dr. Sunita Bansal, General, Delhi
+Rating: 8/10
+Clinic visited: Peepal Tree Clinic
+Description: I always hear back within a day when I leave a question with the nurse at Peepal Tree Clinic, and Dr. Sunita Bansal follows up on lab results personally.
+
+Review 2 for Dr. Sunita Bansal, General, Delhi
+Rating: 6/10
+Clinic visited: Qutub Wellness Clinic
+Description: I like that she listens to the full story, even if it means the appointment runs behind schedule. I will give it one more visit before I decide whether to stay.
+
+Review 3 for Dr. Sunita Bansal, General, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: My annual physical covered a lot of ground, yet some of my questions about supplements got a quick wave-off.
+
+Review 4 for Dr. Sunita Bansal, General, Delhi
+Rating: 8/10
+Clinic visited: Qutub Wellness Clinic
+Description: Dr. Sunita Bansal spotted a mole that looked different from last year and arranged a quick referral. It turned out to be harmless, but I appreciated the care.
+
+Review 5 for Dr. Sunita Bansal, General, Delhi
+Rating: 5/10
+Clinic visited: Qutub Wellness Clinic
+Description: I liked the advice I got from Dr. Sunita Bansal, but I would have liked more time to ask follow-up questions before the visit ended. I would come back, but only if the waiting time improves.
+
+Review 6 for Dr. Sunita Bansal, General, Delhi
+Rating: 7/10
+Clinic visited: Amaltas Clinic
+Description: Clear explanations, but the follow-up call took a week longer than I had been told. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 7 for Dr. Sunita Bansal, General, Delhi
+Rating: 8/10
+Clinic visited: Peepal Tree Clinic
+Description: My annual check-up with Dr. Sunita Bansal took forty minutes, with every screening explained and nothing rushed. I feel lucky to have found this practice in my area.
+
+Review 8 for Dr. Sunita Bansal, General, Delhi
+Rating: 8/10
+Clinic visited: Amaltas Clinic
+Description: Vaccination advice from Dr. Sunita Bansal for my travel plans was thorough and specific to the countries I was visiting. Staff treated my teenage daughter with respect and gave her a private moment to ask questions. I will be coming back for all my future check-ups.
+
+Overall rating for Dr. Sunita Bansal, General, Delhi: 7.12/10 from 8 reviews
