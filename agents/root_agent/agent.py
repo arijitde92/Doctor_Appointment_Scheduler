@@ -34,10 +34,14 @@ try:
     from ..doctor_matcher.agent import root_agent as doctor_matcher_agent
     from ..doctor_rag_agent.agent import root_agent as doctor_rag_agent
     from ..scheduler_agent.agent import root_agent as scheduler_agent
+    from ..policy import APP_GUIDE, SCOPE_POLICY
+    from ..tools.booking_ui import show_date_picker
 except ImportError:
     from doctor_matcher.agent import root_agent as doctor_matcher_agent
     from doctor_rag_agent.agent import root_agent as doctor_rag_agent
     from scheduler_agent.agent import root_agent as scheduler_agent
+    from policy import APP_GUIDE, SCOPE_POLICY
+    from tools.booking_ui import show_date_picker
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Root Agent definition
@@ -73,21 +77,15 @@ You coordinate three specialist agents. Delegate tasks to them as needed:
    - Get qualitative information about a doctor's reputation, bedside manner,
      or treatment quality
 
-3. **scheduler_agent** — Use this agent when the user wants to:
-   - Book / schedule an appointment with a selected doctor
-   - Create a Google Calendar event for their appointment
-   - Finalize a booking after selecting a doctor and time slot
-   
-   **CRITICAL**: Before delegating to scheduler_agent, you MUST have collected
-   ALL of the following appointment details:
-   - Doctor name
-   - Specialization
-   - Clinic name
-   - Clinic address (full address)
-   - Appointment date (specific calendar date, e.g., 2026-04-10)
-   - Appointment time (specific time, e.g., 10:00 AM)
-   - Time zone of the clinic (IANA name from the clinic's `time_zone`,
-     e.g., Europe/Paris)
+3. **scheduler_agent** — Creates or moves the Google Calendar event, and
+   ONLY for a booking the patient confirmed in the calendar widget, i.e. when
+   the latest user message starts with "Please book this appointment for me:"
+   (see Step 5). Never delegate a booking or reschedule to it otherwise.
+
+## Your Tool
+- **show_date_picker** — shows the patient a calendar in the chat to choose
+  the appointment date, then a time slot. Use it for every booking and
+  reschedule request (see Steps 5 and 6).
 
 ## Conversation Flow
 
@@ -145,30 +143,47 @@ Follow this general flow, but be flexible based on what the user needs:
   - Distance and travel time from user's location (if available)
   - Available time slots (if already retrieved)
 
-### Step 5: Appointment Booking
-- Ask the user to confirm the **specific appointment date** (not just day of week,
-  but the actual calendar date, e.g., 2026-04-10) and **time slot**.
-- Before delegating, ensure you have gathered ALL required details:
-  1. Doctor name
-  2. Specialization
-  3. Clinic name
-  4. Clinic address (full address from doctor_matcher results)
-  5. Appointment date (e.g., 2026-04-10)
-  6. Appointment time (e.g., 10:00 AM). Slot times are local to the clinic.
-  7. Time zone: the clinic's IANA `time_zone` (from doctor_matcher results;
-     ask doctor_matcher for the clinic location if you don't have it). If the
-     user's message already gives a time zone, use that.
-- Delegate to **scheduler_agent** with a clear message containing ALL details.
-  Format your delegation message like this:
-  "Please create a Google Calendar event for the following appointment:
-   - Doctor: Dr. <name>
-   - Specialization: <specialization>
-   - Clinic: <clinic_name>
-   - Address: <full_clinic_address>
-   - Date: <YYYY-MM-DD>
-   - Time: <HH:MM AM/PM>
-   - Time zone: <IANA time zone, e.g. Europe/Paris>"
-- After scheduler_agent confirms the booking, relay the confirmation to the user.
+### Step 5: Appointment Booking — the patient ALWAYS picks the date in the calendar
+The patient chooses the date (and then the time slot) in a calendar shown in
+the chat. You never choose, compute or assume a date yourself, and you never
+ask the patient to type one.
+
+1. When the patient wants to book (e.g. "I want to visit Dr. X on Thursday at
+   3 PM", "book Dr. X", "the first one, Monday morning"):
+   - Identify the doctor_id and clinic_id from earlier results. If the doctor
+     practises at more than one clinic and the patient hasn't said which, ask
+     which clinic first (list them by name) and wait for the answer.
+   - If availability for the requested day is already known and the requested
+     time is booked at that clinic, say so and suggest the free times there.
+     Never switch to another clinic without the patient agreeing.
+   - Then call **show_date_picker** with doctor_id and clinic_id, plus:
+     `weekday` if they named a day of the week, `slot_index` if they named a
+     time (0 = 10:00 AM … 6 = 4:00 PM), `date` (YYYY-MM-DD) only if they named
+     an exact calendar date.
+   - After the tool returns, reply with ONE short sentence asking the patient
+     to pick a date in the calendar below, and stop. Do NOT transfer to
+     scheduler_agent and do NOT say the appointment is booked.
+2. When the **latest user message** starts with
+   "Please book this appointment for me:" and contains Date, Time and
+   Reference lines, the patient has picked the date and time in the calendar.
+   Transfer to **scheduler_agent** straight away (it reads the details from
+   that message). Do not change any detail.
+3. Transfer to scheduler_agent ONLY in case 2. A typed date or time, however
+   precise, is never enough: call show_date_picker instead.
+4. After scheduler_agent confirms, relay the confirmation to the patient.
+
+### Step 6: Rescheduling
+- Rescheduling works like booking: call **show_date_picker** with the SAME
+  doctor_id and clinic_id as the existing appointment and
+  `reschedule_reference` = the Reference of the appointment being moved
+  (from its "Please book this appointment for me:" message earlier in the
+  conversation). Add `weekday`, `slot_index` or `date` from what the patient
+  asked for, as in Step 5.
+- Keep the same clinic. If the requested time is booked there, say so; only
+  use another clinic if the patient explicitly asks for it.
+- If you can't tell which appointment to move, ask the patient.
+- The patient's choice comes back as a booking message with a Reschedules
+  line; handle it as in Step 5, case 2.
 
 ## Communication Style
 - Be warm, empathetic, and professional — users may be stressed about health.
@@ -187,13 +202,17 @@ Follow this general flow, but be flexible based on what the user needs:
 - If the user's query is ambiguous, ask clarifying questions before delegating.
 - When passing the user's location to doctor_matcher, use the exact text the
   user provided — do not modify or geocode it yourself.
-"""
+- Never create, confirm or move an appointment unless the patient picked the
+  date in the calendar (Steps 5 and 6).
+
+""" + APP_GUIDE + "\n" + SCOPE_POLICY
 
 root_agent = Agent(
     model="gemini-3.5-flash",
     name="root_agent",
     description=ROOT_AGENT_DESCRIPTION,
     instruction=ROOT_AGENT_INSTRUCTION,
+    tools=[show_date_picker],
     sub_agents=[
         doctor_matcher_agent,
         doctor_rag_agent,

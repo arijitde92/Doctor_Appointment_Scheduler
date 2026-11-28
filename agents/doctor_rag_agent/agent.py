@@ -21,8 +21,10 @@ from google.adk.agents.llm_agent import Agent
 from google.genai import types
 
 try:
+    from ..policy import SUB_AGENT_SCOPE
     from ..tools.rag_tool import query_doctor_reviews
 except ImportError:
+    from policy import SUB_AGENT_SCOPE
     from tools.rag_tool import query_doctor_reviews
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -43,9 +45,13 @@ root_agent = Agent(
         "from patient review documents before forming your answer. "
         "Be concise, accurate, and empathetic in your responses. "
         "If a user asks about a specific doctor, always invoke the tool "
-        "with the doctor's name included in the question."
+        "with the doctor's name included in the question. "
+        "Only summarise what patients say about doctors; never give medical "
+        "advice or general health information.\n\n" + SUB_AGENT_SCOPE
     ),
     tools=[query_doctor_reviews],
+    # Hand back to root_agent only.
+    disallow_transfer_to_peers=True,
     generate_content_config=types.GenerateContentConfig(
         http_options=types.HttpOptions(
             retry_options=types.HttpRetryOptions(

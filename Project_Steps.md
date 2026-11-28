@@ -191,7 +191,7 @@ Populate the below values
 ```text
 GOOGLE_CLOUD_PROJECT=<YOUR PROJECT ID>
 GOOGLE_CLOUD_LOCATION=<YOUR REGION>
-GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_GENAI_USE_ENTERPRISE=true
 REGION=<Same as GOOGLE_CLOUD_LOCATION>
 DB_USER=<YOUR DB USERNAME>
 DB_PASSWORD=<YOUR DB PASSWORD>
@@ -219,7 +219,7 @@ Create a file named [tools.yaml](tools/cloudsql_mcp/tools.yaml) in the tools/clo
 ```bash
 export GOOGLE_CLOUD_PROJECT=<Your Project ID>
 export GOOGLE_CLOUD_LOCATION=global
-export GOOGLE_GENAI_USE_VERTEXAI=true
+export GOOGLE_GENAI_USE_ENTERPRISE=true
 export DB_USER=<your-mysql-user>
 export DB_PASSWORD=<your-mysql-password>
 export REGION=<your-cloud-sql-and-cloud-run-region>
@@ -307,7 +307,7 @@ export MAPS_API_KEY=<your-maps-api-key>
 
 ### Create Maps MCP Tool
 
-See [tools.py](tools/maps_mcp/tools.py) — connects to the Google Maps Grounding Lite MCP endpoint (`https://mapstools.googleapis.com/mcp`) using `MCPToolset` with the `MAPS_API_KEY` for authentication. Provides access to `compute_routes`, `search_places`, and `lookup_weather` tools.
+See [tools.py](tools/maps_mcp/tools.py) — connects to the Google Maps Grounding Lite MCP endpoint (`https://mapstools.googleapis.com/mcp`) using `McpToolset` with the `MAPS_API_KEY` for authentication. Provides access to `compute_routes`, `search_places`, and `lookup_weather` tools.
 
 ### Add Clinic Location Tool
 
@@ -513,7 +513,7 @@ bash deploy/deploy_backend.sh   # bash
 - `--no-allow-unauthenticated`
 - `--add-cloudsql-instances PROJECT:REGION:doctor-db`. `backend/main.py` connects to `adk_sessions` through `/cloudsql/...` with `mysql+aiomysql`.
 - Non-secret configuration through `--env-vars-file`, a YAML file generated from `.env`. Secrets come from `--set-secrets`.
-- When `GOOGLE_GENAI_USE_VERTEXAI=false`, the agents call Gemini through Google AI Studio, and the `gemini-api-key` secret is passed as `GOOGLE_API_KEY`. The review tool always uses Vertex AI RAG Engine through `agent-sa`.
+- When `GOOGLE_GENAI_USE_ENTERPRISE=false`, the agents call Gemini through Google AI Studio, and the `gemini-api-key` secret is passed as `GOOGLE_API_KEY`. The review tool always uses Vertex AI RAG Engine through `agent-sa`.
 - `TRACE_TO_CLOUD=true` (default) exports agent traces to Cloud Trace, and `ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS=false` (default) keeps conversation text out of them. `METRICS_TO_CLOUD=true` (default) exports token-usage and latency metrics to Cloud Monitoring. Override any of them in `.env`.
 - `--timeout 3600`, so long agent runs can stream over SSE.
 

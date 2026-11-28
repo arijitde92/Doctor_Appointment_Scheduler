@@ -32,7 +32,7 @@ WEB_SA="$WEB_SA_NAME@$PROJECT.iam.gserviceaccount.com"
 SECRET_DB_PASSWORD="${SECRET_DB_PASSWORD:-db-password}"
 SECRET_COMPOSIO_API_KEY="${SECRET_COMPOSIO_API_KEY:-composio-api-key}"
 SECRET_MAPS_API_KEY="${SECRET_MAPS_API_KEY:-maps-api-key}"
-# Google AI Studio (Gemini API) key, used when GOOGLE_GENAI_USE_VERTEXAI=false
+# Google AI Studio (Gemini API) key, used when GOOGLE_GENAI_USE_ENTERPRISE=false
 SECRET_GEMINI_API_KEY="${SECRET_GEMINI_API_KEY:-gemini-api-key}"
 
 log() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }

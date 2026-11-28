@@ -36,8 +36,10 @@ from google.adk.agents.llm_agent import Agent
 from google.genai import types
 from toolbox_core import ToolboxSyncClient
 try:
+    from ..policy import SUB_AGENT_SCOPE
     from ..tools.maps_mcp.tools import get_maps_mcp_toolset
 except ImportError:
+    from policy import SUB_AGENT_SCOPE
     from tools.maps_mcp.tools import get_maps_mcp_toolset
 import os
 
@@ -172,7 +174,14 @@ These tools connect to Google Maps Platform via MCP:
   Saturday, Sunday.
 - When computing routes, use the clinic's full_address (from get-clinic-location)
   as the destination and the user's provided location as the origin.
-"""
+
+## Booking and rescheduling are NOT your job
+When the user wants to book, visit, schedule or reschedule an appointment
+(e.g. "I want to visit Dr. X on Thursday 3 PM"), do not book anything, do not
+work out a date, and do not call any calendar tool: transfer to root_agent
+straight away. It shows the patient a calendar to pick the date.
+
+""" + SUB_AGENT_SCOPE
 
 root_agent = Agent(
     model="gemini-3.5-flash",
@@ -180,6 +189,8 @@ root_agent = Agent(
     description=DOCTOR_MATCHER_DESCRIPTION,
     instruction=DOCTOR_MATCHER_INSTRUCTION,
     tools=tools,
+    # Hand back to root_agent only; never jump straight to scheduler_agent.
+    disallow_transfer_to_peers=True,
     generate_content_config=types.GenerateContentConfig(
         http_options=types.HttpOptions(
             retry_options=types.HttpRetryOptions(initial_delay=1, attempts=2)

@@ -103,7 +103,7 @@ $WebSa = "$WebSaName@$Project.iam.gserviceaccount.com"
 $SecretDbPassword = Get-Setting 'SECRET_DB_PASSWORD' 'db-password'
 $SecretComposioApiKey = Get-Setting 'SECRET_COMPOSIO_API_KEY' 'composio-api-key'
 $SecretMapsApiKey = Get-Setting 'SECRET_MAPS_API_KEY' 'maps-api-key'
-# Google AI Studio (Gemini API) key, used when GOOGLE_GENAI_USE_VERTEXAI=false
+# Google AI Studio (Gemini API) key, used when GOOGLE_GENAI_USE_ENTERPRISE=false
 $SecretGeminiApiKey = Get-Setting 'SECRET_GEMINI_API_KEY' 'gemini-api-key'
 
 if (-not (Get-Command gcloud -ErrorAction SilentlyContinue)) {

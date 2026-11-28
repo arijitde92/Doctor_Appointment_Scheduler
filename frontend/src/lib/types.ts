@@ -54,11 +54,33 @@ export interface Reply {
   partial: boolean;
 }
 
+/**
+ * In-chat calendar the root agent asks for (`show_date_picker` tool call).
+ * Picking a date opens the time-slot pop-up; confirming sends a booking prompt.
+ */
+export interface DatePickerWidget {
+  kind: "datePicker";
+  /** Function call id. */
+  id: string;
+  doctorId: number;
+  clinicId: number;
+  /** Only offer this weekday ("Thursday"). */
+  weekday?: string;
+  /** Slot to preselect (0 => 10:00 AM). */
+  slotIndex?: number;
+  /** Date to preselect (YYYY-MM-DD); the patient still confirms it. */
+  date?: string;
+  /** Reference (appointment id) of the appointment being rescheduled. */
+  rescheduleOf?: string;
+}
+
 export interface Turn {
   id: string;
   userText: string;
   activities: Activity[];
   replies: Reply[];
+  /** Interactive cards shown after the replies (e.g. the date picker). */
+  widgets: DatePickerWidget[];
   status: "running" | "done" | "error";
   error?: string;
 }
@@ -120,6 +142,8 @@ export interface BookingDetails {
   timeZone?: string;
   /** CareConnect appointment id (links the chat booking to the stored appointment). */
   reference?: string;
+  /** Appointment id this booking replaces (reschedule); cancelled once this one is confirmed. */
+  reschedules?: string;
 }
 
 export interface Booking {

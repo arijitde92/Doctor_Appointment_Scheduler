@@ -57,7 +57,11 @@ async def get_conn():
         yield conn
 
 
-Conn = Annotated[AsyncConnection, Depends(get_conn)]
+# scope="function" commits the transaction BEFORE the response is sent. With the
+# default ("request") FastAPI runs the commit after sending the response, so the
+# BFF's immediate session check after login could not see the new session yet
+# (and a failed commit would follow a success response).
+Conn = Annotated[AsyncConnection, Depends(get_conn, scope="function")]
 UserId = Annotated[str, Header(alias="X-User-Id", min_length=36, max_length=36)]
 
 

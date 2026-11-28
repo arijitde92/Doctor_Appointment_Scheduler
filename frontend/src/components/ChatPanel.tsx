@@ -1,9 +1,9 @@
 import clsx from "clsx";
 import { CalendarCheck, CircleAlert, HeartPulse, Loader2, MessageSquareQuote, RotateCw, Stethoscope } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, type ComponentType } from "react";
+import { useEffect, useLayoutEffect, useRef, type ComponentType, type ReactNode } from "react";
 
 import { agentName } from "../config/catalog";
-import type { Turn } from "../lib/types";
+import type { DatePickerWidget, Turn } from "../lib/types";
 import { ActivityTimeline } from "./ActivityTimeline";
 import { Composer } from "./Composer";
 import { Markdown } from "./Markdown";
@@ -39,7 +39,22 @@ function TypingIndicator() {
   );
 }
 
-function TurnView({ turn, onRetry, canRetry }: { turn: Turn; onRetry: (text: string) => void; canRetry: boolean }) {
+/** Renders an interactive card the assistant asked for (e.g. the date picker). */
+export type RenderWidget = (widget: DatePickerWidget, turnIndex: number) => ReactNode;
+
+function TurnView({
+  turn,
+  index,
+  onRetry,
+  canRetry,
+  renderWidget,
+}: {
+  turn: Turn;
+  index: number;
+  onRetry: (text: string) => void;
+  canRetry: boolean;
+  renderWidget?: RenderWidget;
+}) {
   const running = turn.status === "running";
   const showTyping = running && !turn.replies.some((r) => r.partial);
   return (
@@ -65,6 +80,13 @@ function TurnView({ turn, onRetry, canRetry }: { turn: Turn; onRetry: (text: str
           </div>
         </div>
       ))}
+
+      {renderWidget &&
+        turn.widgets.map((widget) => (
+          <div key={widget.id} className="ml-11 max-w-md">
+            {renderWidget(widget, index)}
+          </div>
+        ))}
 
       {showTyping && <TypingIndicator />}
 
@@ -94,6 +116,7 @@ export function ChatPanel({
   restoring,
   onSend,
   onStop,
+  renderWidget,
   className,
 }: {
   turns: Turn[];
@@ -101,6 +124,7 @@ export function ChatPanel({
   restoring: boolean;
   onSend: (text: string) => void;
   onStop: () => void;
+  renderWidget?: RenderWidget;
   className?: string;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -158,7 +182,14 @@ export function ChatPanel({
         ) : (
           <div className="mx-auto flex max-w-3xl flex-col gap-6">
             {turns.map((turn, i) => (
-              <TurnView key={turn.id} turn={turn} onRetry={send} canRetry={!busy && i === turns.length - 1} />
+              <TurnView
+                key={turn.id}
+                turn={turn}
+                index={i}
+                onRetry={send}
+                canRetry={!busy && i === turns.length - 1}
+                renderWidget={renderWidget}
+              />
             ))}
           </div>
         )}

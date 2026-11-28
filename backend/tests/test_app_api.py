@@ -1,17 +1,20 @@
 from __future__ import annotations
 
+import json
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
+from fastapi import FastAPI
 from google.adk.events.event import Event
 from google.genai import types
-from sqlalchemy import inspect, text, update
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import func, inspect, select, text, update
 
 from backend.app_api import db
 from backend.app_api.log_plugin import rows_for_event
 from backend.app_api.models import auth_sessions
-from backend.app_api.routes import utcnow
+from backend.app_api.routes import router, utcnow
 
 from .conftest import PASSWORD, registration
 
@@ -72,6 +75,51 @@ async def test_login_and_session_lookup(client, register):
     me = await client.get("/app-api/auth/session", headers={"X-Session-Token": token})
     assert me.status_code == 200
     assert me.json()["user"]["firstName"] == "Asha"
+
+
+@pytest.mark.parametrize("path", ["/app-api/auth/register", "/app-api/auth/login"])
+async def test_session_is_committed_before_the_response_is_sent(tmp_path, path):
+    """The BFF checks the new session as soon as register/login returns, so the
+    row must already be committed when the response goes out. (A yield
+    dependency's exit code runs after the response by default, which made the
+    live app bounce every login back to the login page.)"""
+    engine = db.make_engine(f"sqlite+aiosqlite:///{(tmp_path / 'app.db').as_posix()}")
+    db.set_engine(engine)
+    try:
+        await db.init_db()
+        app = FastAPI()
+        app.include_router(router)
+        if path.endswith("/login"):
+            async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+                assert (await c.post("/app-api/auth/register", json=registration())).status_code == 201
+
+        payload = registration() if path.endswith("/register") else {"email": "asha.roy@example.com", "password": PASSWORD}
+        body = json.dumps(payload).encode()
+        seen: dict = {}
+
+        async def receive():
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        async def send(message):
+            if message["type"] == "http.response.start":
+                seen["status"] = message["status"]
+            elif message["type"] == "http.response.body" and not message.get("more_body"):
+                # Count sessions from another connection while the response is being sent.
+                async with engine.connect() as other:
+                    seen["sessions"] = await other.scalar(select(func.count()).select_from(auth_sessions))
+
+        scope = {
+            "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "POST",
+            "scheme": "http", "path": path, "raw_path": path.encode(), "query_string": b"", "root_path": "",
+            "headers": [(b"host", b"test"), (b"content-type", b"application/json")],
+            "client": ("127.0.0.1", 1234), "server": ("test", 80),
+        }
+        await app(scope, receive, send)
+        assert seen["status"] in (200, 201)
+        assert seen["sessions"] == (1 if path.endswith("/register") else 2)
+    finally:
+        await engine.dispose()
+        db.set_engine(None)  # type: ignore[arg-type]
 
 
 async def test_logout_revokes_token(client, register):

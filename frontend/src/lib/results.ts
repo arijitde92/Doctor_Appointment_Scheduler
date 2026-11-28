@@ -25,7 +25,13 @@ function tryParseJson(value: unknown): unknown {
   }
 }
 
-/** Return the rows of a Toolbox (Cloud SQL) tool response, or null. */
+/**
+ * Return the rows of a Toolbox (Cloud SQL) tool response, or null.
+ *
+ * The Toolbox sends a list of rows as a JSON array, but a single-row result
+ * (get-doctor-availability, get-clinic-location, get-doctor-details) as a
+ * bare JSON object: `{"result": "{\"slot_1\":0,...}"}`. Both are accepted.
+ */
 export function toolboxRows(response: unknown): Row[] | null {
   let payload: unknown = response;
   if (payload && typeof payload === "object" && !Array.isArray(payload) && "result" in payload) {
@@ -35,9 +41,15 @@ export function toolboxRows(response: unknown): Row[] | null {
   if (payload === null || payload === "null") return [];
   if (Array.isArray(payload)) return payload.filter((r): r is Row => !!r && typeof r === "object");
   if (payload && typeof payload === "object") {
+    const row = payload as Row;
     // Some transports wrap rows again, e.g. { result: [...] }.
-    const inner = (payload as Row).result;
-    if (Array.isArray(inner)) return inner as Row[];
+    if ("result" in row) {
+      const inner = tryParseJson(row.result);
+      if (Array.isArray(inner)) return inner.filter((r): r is Row => !!r && typeof r === "object");
+      if (inner && typeof inner === "object") return [inner as Row];
+      return null;
+    }
+    return [row]; // a single row
   }
   return null;
 }

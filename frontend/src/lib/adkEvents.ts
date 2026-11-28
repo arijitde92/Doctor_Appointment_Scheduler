@@ -5,7 +5,7 @@
  * bookings) is derived from ADK events. Live streaming and restoring a session
  * after a reload therefore share exactly the same code path.
  */
-import { describeToolCall } from "./activities";
+import { CALENDAR_WRITE_SLUGS, calendarSlugs, describeToolCall } from "./activities";
 import { parseBookingPrompt } from "./prompts";
 import {
   matchClinicForRoute,
@@ -17,7 +17,7 @@ import {
   parseFindDoctors,
   parseRoute,
 } from "./results";
-import type { Activity, AdkEvent, Clinic, ConversationState, Doctor, Reply, Turn } from "./types";
+import type { Activity, AdkEvent, Clinic, ConversationState, DatePickerWidget, Doctor, Reply, Turn } from "./types";
 
 export type ConversationAction =
   | { type: "reset" }
@@ -102,7 +102,7 @@ export function hydrate(events: AdkEvent[]): ConversationState {
 // Turns & replies
 // ─────────────────────────────────────────────────────────────────────────────
 function startTurn(state: ConversationState, id: string, text: string): ConversationState {
-  const turn: Turn = { id, userText: text, activities: [], replies: [], status: "running" };
+  const turn: Turn = { id, userText: text, activities: [], replies: [], widgets: [], status: "running" };
   const booking = parseBookingPrompt(text);
   return {
     ...state,
@@ -195,9 +195,14 @@ export function applyEvent(input: ConversationState, event: AdkEvent): Conversat
         author,
         status: call.name === "transfer_to_agent" ? "done" : "running",
       };
+      const widget = call.name === "show_date_picker" ? datePickerWidget(id, args) : null;
       state = updateLastTurn(
         { ...state, pendingCalls: { ...state.pendingCalls, [id]: { name: call.name, args, author } } },
-        (turn) => ({ ...turn, activities: [...turn.activities, activity] }),
+        (turn) => ({
+          ...turn,
+          activities: [...turn.activities, activity],
+          widgets: widget ? [...turn.widgets.filter((w) => w.id !== widget.id), widget] : turn.widgets,
+        }),
       );
     }
     if (part.functionResponse) {
@@ -330,6 +335,9 @@ function applyFunctionResponse(
       return bump({ ...state, routes: { ...state.routes, [clinic.id]: route } });
     }
     case "COMPOSIO_MULTI_EXECUTE_TOOL": {
+      // Only event creates/moves settle a booking. Other actions (current
+      // time, find event, ...) succeeding says nothing about the booking.
+      if (call && !calendarSlugs(call.args).some((slug) => CALENDAR_WRITE_SLUGS.includes(slug))) return state;
       const { ok, link } = parseCalendarResult(fr.response);
       const index = state.bookings.findIndex((b) => b.status === "pending");
       const bookings = state.bookings.slice();
@@ -348,6 +356,29 @@ function applyFunctionResponse(
     default:
       return state;
   }
+}
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/** Widget for a `show_date_picker` call; null if the ids are missing. */
+function datePickerWidget(id: string, args: Record<string, unknown>): DatePickerWidget | null {
+  const doctorId = Number(args.doctor_id);
+  const clinicId = Number(args.clinic_id);
+  if (!Number.isInteger(doctorId) || !Number.isInteger(clinicId) || doctorId <= 0 || clinicId <= 0) return null;
+  const weekday = typeof args.weekday === "string" ? capitalize(args.weekday.trim()) : "";
+  const slot = args.slot_index === null || args.slot_index === undefined ? NaN : Number(args.slot_index);
+  const date = typeof args.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(args.date) ? args.date : undefined;
+  const reschedule = typeof args.reschedule_reference === "string" ? args.reschedule_reference.trim() : "";
+  return {
+    kind: "datePicker",
+    id,
+    doctorId,
+    clinicId,
+    weekday: WEEKDAYS.includes(weekday) ? weekday : undefined,
+    slotIndex: Number.isInteger(slot) && slot >= 0 && slot <= 6 ? slot : undefined,
+    date,
+    rescheduleOf: reschedule || undefined,
+  };
 }
 
 function capitalize(s: string) {

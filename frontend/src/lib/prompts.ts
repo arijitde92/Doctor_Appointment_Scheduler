@@ -47,6 +47,8 @@ export function clinicsPrompt(doctor: Pick<Doctor, "name" | "id">): string {
   return `Which clinics does Dr. ${stripDr(doctor.name)} (doctor_id ${doctor.id}) practise at?`;
 }
 
+// Keep the header and labels in sync with agents/tools/booking_ui/booking_message.py:
+// the scheduler only writes to Google Calendar for a message in exactly this format.
 const BOOKING_HEADER = "Please book this appointment for me:";
 const BOOKING_FIELDS: Array<[keyof BookingDetails, string]> = [
   ["doctor", "Doctor"],
@@ -57,6 +59,7 @@ const BOOKING_FIELDS: Array<[keyof BookingDetails, string]> = [
   ["time", "Time"],
   ["timeZone", "Time zone"],
   ["reference", "Reference"],
+  ["reschedules", "Reschedules"],
 ];
 
 /** Mirrors the delegation format the root agent uses for scheduler_agent. */

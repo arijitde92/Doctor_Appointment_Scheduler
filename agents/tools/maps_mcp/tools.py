@@ -17,18 +17,18 @@ References:
 
 import os
 import dotenv
-from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset
+from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 
 MAPS_MCP_URL = "https://mapstools.googleapis.com/mcp"
 
 
-def get_maps_mcp_toolset() -> MCPToolset:
-    """Create and return an MCPToolset for Google Maps Grounding Lite."""
+def get_maps_mcp_toolset() -> McpToolset:
+    """Create and return an McpToolset for Google Maps Grounding Lite."""
     dotenv.load_dotenv()
     maps_api_key = os.getenv("MAPS_API_KEY", "no_api_found")
 
-    toolset = MCPToolset(
+    toolset = McpToolset(
         connection_params=StreamableHTTPConnectionParams(
             url=MAPS_MCP_URL,
             headers={

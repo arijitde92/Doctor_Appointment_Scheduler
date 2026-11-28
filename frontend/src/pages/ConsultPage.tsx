@@ -1,12 +1,13 @@
 import clsx from "clsx";
 import { ClipboardList, LayoutList, MessagesSquare, RotateCcw, Search, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { useAuth } from "../auth/AuthContext";
-import { ChatPanel } from "../components/ChatPanel";
+import { ChatPanel, type RenderWidget } from "../components/ChatPanel";
 import { IntakePanel } from "../components/IntakePanel";
 import { ResultsPanel } from "../components/ResultsPanel";
+import { ChatDatePicker } from "../components/booking/ChatDatePicker";
 import { clinicAddress, DatePickerDialog, type BookingTarget } from "../components/booking/DatePickerDialog";
 import { SlotPickerDialog } from "../components/booking/SlotPickerDialog";
 import { useDocumentTitle } from "../components/layout/PageShell";
@@ -18,15 +19,15 @@ import { useConversation } from "../hooks/useConversation";
 import { createAppointment, updateAppointment } from "../lib/api";
 import { weekdayName } from "../lib/calendar";
 import { toIsoDate } from "../lib/dates";
-import { availabilityPrompt, bookingPrompt, rebookPrompt, stripDr } from "../lib/prompts";
+import { availabilityPrompt, bookingPrompt, parseBookingPrompt, rebookPrompt, stripDr } from "../lib/prompts";
 import { clinicTimeZone } from "../lib/timezones";
-import type { RebookRequest, User } from "../lib/types";
+import type { DatePickerWidget, RebookRequest, User } from "../lib/types";
 
 type Tab = "intake" | "chat" | "results";
 
 type BookingFlow =
-  | { step: "date"; target: BookingTarget; date?: Date }
-  | { step: "slot"; target: BookingTarget; date: Date };
+  | { step: "date"; target: BookingTarget; date?: Date; rescheduleOf?: string }
+  | { step: "slot"; target: BookingTarget; date: Date; rescheduleOf?: string };
 
 export interface ConsultNavState {
   /** Rebook a doctor from the dashboard. */
@@ -106,11 +107,18 @@ function Consultation({ user }: { user: User }) {
       updateAppointment(b.appointmentId, { status: b.status, calendarLink: b.eventLink }).catch((err) =>
         console.warn("Could not update appointment status", err),
       );
+      // Rescheduled: the old appointment gives up its slot once the new one is confirmed.
+      const old = b.details.reschedules;
+      if (b.status === "confirmed" && old && old !== b.appointmentId) {
+        updateAppointment(old, { status: "cancelled" }).catch((err) =>
+          console.warn("Could not cancel the rescheduled appointment", err),
+        );
+      }
     }
   }, [state.bookings]);
 
   // ── Booking flow: calendar -> time slot pop-up -> booking request ────────
-  async function confirmBooking(target: BookingTarget, date: Date, slotIndex: number) {
+  async function confirmBooking(target: BookingTarget, date: Date, slotIndex: number, rescheduleOf?: string) {
     const { doctor, clinic } = target;
     const time = SLOT_TIMES[slotIndex];
     const address = clinicAddress(clinic);
@@ -141,9 +149,44 @@ function Consultation({ user }: { user: User }) {
         time: time.start,
         timeZone,
         reference: appointment.id,
+        reschedules: rescheduleOf,
       }),
     );
   }
+
+  // ── In-chat calendar (the assistant's show_date_picker) ──────────────────
+  /** Date booked from each turn onwards: the first later booking message. */
+  const chosenDates = useMemo(() => {
+    const chosen: (string | undefined)[] = [];
+    let next: string | undefined;
+    for (let i = state.turns.length - 1; i >= 0; i--) {
+      chosen[i] = next;
+      const booking = parseBookingPrompt(state.turns[i].userText);
+      if (booking) next = booking.date ?? "";
+    }
+    return chosen;
+  }, [state.turns]);
+
+  const widgetTarget = useCallback(
+    (widget: DatePickerWidget): BookingTarget | undefined => {
+      const doctor = state.doctors[widget.doctorId];
+      const clinic = state.clinics[widget.clinicId];
+      return doctor && clinic ? { doctor, clinic, weekday: widget.weekday, slotIndex: widget.slotIndex } : undefined;
+    },
+    [state.doctors, state.clinics],
+  );
+
+  const renderWidget: RenderWidget = (widget, turnIndex) => (
+    <ChatDatePicker
+      widget={widget}
+      target={widgetTarget(widget)}
+      chosenDate={chosenDates[turnIndex]}
+      onPick={(w, date) => {
+        const target = widgetTarget(w);
+        if (target) setFlow({ step: "slot", target, date, rescheduleOf: w.rescheduleOf });
+      }}
+    />
+  );
 
   const unseen = state.resultsVersion > seenVersion && tab !== "results";
   const flowAvailability =
@@ -188,6 +231,7 @@ function Consultation({ user }: { user: User }) {
           restoring={restoring}
           onSend={ask}
           onStop={stop}
+          renderWidget={renderWidget}
           className={clsx("min-w-0 flex-1", tab === "chat" ? "flex" : "hidden", "lg:flex")}
         />
 
@@ -242,7 +286,7 @@ function Consultation({ user }: { user: User }) {
           target={flow.target}
           initialDate={flow.date}
           onClose={() => setFlow(null)}
-          onPick={(date) => setFlow({ step: "slot", target: flow.target, date })}
+          onPick={(date) => setFlow({ step: "slot", target: flow.target, date, rescheduleOf: flow.rescheduleOf })}
         />
       )}
 
@@ -254,9 +298,9 @@ function Consultation({ user }: { user: User }) {
           availability={flowAvailability}
           busy={busy}
           onRequestAvailability={() => send(availabilityPrompt(flow.target.doctor, flow.target.clinic, weekdayName(flow.date)))}
-          onChangeDate={() => setFlow({ step: "date", target: flow.target, date: flow.date })}
+          onChangeDate={() => setFlow({ step: "date", target: flow.target, date: flow.date, rescheduleOf: flow.rescheduleOf })}
           onClose={() => setFlow(null)}
-          onConfirm={(slotIndex) => confirmBooking(flow.target, flow.date, slotIndex)}
+          onConfirm={(slotIndex) => confirmBooking(flow.target, flow.date, slotIndex, flow.rescheduleOf)}
         />
       )}
     </div>

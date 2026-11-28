@@ -80,7 +80,7 @@ This project uses a modular Google Cloud and MCP-first architecture so each part
 
 - Google ADK for multi-agent orchestration and delegation
 - Gemini 3.5 Flash for conversational reasoning and task coordination
-- Google AI Studio (Gemini API) for the agents' model calls, or Vertex AI with `GOOGLE_GENAI_USE_VERTEXAI=true`
+- Google AI Studio (Gemini API) for the agents' model calls, or Vertex AI with `GOOGLE_GENAI_USE_ENTERPRISE=true`
 - Vertex AI RAG Engine for grounded retrieval over doctor review data
 - `text-embedding-005` for review document embeddings
 - Google Cloud SQL for structured doctor, clinic, and availability data

@@ -49,7 +49,7 @@ export function BookingSummary({ doctor, clinic }: { doctor: Doctor; clinic: Cli
   );
 }
 
-/** Step 1 of booking: pick a date on a month calendar. */
+/** Step 1 of booking: pick a date on a month calendar (pop-up). */
 export function DatePickerDialog({
   target,
   initialDate,
@@ -61,43 +61,11 @@ export function DatePickerDialog({
   onClose: () => void;
   onPick: (date: Date) => void;
 }) {
-  const timeZone = clinicTimeZone(target.clinic);
-  // "Today" at the clinic, not on the patient's device.
-  const today = timeZone ? todayInZone(timeZone) : startOfDay(new Date());
-  // Same-day bookings are excluded: the slot may already have passed.
-  const first = addDays(today, 1);
-  const last = addDays(today, BOOKING_WINDOW_DAYS);
-  const weekday = target.weekday?.toLowerCase();
-
-  const isDisabled = useMemo(
-    () => (date: Date) =>
-      date < first ||
-      date > last ||
-      (!!weekday && date.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase() !== weekday),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [weekday, first.getTime(), last.getTime()],
-  );
-
-  const firstAllowed = useMemo(() => {
-    for (let d = first; d <= last; d = addDays(d, 1)) if (!isDisabled(d)) return d;
-    return first;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDisabled]);
-
   const [selected, setSelected] = useState<Date | null>(initialDate ?? null);
-  const [month, setMonth] = useState<Date>(() => {
-    const d = initialDate ?? firstAllowed;
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  });
-
   return (
     <Modal
       title="Choose a date"
-      subtitle={
-        target.weekday
-          ? `Showing ${target.weekday}s in the next ${BOOKING_WINDOW_DAYS} days.`
-          : `Pick any day in the next ${BOOKING_WINDOW_DAYS} days. Next, you'll choose a time.`
-      }
+      subtitle={datePickerHint(target)}
       onClose={onClose}
       footer={
         <>
@@ -113,37 +81,107 @@ export function DatePickerDialog({
     >
       <div className="flex flex-col gap-4">
         <BookingSummary doctor={target.doctor} clinic={target.clinic} />
-        {timeZone && (
-          <p className="-mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-            <Globe2 className="size-3.5 shrink-0 text-slate-400" aria-hidden />
-            Dates and times are local to the clinic: {zoneLabel(timeZone)}.
-          </p>
-        )}
-        <MonthCalendar
-          label="Appointment date"
-          month={month}
-          onMonthChange={setMonth}
-          selected={selected}
-          onSelect={(date) => {
+        <DatePicker
+          target={target}
+          initialDate={initialDate}
+          onPick={(date) => {
             setSelected(date);
             onPick(date); // open the time pop-up straight away
           }}
-          isDisabled={isDisabled}
-          minMonth={today}
-          maxMonth={last}
         />
-        <p className="flex items-center gap-3 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-3 rounded-md ring-2 ring-brand-200 ring-inset" aria-hidden /> Today
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-3 rounded-md bg-brand-700" aria-hidden /> Selected
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-slate-400">
-            <span className="line-through">12</span> Unavailable
-          </span>
-        </p>
       </div>
     </Modal>
+  );
+}
+
+export function datePickerHint(target: BookingTarget): string {
+  return target.weekday
+    ? `Showing ${target.weekday}s in the next ${BOOKING_WINDOW_DAYS} days.`
+    : `Pick any day in the next ${BOOKING_WINDOW_DAYS} days. Next, you'll choose a time.`;
+}
+
+/**
+ * Month calendar limited to bookable dates: tomorrow (at the clinic) up to
+ * BOOKING_WINDOW_DAYS ahead, optionally only one weekday. Used in the date
+ * pop-up and inline in the chat.
+ */
+export function DatePicker({
+  target,
+  initialDate,
+  onPick,
+  disabled = false,
+}: {
+  target: BookingTarget;
+  initialDate?: Date | null;
+  onPick: (date: Date) => void;
+  /** Read-only (e.g. a chat calendar that has been used or expired). */
+  disabled?: boolean;
+}) {
+  const timeZone = clinicTimeZone(target.clinic);
+  // "Today" at the clinic, not on the patient's device.
+  const today = timeZone ? todayInZone(timeZone) : startOfDay(new Date());
+  // Same-day bookings are excluded: the slot may already have passed.
+  const first = addDays(today, 1);
+  const last = addDays(today, BOOKING_WINDOW_DAYS);
+  const weekday = target.weekday?.toLowerCase();
+
+  const isOutside = useMemo(
+    () => (date: Date) =>
+      date < first ||
+      date > last ||
+      (!!weekday && date.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase() !== weekday),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [weekday, first.getTime(), last.getTime()],
+  );
+  const isDisabled = useMemo(() => (date: Date) => disabled || isOutside(date), [disabled, isOutside]);
+
+  const firstAllowed = useMemo(() => {
+    for (let d = first; d <= last; d = addDays(d, 1)) if (!isOutside(d)) return d;
+    return first;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOutside]);
+
+  // A suggested date outside the bookable range isn't preselected.
+  const initial = initialDate && !isOutside(initialDate) ? initialDate : null;
+  const [selected, setSelected] = useState<Date | null>(initial);
+  const [month, setMonth] = useState<Date>(() => {
+    const d = initial ?? firstAllowed;
+    return new Date(d.getFullYear(), d.getMonth(), 1);
+  });
+
+  return (
+    <div className="flex flex-col gap-4">
+      {timeZone && (
+        <p className="-mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+          <Globe2 className="size-3.5 shrink-0 text-slate-400" aria-hidden />
+          Dates and times are local to the clinic: {zoneLabel(timeZone)}.
+        </p>
+      )}
+      <MonthCalendar
+        label="Appointment date"
+        month={month}
+        onMonthChange={setMonth}
+        selected={selected}
+        onSelect={(date) => {
+          if (disabled) return;
+          setSelected(date);
+          onPick(date);
+        }}
+        isDisabled={isDisabled}
+        minMonth={today}
+        maxMonth={last}
+      />
+      <p className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded-md ring-2 ring-brand-200 ring-inset" aria-hidden /> Today
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded-md bg-brand-700" aria-hidden /> Selected
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-slate-400">
+          <span className="line-through">12</span> Unavailable
+        </span>
+      </p>
+    </div>
   );
 }

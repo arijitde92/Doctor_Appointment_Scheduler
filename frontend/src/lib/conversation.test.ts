@@ -131,6 +131,67 @@ describe("conversation reducer", () => {
     expect(restored.routes[2]?.distanceMeters).toBe(5230);
   });
 
+  it("shows the assistant's date picker in the chat instead of booking", () => {
+    const state = run(afterSearch, "I want to visit Dr. Priyanka Roy at Manipal Clinic on Monday at 11 AM", fixture("datepicker.sse"));
+    const turn = state.turns[state.turns.length - 1];
+    expect(turn.widgets).toEqual([{ kind: "datePicker", id: "adk-d1", doctorId: 33, clinicId: 2, weekday: "Monday", slotIndex: 1 }]);
+    expect(turn.activities.map((a) => a.label)).toContain("Opening the calendar");
+    expect(turn.replies.map((r) => r.text)).toEqual(["Please pick a Monday in the calendar below, then choose your time."]);
+    expect(state.bookings).toEqual([]);
+  });
+
+  it("restores the date picker from stored session events", () => {
+    const userEvent = (id: string, text: string): AdkEvent => ({ id, author: "user", content: { role: "user", parts: [{ text }] } });
+    const restored = hydrate([
+      userEvent("u1", "Find a cardiologist in Kolkata"),
+      ...eventsFrom(fixture("search.sse")).filter((e) => !e.partial),
+      userEvent("u2", "Book Dr. Priyanka Roy on Monday"),
+      ...eventsFrom(fixture("datepicker.sse")),
+    ]);
+    expect(restored.turns[1].widgets).toHaveLength(1);
+    expect(restored.turns[1].widgets[0]).toMatchObject({ doctorId: 33, clinicId: 2 });
+  });
+
+  it("carries the reschedule reference and drops invalid picker hints", () => {
+    const call = (args: Record<string, unknown>): AdkEvent => ({
+      author: "root_agent",
+      content: { parts: [{ functionCall: { id: "adk-d9", name: "show_date_picker", args } }] },
+    });
+    const ok = conversationReducer(afterSearch, { type: "event", event: call({ doctor_id: 33, clinic_id: 2, date: "2026-11-30", reschedule_reference: "old-1", weekday: "Someday", slot_index: 9 }) });
+    expect(ok.turns[ok.turns.length - 1].widgets[0]).toEqual({
+      kind: "datePicker",
+      id: "adk-d9",
+      doctorId: 33,
+      clinicId: 2,
+      date: "2026-11-30",
+      rescheduleOf: "old-1",
+      weekday: undefined,
+      slotIndex: undefined,
+    });
+    const missing = conversationReducer(afterSearch, { type: "event", event: call({ doctor_id: 33 }) });
+    expect(missing.turns[missing.turns.length - 1].widgets).toEqual([]);
+  });
+
+  it("only calendar writes settle a booking (not e.g. reading the current time)", () => {
+    const composio = (id: string, slug: string, text: string): AdkEvent[] => [
+      { author: "scheduler_agent", content: { parts: [{ functionCall: { id, name: "COMPOSIO_MULTI_EXECUTE_TOOL", args: { tools: [{ tool_slug: slug }] } } }] } },
+      { author: "scheduler_agent", content: { parts: [{ functionResponse: { id, name: "COMPOSIO_MULTI_EXECUTE_TOOL", response: { content: [{ type: "text", text }] } } }] } },
+    ];
+    const apply = (state: ConversationState, events: AdkEvent[]) => events.reduce((s, event) => conversationReducer(s, { type: "event", event }), state);
+    const now = '{"successful":true,"data":{"current_datetime":"2026-11-20T11:08:44-05:00"}}';
+
+    // A stray successful call no longer invents a confirmed booking.
+    expect(apply(afterSearch, composio("c1", "GOOGLECALENDAR_GET_CURRENT_DATE_TIME", now)).bookings).toEqual([]);
+
+    // ...nor confirms a pending one before the event exists.
+    const prompt = bookingPrompt({ doctor: "Priyanka Roy", clinic: "Manipal Clinic", date: "2026-11-23", time: "11:00 AM", reference: "r1" });
+    let state = conversationReducer(afterSearch, { type: "userMessage", id: "b1", text: prompt });
+    state = apply(state, composio("c2", "GOOGLECALENDAR_GET_CURRENT_DATE_TIME", now));
+    expect(state.bookings[0].status).toBe("pending");
+    state = apply(state, composio("c3", "GOOGLECALENDAR_CREATE_EVENT", '{"successful":true,"htmlLink":"https://www.google.com/calendar/event?eid=new1"}'));
+    expect(state.bookings[0]).toMatchObject({ status: "confirmed", eventLink: "https://www.google.com/calendar/event?eid=new1", appointmentId: "r1" });
+  });
+
   it("surfaces model errors on the turn", () => {
     const state = run(initialConversation, "hi", 'data: {"author":"root_agent","errorCode":"429","errorMessage":"Quota exceeded"}\n\n');
     expect(state.turns[0].status).toBe("error");
@@ -142,6 +203,28 @@ describe("tool response parsing", () => {
   it("treats Toolbox 'null' results as no rows", () => {
     expect(toolboxRows({ result: "null" })).toEqual([]);
     expect(toolboxRows({ result: "not json" })).toBeNull();
+  });
+
+  it("accepts the Toolbox's single-row object results", () => {
+    // Exactly what the live Toolbox returns for get-doctor-availability.
+    const live = { result: '{"slot_1":1,"slot_2":0,"slot_3":0,"slot_4":0,"slot_5":1,"slot_6":0,"slot_7":0}' };
+    expect(parseAvailability(live)).toEqual(["booked", "available", "available", "available", "booked", "available", "available"]);
+    expect(toolboxRows({ result: '{"id":12,"name":"Lifeline Clinic"}' })).toEqual([{ id: 12, name: "Lifeline Clinic" }]);
+    expect(toolboxRows({ result: [{ id: 1 }] })).toEqual([{ id: 1 }]);
+  });
+
+  it("feeds single-row availability results into the slot picker state", () => {
+    const state = run(
+      initialConversation,
+      "Check availability for Dr. Riya Sen (doctor_id 12) at Lifeline Clinic (clinic_id 12) on Saturday.",
+      [
+        'data: {"author":"doctor_matcher","content":{"parts":[{"functionCall":{"id":"a1","name":"get-doctor-availability","args":{"day_of_week":"Saturday","clinic_id":12,"doctor_id":12}}}]}}',
+        'data: {"author":"doctor_matcher","content":{"parts":[{"functionResponse":{"id":"a1","name":"get-doctor-availability","response":{"result":"{\\"slot_1\\":1,\\"slot_2\\":0,\\"slot_3\\":0,\\"slot_4\\":0,\\"slot_5\\":1,\\"slot_6\\":0,\\"slot_7\\":0}"}}}]}}',
+        "",
+      ].join("\n\n"),
+    );
+    expect(state.availability[0]).toMatchObject({ doctorId: 12, clinicId: 12, day: "Saturday" });
+    expect(state.availability[0].slots.filter((s) => s === "available")).toHaveLength(5);
   });
 
   it("accepts boolean slot values", () => {
@@ -182,6 +265,13 @@ describe("prompts & dates", () => {
     const details = { doctor: "Arindam Sen", clinic: "Apex Clinic", date: "2026-11-24", time: "2:00 PM" };
     expect(parseBookingPrompt(bookingPrompt(details))).toEqual({ ...details, doctor: "Dr. Arindam Sen" });
     expect(parseBookingPrompt("hello")).toBeNull();
+  });
+
+  it("round-trips the reschedule line", () => {
+    const details = { doctor: "Dr. Arindam Sen", date: "2026-11-30", time: "11:00 AM", reference: "new-2", reschedules: "old-1" };
+    const text = bookingPrompt(details);
+    expect(text.split("\n").slice(-2)).toEqual(["- Reference: new-2", "- Reschedules: old-1"]);
+    expect(parseBookingPrompt(text)).toEqual(details);
   });
 
   it("lists upcoming dates for a weekday, starting tomorrow", () => {

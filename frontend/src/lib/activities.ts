@@ -8,6 +8,18 @@ export interface ActivityLabel {
 
 const s = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
+/** Google Calendar action slugs in a COMPOSIO_MULTI_EXECUTE_TOOL call. */
+export function calendarSlugs(args: Record<string, unknown> = {}): string[] {
+  const tools = Array.isArray(args.tools) ? args.tools : [];
+  return tools
+    .map((t) => (t && typeof t === "object" ? s((t as Record<string, unknown>).tool_slug) : undefined))
+    .filter((x): x is string => !!x)
+    .map((x) => x.toUpperCase());
+}
+
+/** Calendar actions that create or move an appointment's event. */
+export const CALENDAR_WRITE_SLUGS = ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_PATCH_EVENT", "GOOGLECALENDAR_UPDATE_EVENT"];
+
 /** Human-friendly label for a tool call made by one of the agents. */
 export function describeToolCall(name: string, args: Record<string, unknown> = {}): ActivityLabel {
   switch (name) {
@@ -34,10 +46,19 @@ export function describeToolCall(name: string, args: Record<string, unknown> = {
       return { label: "Checking the weather", source: "Google Maps" };
     case "query_doctor_reviews":
       return { label: "Reading patient reviews", source: "Vertex AI RAG" };
+    case "show_date_picker":
+      return { label: "Opening the calendar" };
     case "COMPOSIO_SEARCH_TOOLS":
       return { label: "Preparing Google Calendar", source: "Google Calendar" };
-    case "COMPOSIO_MULTI_EXECUTE_TOOL":
-      return { label: "Creating calendar event", source: "Google Calendar" };
+    case "COMPOSIO_MULTI_EXECUTE_TOOL": {
+      const slugs = calendarSlugs(args);
+      const label = slugs.some((x) => x.endsWith("PATCH_EVENT") || x.endsWith("UPDATE_EVENT"))
+        ? "Moving calendar event"
+        : slugs.some((x) => x.endsWith("FIND_EVENT"))
+          ? "Finding calendar event"
+          : "Creating calendar event";
+      return { label, source: "Google Calendar" };
+    }
     case "COMPOSIO_MANAGE_CONNECTIONS":
       return { label: "Checking calendar connection", source: "Google Calendar" };
     default:

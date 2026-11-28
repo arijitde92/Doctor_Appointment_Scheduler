@@ -11,14 +11,16 @@ param([switch]$DryRun)
 $ToolboxUrl = Get-RequiredSetting 'TOOLBOX_URL' 'Set TOOLBOX_URL in .env to the deployed Toolbox Cloud Run URL'
 $DbUser = Get-RequiredSetting 'DB_USER' 'Set DB_USER in .env'
 $ComposioUserId = Get-RequiredSetting 'COMPOSIO_USER_ID' 'Set COMPOSIO_USER_ID in .env'
-$UseVertex = Get-Setting 'GOOGLE_GENAI_USE_VERTEXAI' 'true'
+# GOOGLE_GENAI_USE_ENTERPRISE replaces the deprecated GOOGLE_GENAI_USE_VERTEXAI;
+# the old name is still read from .env so existing setups keep working.
+$UseVertex = Get-Setting 'GOOGLE_GENAI_USE_ENTERPRISE' (Get-Setting 'GOOGLE_GENAI_USE_VERTEXAI' 'true')
 
 # Non-secret runtime configuration -> YAML for --env-vars-file
 # (Cloud Run expects YAML here, not the KEY=VALUE .env format.)
 $envVars = [ordered]@{
   GOOGLE_CLOUD_PROJECT                 = $Project
   GOOGLE_CLOUD_LOCATION                = (Get-Setting 'GOOGLE_CLOUD_LOCATION' $Region)
-  GOOGLE_GENAI_USE_VERTEXAI            = $UseVertex
+  GOOGLE_GENAI_USE_ENTERPRISE          = $UseVertex
   REGION                               = $Region
   TOOLBOX_URL                          = $ToolboxUrl
   GCS_REVIEWS_BUCKET_URI               = (Get-Setting 'GCS_REVIEWS_BUCKET_URI')
@@ -43,7 +45,7 @@ $yaml = foreach ($key in $envVars.Keys) {
 }
 
 $secrets = "DB_PASSWORD=${SecretDbPassword}:latest,COMPOSIO_API_KEY=${SecretComposioApiKey}:latest,MAPS_API_KEY=${SecretMapsApiKey}:latest"
-# Agents call Gemini through Google AI Studio unless GOOGLE_GENAI_USE_VERTEXAI
+# Agents call Gemini through Google AI Studio unless GOOGLE_GENAI_USE_ENTERPRISE
 # is true. The RAG review tool always uses Vertex AI RAG Engine (via agent-sa).
 if ($UseVertex -cmatch '^([Ff]alse|0)$') {
   $secrets += ",GOOGLE_API_KEY=${SecretGeminiApiKey}:latest"

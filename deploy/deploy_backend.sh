@@ -26,7 +26,10 @@ yaml_kv() {
 
 yaml_kv GOOGLE_CLOUD_PROJECT "$PROJECT"
 yaml_kv GOOGLE_CLOUD_LOCATION "${GOOGLE_CLOUD_LOCATION:-$REGION}"
-yaml_kv GOOGLE_GENAI_USE_VERTEXAI "${GOOGLE_GENAI_USE_VERTEXAI:-true}"
+# GOOGLE_GENAI_USE_ENTERPRISE replaces the deprecated GOOGLE_GENAI_USE_VERTEXAI;
+# the old name is still honoured so existing .env files keep working.
+USE_ENTERPRISE="${GOOGLE_GENAI_USE_ENTERPRISE:-${GOOGLE_GENAI_USE_VERTEXAI:-true}}"
+yaml_kv GOOGLE_GENAI_USE_ENTERPRISE "$USE_ENTERPRISE"
 yaml_kv REGION "$REGION"
 yaml_kv TOOLBOX_URL "$TOOLBOX_URL"
 yaml_kv GCS_REVIEWS_BUCKET_URI "${GCS_REVIEWS_BUCKET_URI:-}"
@@ -45,9 +48,9 @@ yaml_kv ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS "${ADK_CAPTURE_MESSAGE_CONTENT_IN_S
 yaml_kv METRICS_TO_CLOUD "${METRICS_TO_CLOUD:-true}"
 
 SECRETS="DB_PASSWORD=$SECRET_DB_PASSWORD:latest,COMPOSIO_API_KEY=$SECRET_COMPOSIO_API_KEY:latest,MAPS_API_KEY=$SECRET_MAPS_API_KEY:latest"
-# Agents call Gemini through Google AI Studio unless GOOGLE_GENAI_USE_VERTEXAI
+# Agents call Gemini through Google AI Studio unless GOOGLE_GENAI_USE_ENTERPRISE
 # is true. The RAG review tool always uses Vertex AI RAG Engine (via agent-sa).
-if [[ "${GOOGLE_GENAI_USE_VERTEXAI:-true}" =~ ^([Ff]alse|0)$ ]]; then
+if [[ "$USE_ENTERPRISE" =~ ^([Ff]alse|0)$ ]]; then
   SECRETS="$SECRETS,GOOGLE_API_KEY=$SECRET_GEMINI_API_KEY:latest"
 fi
 
