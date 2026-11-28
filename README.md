@@ -13,7 +13,7 @@ The application is deployed on Google Cloud Run:
 
 ## Demo Video
 
-Check out the [demo video on Google Drive](https://drive.google.com/file/d/1crVf8UKEkUTxU_4_jolV2aocKHAVfUUn/view?usp=drive_link).
+https://github.com/user-attachments/assets/1294ff68-03a8-42a1-9fe7-d17887c45329
 
 ## Why This Project Matters
 
@@ -76,39 +76,6 @@ The patient-facing web app in [frontend/](frontend) is built with React, TypeScr
 - **One-click actions.** "Patient reviews", availability checks, bookings and **Reschedule** all send ordinary chat messages to the root agent. **Cancel appointment** on the dashboard is the exception: it calls the API directly and never goes through an agent.
 - **Persistent consultations.** Sessions live in Cloud SQL, so reloading the page restores the full conversation and results. Every message, agent reply and tool call is also logged per user, per login session and per consultation.
 - **Secure logout.** Sessions are HttpOnly cookies revoked on the server at logout; signed-in pages and API responses are never cached, so the Back button can't show a signed-in page afterwards.
-
-The UI derives everything from the ADK event stream ([frontend/src/lib/adkEvents.ts](frontend/src/lib/adkEvents.ts)), so live streaming and session restore share the same code.
-
-## Rescheduling and Cancelling Appointments
-
-Patients can reschedule or cancel any upcoming appointment that is *confirmed* or *pending*. Both actions are on the dashboard's appointment card, and both can also be asked for in the chat.
-
-### Cancel
-
-1. **Confirm.** A pop-up shows the doctor, date, time and clinic and asks *Keep appointment* or *Yes, cancel*. Closing it keeps the appointment.
-2. **Update the database.** Deterministic Python code in [backend/app_api/cancellation.py](backend/app_api/cancellation.py), with no LLM involved, does the following in one transaction:
-   - checks that the appointment belongs to the signed-in patient and is not already cancelled, failed or in the past;
-   - sets its status to `cancelled`;
-   - frees the time slot, so it can be booked again straight away;
-   - records the cancellation in the `appointment_events` table.
-3. **Remove the calendar event.** [backend/app_api/calendar_sync.py](backend/app_api/calendar_sync.py) deletes the Google Calendar event through the Composio SDK and stores the outcome. If Google Calendar can't be reached, the appointment stays cancelled and the patient is asked to delete the event themselves.
-
-| Where | How it starts | Who confirms |
-| --- | --- | --- |
-| Dashboard | **Cancel appointment** button → `POST /api/appointments/:id/cancel` | The app's pop-up |
-| Chat | "Cancel my appointment with Dr. …" → the root agent calls its `cancel_appointment` tool | The same pop-up, through ADK's tool confirmation (`require_confirmation=True`). The tool only runs after **Yes, cancel** |
-
-Both paths use the same cancellation function. The chat tool always cancels for the signed-in patient, so the model can't act on another patient's appointment.
-
-### Reschedule
-
-1. **Reschedule** on the dashboard opens a new consultation with the doctor and clinic already selected. In the chat, you can also simply ask to move an appointment.
-2. The Care Coordinator asks which days suit you, then the Doctor Matcher checks free slots with the same doctor at the same clinic.
-3. You pick a new date and time in the booking calendar. The scheduler agent moves the existing Google Calendar event to the new time, and the old appointment is released.
-
-### What the assistant knows
-
-Before each reply, [backend/app_api/appointment_context.py](backend/app_api/appointment_context.py), an ADK plugin, gives the root agent the patient's upcoming appointments and their cancellations from the last 30 days, read live from the database. So the assistant knows about a cancellation made on the dashboard, even in a consultation that started earlier.
 
 ## Technologies Used
 
