@@ -1,0 +1,59 @@
+Doctor: Dr. Anjali Arora
+Doctor ID: 6788
+Specialization: Pulmonology
+Gender: Female
+Years of experience: 13
+City: Delhi, India
+Clinics: Amaltas Clinic (clinic ID 880); Chandni Health Clinic (clinic ID 881)
+
+Review 1 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 8/10
+Clinic visited: Amaltas Clinic
+Description: I was impressed by how well the nurse, receptionist and doctor shared information, so I never had to repeat myself. The spirometry test was explained step by step, and Dr. Anjali Arora put the results in context with a clear picture of my lung function.
+
+Review 2 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 6/10
+Clinic visited: Amaltas Clinic
+Description: The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Review 3 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 6/10
+Clinic visited: Amaltas Clinic
+Description: The sleep study was thorough, yet I waited several weeks for the report and a call to discuss it. Dr. Anjali Arora was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 4 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 7/10
+Clinic visited: Chandni Health Clinic
+Description: Dr. Anjali Arora adjusted my asthma medication well, but the breathing test appointment was a month away. I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 5 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 6/10
+Clinic visited: Chandni Health Clinic
+Description: My CPAP fitting went well, but the supplier follow-up was slow and the first mask leaked. The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 6 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 7/10
+Clinic visited: Amaltas Clinic
+Description: Knowledgeable about my COPD, though the visits are short and I often think of questions afterwards. I would come back, but only if the waiting time improves.
+
+Review 7 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 7/10
+Clinic visited: Chandni Health Clinic
+Description: Helpful and honest about my prognosis, Dr. Anjali Arora could still have given me more written material to take home. The nurse was lovely, yet the check-in process involved a lot of repeated paperwork.
+
+Review 8 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 8/10
+Clinic visited: Amaltas Clinic
+Description: Prescriptions from Dr. Anjali Arora were sent to my pharmacy before I even left the building, and the dosage instructions were written down. At Amaltas Clinic, the breathing lab was efficient and the technician was kind, so even the long tests felt manageable.
+
+Review 9 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 7/10
+Clinic visited: Amaltas Clinic
+Description: Good advice about triggers, but the clinic's phone line is difficult to get through to. Clear explanations, but the follow-up call took a week longer than I had been told.
+
+Review 10 for Dr. Anjali Arora, Pulmonology, Delhi
+Rating: 8/10
+Clinic visited: Chandni Health Clinic
+Description: My oxygen levels are monitored carefully at Chandni Health Clinic, and the home equipment was arranged without any hassle.
+
+Overall rating for Dr. Anjali Arora, Pulmonology, Delhi: 7.00/10 from 10 reviews

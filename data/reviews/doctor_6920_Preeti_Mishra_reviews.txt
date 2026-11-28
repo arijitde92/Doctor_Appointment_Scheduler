@@ -1,0 +1,54 @@
+Doctor: Dr. Preeti Mishra
+Doctor ID: 6920
+Specialization: Neurology
+Gender: Female
+Years of experience: 15
+City: Mumbai, India
+Clinics: Konkan Care Clinic (clinic ID 898); Monsoon Family Clinic (clinic ID 904)
+
+Review 1 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 5/10
+Clinic visited: Monsoon Family Clinic
+Description: The treatment plan from Dr. Preeti Mishra made sense, but I wished it had been written down for me to take away. Good thorough exam, but I had to chase the clinic for the written report that my insurer requested. I will give it one more visit before I decide whether to stay.
+
+Review 2 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: The neurological exam by Dr. Preeti Mishra was thorough, with every reflex test and gait check explained as it happened. Booking online at Monsoon Family Clinic was simple, and I got a confirmation text with clear directions and a reminder the day before.
+
+Review 3 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 8/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Preeti Mishra drew a quick sketch to explain what was going on, which helped me remember it afterwards.
+
+Review 4 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days. The migraine plan has helped, though the first medication caused side effects that were not fully explained.
+
+Review 5 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 10/10
+Clinic visited: Konkan Care Clinic
+Description: Clear and honest talk with Dr. Preeti Mishra about Parkinson's symptoms, with a realistic treatment plan and a referral to a physiotherapist.
+
+Review 6 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Konkan Care Clinic
+Description: Highly knowledgeable and kind, but the waiting list for a new appointment stretched to nearly two months. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 7 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Clear explanations, but the follow-up call took a week longer than I had been told. Supportive about my diagnosis, yet follow-up appointments with Dr. Preeti Mishra at Monsoon Family Clinic are difficult to schedule.
+
+Review 8 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Konkan Care Clinic
+Description: Helpful visit overall, although I only found out about an extra charge after I had paid. I would come back, but only if the waiting time improves.
+
+Review 9 for Dr. Preeti Mishra, Neurology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Dr. Preeti Mishra explained my results well, although the visit felt short for such a complex condition. The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Overall rating for Dr. Preeti Mishra, Neurology, Mumbai: 7.33/10 from 9 reviews

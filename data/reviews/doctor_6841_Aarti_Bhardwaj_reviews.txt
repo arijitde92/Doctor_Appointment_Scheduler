@@ -1,0 +1,49 @@
+Doctor: Dr. Aarti Bhardwaj
+Doctor ID: 6841
+Specialization: General
+Gender: Female
+Years of experience: 15
+City: Bangalore, India
+Clinics: Sampige Clinic (clinic ID 887)
+
+Review 1 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 10/10
+Clinic visited: Sampige Clinic
+Description: My annual check-up with Dr. Aarti Bhardwaj took forty minutes, with every screening explained and nothing rushed.
+
+Review 2 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 10/10
+Clinic visited: Sampige Clinic
+Description: My back pain was taken seriously, examined properly and managed with simple exercises before any scans were considered.
+
+Review 3 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: Dr. Aarti Bhardwaj spotted a mole that looked different from last year and arranged a quick referral. It turned out to be harmless, but I appreciated the care.
+
+Review 4 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: Getting to Sampige Clinic from across Bangalore was easy, and the same-week appointment saved me an urgent care trip.
+
+Review 5 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 10/10
+Clinic visited: Sampige Clinic
+Description: Cholesterol results were explained by Dr. Aarti Bhardwaj with a simple chart, and we agreed on a plan I could realistically follow. I have no hesitation sending my own relatives here.
+
+Review 6 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 10/10
+Clinic visited: Sampige Clinic
+Description: Managing my type 2 diabetes with Dr. Aarti Bhardwaj has been steady and practical, with quarterly blood sugar reviews and no lectures. My referral letter was written on the spot, and the specialist's office had my details before I called.
+
+Review 7 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: I came in with a stubborn cough and left with a clear explanation, a short plan and advice on when to return. Dr. Aarti Bhardwaj double-checked my allergy list before prescribing anything, and that careful habit earned my trust.
+
+Review 8 for Dr. Aarti Bhardwaj, General, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: I always hear back within a day when I leave a question with the nurse at Sampige Clinic, and Dr. Aarti Bhardwaj follows up on lab results personally. The telehealth appointment started on time, the video was clear, and a prescription was waiting at my pharmacy within the hour. I feel lucky to have found this practice in my area.
+
+Overall rating for Dr. Aarti Bhardwaj, General, Bangalore: 9.50/10 from 8 reviews

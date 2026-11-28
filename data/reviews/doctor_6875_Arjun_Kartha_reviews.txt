@@ -1,0 +1,59 @@
+Doctor: Dr. Arjun Kartha
+Doctor ID: 6875
+Specialization: Neurology
+Gender: Male
+Years of experience: 27
+City: Bangalore, India
+Clinics: Kanakambara Clinic (clinic ID 892)
+
+Review 1 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: Dr. Arjun Kartha was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out. Supportive about my diagnosis, yet follow-up appointments with Dr. Arjun Kartha at Kanakambara Clinic are difficult to schedule.
+
+Review 2 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 5/10
+Clinic visited: Kanakambara Clinic
+Description: Good thorough exam, but I had to chase the clinic for the written report that my insurer requested.
+
+Review 3 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 5/10
+Clinic visited: Kanakambara Clinic
+Description: Dr. Arjun Kartha explained my results well, although the visit felt short for such a complex condition.
+
+Review 4 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: Highly knowledgeable and kind, but the waiting list for a new appointment stretched to nearly two months.
+
+Review 5 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 6 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: Clear explanations, but the follow-up call took a week longer than I had been told. The migraine plan has helped, though the first medication caused side effects that were not fully explained. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 7 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: The nerve test was well done, but the technician and doctor gave slightly different explanations. Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first.
+
+Review 8 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 5/10
+Clinic visited: Kanakambara Clinic
+Description: The doctor was kind, though the clinic's evening hours are very limited for working people. Careful assessment of my memory issues, though I would have liked more information on support services. I would come back, but only if the waiting time improves.
+
+Review 9 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 2/10
+Clinic visited: Kanakambara Clinic
+Description: The waiting room at Kanakambara Clinic was overcrowded and there was nowhere to sit, even for elderly patients.
+
+Review 10 for Dr. Arjun Kartha, Neurology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Overall rating for Dr. Arjun Kartha, Neurology, Bangalore: 5.70/10 from 10 reviews

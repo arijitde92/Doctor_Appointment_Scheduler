@@ -1,0 +1,49 @@
+Doctor: Dr. Jasleen Kaur
+Doctor ID: 6758
+Specialization: Psychiatry
+Gender: Female
+Years of experience: 24
+City: Delhi, India
+Clinics: Gulmohar Family Clinic (clinic ID 875); Yamuna Care Clinic (clinic ID 877)
+
+Review 1 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Yamuna Care Clinic
+Description: She always asks about my sleep, appetite and mood before touching my prescriptions, which makes me feel truly looked after. My test results arrived in the portal within two days, together with a short note that made sense.
+
+Review 2 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Gulmohar Family Clinic
+Description: Clear and non-judgmental about my sleep medication, with a plan for stopping it safely.
+
+Review 3 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Yamuna Care Clinic
+Description: The new medication helped, although side effects were not explained as fully as I would have liked. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 4 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Gulmohar Family Clinic
+Description: Excellent at explaining how therapy and medication work together, and Dr. Jasleen Kaur coordinated with my counselor.
+
+Review 5 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: I like the measured approach, but sometimes I wanted more discussion of non-medication options.
+
+Review 6 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Gulmohar Family Clinic
+Description: Careful with prescribing and very kind, but the appointments are short and often feel like medication checks only. Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first. Decent care overall, and I will probably return unless I find something closer.
+
+Review 7 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: Helpful diagnosis, though the billing for my first long assessment was confusing.
+
+Review 8 for Dr. Jasleen Kaur, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Yamuna Care Clinic
+Description: At my visit, Dr. Jasleen Kaur took notes on my medication list, checked for interactions and explained the changes simply. I would happily recommend this doctor to friends and family.
+
+Overall rating for Dr. Jasleen Kaur, Psychiatry, Delhi: 7.25/10 from 8 reviews

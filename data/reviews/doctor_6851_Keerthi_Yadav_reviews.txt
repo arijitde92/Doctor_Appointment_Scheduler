@@ -1,0 +1,59 @@
+Doctor: Dr. Keerthi Yadav
+Doctor ID: 6851
+Specialization: General
+Gender: Female
+Years of experience: 4
+City: Bangalore, India
+Clinics: Tunga Care Clinic (clinic ID 889); Kanakambara Clinic (clinic ID 892)
+
+Review 1 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 5/10
+Clinic visited: Tunga Care Clinic
+Description: My annual physical covered a lot of ground, yet some of my questions about supplements got a quick wave-off. The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Review 2 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 5/10
+Clinic visited: Tunga Care Clinic
+Description: The advice on my weight and sleep was sensible, though I wished for more concrete targets and a written plan.
+
+Review 3 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 7/10
+Clinic visited: Tunga Care Clinic
+Description: Good clinical judgment on my recurring chest infections, but the follow-up reminders from Tunga Care Clinic were inconsistent.
+
+Review 4 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: Dr. Keerthi Yadav double-checked my allergy list before prescribing anything, and that careful habit earned my trust. Vaccination advice from Dr. Keerthi Yadav for my travel plans was thorough and specific to the countries I was visiting.
+
+Review 5 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 8/10
+Clinic visited: Tunga Care Clinic
+Description: The receptionist at Tunga Care Clinic remembered my name and had my forms ready, so check-in took less than a minute. I will be recommending this clinic to anyone who asks me for advice.
+
+Review 6 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 5/10
+Clinic visited: Tunga Care Clinic
+Description: I liked the advice I got from Dr. Keerthi Yadav, but I would have liked more time to ask follow-up questions before the visit ended. I like that she listens to the full story, even if it means the appointment runs behind schedule. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 7 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 8/10
+Clinic visited: Tunga Care Clinic
+Description: My annual check-up with Dr. Keerthi Yadav took forty minutes, with every screening explained and nothing rushed. I was given a printed summary of the visit, which I shared with my family at home. Five stars from me, and I would book again tomorrow.
+
+Review 8 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 7/10
+Clinic visited: Tunga Care Clinic
+Description: Helpful visit overall, although I only found out about an extra charge after I had paid. Worth trying, but I would not call it the best option in the area.
+
+Review 9 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 5/10
+Clinic visited: Tunga Care Clinic
+Description: Good bedside manner from Dr. Keerthi Yadav, but the parking near Tunga Care Clinic is limited and I had to circle for fifteen minutes. Referrals from Dr. Keerthi Yadav are handled well, but getting test results back took longer than I was told to expect.
+
+Review 10 for Dr. Keerthi Yadav, General, Bangalore
+Rating: 7/10
+Clinic visited: Tunga Care Clinic
+Description: Friendly manner and careful exam, though I had to ask twice for a copy of my blood work.
+
+Overall rating for Dr. Keerthi Yadav, General, Bangalore: 6.60/10 from 10 reviews

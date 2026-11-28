@@ -1,0 +1,10 @@
+data: {"author":"doctor_matcher","invocationId":"e-inv-3","id":"e40","timestamp":1794808800.1,"content":{"role":"model","parts":[{"functionCall":{"id":"adk-t3","name":"transfer_to_agent","args":{"agent_name":"root_agent"}}}]},"actions":{"stateDelta":{},"artifactDelta":{},"requestedAuthConfigs":{},"requestedToolConfirmations":{}}}
+
+data: {"author":"doctor_matcher","invocationId":"e-inv-3","id":"e41","timestamp":1794808800.1,"content":{"role":"user","parts":[{"functionResponse":{"id":"adk-t3","name":"transfer_to_agent","response":{"result":null}}}]},"actions":{"stateDelta":{},"artifactDelta":{},"transferToAgent":"root_agent","requestedAuthConfigs":{}}}
+
+data: {"author":"root_agent","invocationId":"e-inv-3","id":"e42","timestamp":1794808800.2,"content":{"role":"model","parts":[{"functionCall":{"id":"adk-d1","name":"show_date_picker","args":{"doctor_id":33,"clinic_id":2,"weekday":"monday","slot_index":1}}}]},"actions":{"stateDelta":{},"artifactDelta":{},"requestedAuthConfigs":{},"requestedToolConfirmations":{}}}
+
+data: {"author":"root_agent","invocationId":"e-inv-3","id":"e43","timestamp":1794808800.2,"content":{"role":"user","parts":[{"functionResponse":{"id":"adk-d1","name":"show_date_picker","response":{"status":"shown","doctor_id":33,"clinic_id":2,"weekday":"Monday","slot_index":1}}}]},"actions":{"stateDelta":{},"artifactDelta":{},"requestedAuthConfigs":{},"requestedToolConfirmations":{}}}
+
+data: {"author":"root_agent","invocationId":"e-inv-3","id":"e44","timestamp":1794808800.3,"content":{"role":"model","parts":[{"text":"Please pick a Monday in the calendar below, then choose your time."}]},"actions":{"stateDelta":{},"artifactDelta":{},"requestedAuthConfigs":{},"requestedToolConfirmations":{}}}
+

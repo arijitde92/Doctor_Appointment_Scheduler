@@ -4,11 +4,20 @@ RAG Tool — Vertex AI RAG Engine helpers and ADK-compatible tool
 This module provides:
     get_or_create_rag_corpus() – Returns (or creates) the Vertex AI RAG corpus
                                   backed by the GCS bucket of doctor reviews.
-    build_rag_model()           – Builds a Gemini GenerativeModel with the RAG
+    build_rag_config()          – Builds the Gemini request config with the RAG
                                   retrieval tool attached.
     query_doctor_reviews()      – ADK function tool that accepts a natural-
                                   language question and returns a grounded answer
                                   from the doctor review documents.
+
+SDKs
+    Corpus management uses ``agentplatform.rag`` (the successor of the
+    deprecated ``vertexai.rag``). Answers are generated with the Google GenAI
+    SDK (``google.genai``), which replaces the deprecated
+    ``vertexai.generative_models``. Both always talk to Vertex AI in
+    GOOGLE_CLOUD_PROJECT / GOOGLE_CLOUD_LOCATION, whatever
+    GOOGLE_GENAI_USE_ENTERPRISE says for the agents' own model calls: RAG
+    Engine only exists on Vertex AI.
 
 Required environment variables (set in .env or export_env_vars.sh):
     GOOGLE_CLOUD_PROJECT     – GCP project ID
@@ -24,10 +33,11 @@ Required environment variables (set in .env or export_env_vars.sh):
 import os
 import logging
 
-import vertexai
-from vertexai import rag
-from vertexai.generative_models import GenerativeModel, Tool
-from google.api_core import retry, exceptions
+import agentplatform
+from agentplatform import rag
+from google import genai
+from google.api_core import exceptions, retry
+from google.genai import errors, types
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Logging
@@ -37,10 +47,11 @@ logger = logging.getLogger(__name__)
 # ─────────────────────────────────────────────────────────────────────────────
 # Configuration from environment
 # ─────────────────────────────────────────────────────────────────────────────
-PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "arijit-de-1992")
+PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "doctor-appointment-1234")
 LOCATION = os.environ.get("GOOGLE_CLOUD_LOCATION", "asia-south1")
 GCS_BUCKET_URI = os.environ.get(
-    "GCS_REVIEWS_BUCKET_URI", "gs://doctor-reviews-arijit-de-1992/doctor-reviews/"
+    "GCS_REVIEWS_BUCKET_URI",
+    "gs://doctor-reviews-doctor-appointment-1234/doctor-reviews/",
 )
 CORPUS_DISPLAY_NAME = os.environ.get(
     "RAG_CORPUS_DISPLAY_NAME", "doctor_reviews_corpus"
@@ -53,8 +64,20 @@ EXISTING_CORPUS_RESOURCE_NAME = os.environ.get("RAG_CORPUS_RESOURCE_NAME", "")
 # ─────────────────────────────────────────────────────────────────────────────
 EMBEDDING_MODEL = "publishers/google/models/text-embedding-005"
 
-# Initialise Vertex AI SDK
-vertexai.init(project=PROJECT_ID, location=LOCATION)
+# Model that answers from the retrieved reviews.
+RAG_MODEL = "gemini-3.5-flash"
+
+RAG_SYSTEM_INSTRUCTION = (
+    "You are a helpful medical information assistant. "
+    "Use the provided doctor review documents to answer questions "
+    "about doctors — their specializations, patient feedback, ratings, "
+    "experience, and overall reputation. "
+    "Always ground your answers in the retrieved review content. "
+    "If you cannot find relevant information, say so clearly."
+)
+
+# Initialise the Agent Platform SDK (corpus management)
+agentplatform.init(project=PROJECT_ID, location=LOCATION)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -125,56 +148,48 @@ def get_or_create_rag_corpus() -> str:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Helper: build the RAG-enabled Gemini model
+# Helper: build the RAG-enabled Gemini request config
 # ─────────────────────────────────────────────────────────────────────────────
-def build_rag_model() -> GenerativeModel:
+def build_rag_config(corpus_resource_name: str) -> types.GenerateContentConfig:
     """
-    Constructs a Gemini GenerativeModel equipped with a Vertex AI RAG
-    retrieval tool attached to the doctor-reviews corpus.
+    Gemini request config with a Vertex AI RAG retrieval tool attached to the
+    doctor-reviews corpus.
     """
-    corpus_resource_name = get_or_create_rag_corpus()
-
-    rag_retrieval_config = rag.RagRetrievalConfig(
-        top_k=5,
-        filter=rag.Filter(vector_distance_threshold=0.5),
-    )
-
-    rag_retrieval_tool = Tool.from_retrieval(
-        retrieval=rag.Retrieval(
-            source=rag.VertexRagStore(
+    rag_retrieval_tool = types.Tool(
+        retrieval=types.Retrieval(
+            vertex_rag_store=types.VertexRagStore(
                 rag_resources=[
-                    rag.RagResource(
-                        rag_corpus=corpus_resource_name,
-                    )
+                    types.VertexRagStoreRagResource(rag_corpus=corpus_resource_name)
                 ],
-                rag_retrieval_config=rag_retrieval_config,
+                rag_retrieval_config=types.RagRetrievalConfig(
+                    top_k=5,
+                    filter=types.RagRetrievalConfigFilter(vector_distance_threshold=0.5),
+                ),
             )
         )
     )
-
-    model = GenerativeModel(
-        model_name="gemini-2.5-flash",
+    return types.GenerateContentConfig(
         tools=[rag_retrieval_tool],
-        system_instruction=(
-            "You are a helpful medical information assistant. "
-            "Use the provided doctor review documents to answer questions "
-            "about doctors — their specializations, patient feedback, ratings, "
-            "experience, and overall reputation. "
-            "Always ground your answers in the retrieved review content. "
-            "If you cannot find relevant information, say so clearly."
-        ),
+        system_instruction=RAG_SYSTEM_INSTRUCTION,
     )
-    return model
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # ADK-compatible tool: query_doctor_reviews
 # ─────────────────────────────────────────────────────────────────────────────
-_rag_model: GenerativeModel | None = None
+_client: genai.Client | None = None
+_config: types.GenerateContentConfig | None = None
+
+
+def _is_rate_limited(exc: Exception) -> bool:
+    """429 / RESOURCE_EXHAUSTED from Gemini (google.genai) or RAG Engine (google.api_core)."""
+    if isinstance(exc, errors.APIError):
+        return exc.code == 429
+    return isinstance(exc, exceptions.ResourceExhausted)
 
 
 @retry.Retry(
-    predicate=retry.if_exception_type(exceptions.ResourceExhausted),
+    predicate=_is_rate_limited,
     initial=2.0,
     multiplier=2.0,
     maximum=60.0,
@@ -193,9 +208,12 @@ def query_doctor_reviews(question: str) -> str:
     Returns:
         A string containing the answer drawn from the review files.
     """
-    global _rag_model
-    if _rag_model is None:
-        _rag_model = build_rag_model()
+    global _client, _config
+    if _config is None:
+        _config = build_rag_config(get_or_create_rag_corpus())
+    if _client is None:
+        # Always Vertex AI: RAG Engine isn't available through the Gemini API.
+        _client = genai.Client(enterprise=True, project=PROJECT_ID, location=LOCATION)
 
-    response = _rag_model.generate_content(question)
-    return response.text
+    response = _client.models.generate_content(model=RAG_MODEL, contents=question, config=_config)
+    return response.text or "No relevant information was found in the patient reviews."

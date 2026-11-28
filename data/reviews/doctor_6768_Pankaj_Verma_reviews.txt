@@ -1,0 +1,59 @@
+Doctor: Dr. Pankaj Verma
+Doctor ID: 6768
+Specialization: Cardiology
+Gender: Male
+Years of experience: 5
+City: Delhi, India
+Clinics: Yamuna Care Clinic (clinic ID 877)
+
+Review 1 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: Great care in the visit itself, but the billing for the tests at Yamuna Care Clinic was confusing.
+
+Review 2 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: The treatment plan from Dr. Pankaj Verma made sense, but I wished it had been written down for me to take away. Thorough exam and a good plan, yet the stress test appointment was almost a month away.
+
+Review 3 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: Excellent medical knowledge and clear explanations, but appointments run late because of an overloaded schedule.
+
+Review 4 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 8/10
+Clinic visited: Yamuna Care Clinic
+Description: Honest about the risks and benefits of the procedure, Dr. Pankaj Verma never pressured me toward surgery. He was upfront about what could and could not be treated, and did not oversell any option.
+
+Review 5 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 3/10
+Clinic visited: Yamuna Care Clinic
+Description: My worries about side effects from my medication were waved off, and nobody offered an alternative. My questions were answered by Dr. Pankaj Verma with short, vague replies, and I left without a clear plan. Unfortunately I will be switching to a different doctor for my next appointment.
+
+Review 6 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: Reassuring about my palpitations, though I felt a bit more discussion of triggers would have helped. I will give it one more visit before I decide whether to stay.
+
+Review 7 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 8/10
+Clinic visited: Yamuna Care Clinic
+Description: Managing my blood pressure with Dr. Pankaj Verma has been steady and practical, with home readings reviewed at every visit. Five stars from me, and I would book again tomorrow.
+
+Review 8 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 7/10
+Clinic visited: Yamuna Care Clinic
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork.
+
+Review 9 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 8/10
+Clinic visited: Yamuna Care Clinic
+Description: Prescriptions from Dr. Pankaj Verma were sent to my pharmacy before I even left the building, and the dosage instructions were written down. I never felt rushed while asking about my family history of heart disease, and the screening plan was tailored to me.
+
+Review 10 for Dr. Pankaj Verma, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Yamuna Care Clinic
+Description: Helpful with my cholesterol, Dr. Pankaj Verma still gave dietary advice that was a little generic. Dr. Pankaj Verma was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Overall rating for Dr. Pankaj Verma, Cardiology, Delhi: 6.40/10 from 10 reviews

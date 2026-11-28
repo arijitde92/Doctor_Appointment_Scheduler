@@ -1,0 +1,54 @@
+Doctor: Dr. Aditi Bhosale
+Doctor ID: 6938
+Specialization: General
+Gender: Female
+Years of experience: 24
+City: Mumbai, India
+Clinics: Kesar Clinic (clinic ID 900)
+
+Review 1 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 8/10
+Clinic visited: Kesar Clinic
+Description: Appointment reminders came by text and email, and rescheduling took two taps.
+
+Review 2 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 9/10
+Clinic visited: Kesar Clinic
+Description: I was given a printed summary of the visit, which I shared with my family at home. I came in with a stubborn cough and left with a clear explanation, a short plan and advice on when to return.
+
+Review 3 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 6/10
+Clinic visited: Kesar Clinic
+Description: Dr. Aditi Bhosale is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end.
+
+Review 4 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 6/10
+Clinic visited: Kesar Clinic
+Description: I like that she listens to the full story, even if it means the appointment runs behind schedule. Dr. Aditi Bhosale was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 5 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 8/10
+Clinic visited: Kesar Clinic
+Description: Dr. Aditi Bhosale spotted a mole that looked different from last year and arranged a quick referral. It turned out to be harmless, but I appreciated the care. This is the first doctor I have trusted completely in years.
+
+Review 6 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 9/10
+Clinic visited: Kesar Clinic
+Description: I always hear back within a day when I leave a question with the nurse at Kesar Clinic, and Dr. Aditi Bhosale follows up on lab results personally. The waiting room at Kesar Clinic was clean, quiet and comfortable, with enough seating and water available.
+
+Review 7 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 8/10
+Clinic visited: Kesar Clinic
+Description: She remembered my father's diabetes history without me prompting and adjusted my screening schedule accordingly.
+
+Review 8 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 9/10
+Clinic visited: Kesar Clinic
+Description: My back pain was taken seriously, examined properly and managed with simple exercises before any scans were considered. Staff treated my teenage daughter with respect and gave her a private moment to ask questions.
+
+Review 9 for Dr. Aditi Bhosale, General, Mumbai
+Rating: 9/10
+Clinic visited: Kesar Clinic
+Description: Getting to Kesar Clinic from across Mumbai was easy, and the same-week appointment saved me an urgent care trip. I felt like a person rather than a case number, and she asked about my life as well as my symptoms.
+
+Overall rating for Dr. Aditi Bhosale, General, Mumbai: 8.00/10 from 9 reviews

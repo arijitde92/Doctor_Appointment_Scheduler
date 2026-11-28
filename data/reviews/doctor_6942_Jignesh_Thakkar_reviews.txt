@@ -1,0 +1,59 @@
+Doctor: Dr. Jignesh Thakkar
+Doctor ID: 6942
+Specialization: General
+Gender: Male
+Years of experience: 24
+City: Mumbai, India
+Clinics: Banganga Clinic (clinic ID 901)
+
+Review 1 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 6/10
+Clinic visited: Banganga Clinic
+Description: Quick appointment and a fair price in Mumbai, but the staff seemed overwhelmed and a bit curt on the phone. Referrals from Dr. Jignesh Thakkar are handled well, but getting test results back took longer than I was told to expect. I will give it one more visit before I decide whether to stay.
+
+Review 2 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 7/10
+Clinic visited: Banganga Clinic
+Description: Friendly manner and careful exam, though I had to ask twice for a copy of my blood work. Dr. Jignesh Thakkar was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 3 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 6/10
+Clinic visited: Banganga Clinic
+Description: Dr. Jignesh Thakkar is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end. I got what I needed, but the next available appointment was three weeks away.
+
+Review 4 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 6/10
+Clinic visited: Banganga Clinic
+Description: Good clinical judgment on my recurring chest infections, but the follow-up reminders from Banganga Clinic were inconsistent. Worth trying, but I would not call it the best option in the area.
+
+Review 5 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 7/10
+Clinic visited: Banganga Clinic
+Description: The explanation of my results was clear, but the printed report came late and had a typo in my date of birth. The advice on my weight and sleep was sensible, though I wished for more concrete targets and a written plan.
+
+Review 6 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: I went in with months of tiredness, and Dr. Jignesh Thakkar ordered thyroid and iron tests that finally explained it. The plan was simple and my energy is back.
+
+Review 7 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 9/10
+Clinic visited: Banganga Clinic
+Description: My annual check-up with Dr. Jignesh Thakkar took forty minutes, with every screening explained and nothing rushed. Staff treated my teenage daughter with respect and gave her a private moment to ask questions. Worth every minute of travel, and I would go again without a second thought.
+
+Review 8 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 6/10
+Clinic visited: Banganga Clinic
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable.
+
+Review 9 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 7/10
+Clinic visited: Banganga Clinic
+Description: My annual physical covered a lot of ground, yet some of my questions about supplements got a quick wave-off. I liked the advice I got from Dr. Jignesh Thakkar, but I would have liked more time to ask follow-up questions before the visit ended. Decent care overall, and I will probably return unless I find something closer.
+
+Review 10 for Dr. Jignesh Thakkar, General, Mumbai
+Rating: 6/10
+Clinic visited: Banganga Clinic
+Description: I like that he listens to the full story, even if it means the appointment runs behind schedule.
+
+Overall rating for Dr. Jignesh Thakkar, General, Mumbai: 6.90/10 from 10 reviews

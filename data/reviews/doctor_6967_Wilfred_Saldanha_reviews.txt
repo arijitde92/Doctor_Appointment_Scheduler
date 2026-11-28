@@ -1,0 +1,49 @@
+Doctor: Dr. Wilfred Saldanha
+Doctor ID: 6967
+Specialization: Radiology
+Gender: Male
+Years of experience: 8
+City: Mumbai, India
+Clinics: Monsoon Family Clinic (clinic ID 904)
+
+Review 1 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 10/10
+Clinic visited: Monsoon Family Clinic
+Description: When my scan showed something that needed a second look, Dr. Wilfred Saldanha arranged the follow-up the same day. The practice in Mumbai is easy to find, has parking nearby and opens early enough for me to fit in a visit before work.
+
+Review 2 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 10/10
+Clinic visited: Monsoon Family Clinic
+Description: Images from Monsoon Family Clinic were uploaded to the patient portal the same afternoon, and sharing them with my specialist was effortless. Staff treated my teenage daughter with respect and gave her a private moment to ask questions. I have no hesitation sending my own relatives here.
+
+Review 3 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: The scan itself was quick and the equipment was modern, but the check-in process was slow and disorganized. The telehealth visit was convenient, though the connection dropped twice and we had to restart. I will give it one more visit before I decide whether to stay.
+
+Review 4 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 10/10
+Clinic visited: Monsoon Family Clinic
+Description: I asked about the cost before the visit and received an honest estimate that matched the final bill. I get claustrophobic in scanners, and the team offered a mild option and a mirror setup that made the MRI manageable.
+
+Review 5 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: The nurse was friendly and efficient, and the whole visit with Dr. Wilfred Saldanha felt well organized from start to finish. The mammogram was quicker and more comfortable than I feared, and the staff and Dr. Wilfred Saldanha were respectful throughout. I will be coming back for all my future check-ups.
+
+Review 6 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 9/10
+Clinic visited: Monsoon Family Clinic
+Description: He called me personally after my scan to explain the findings in plain language before I saw my own doctor. A same-day slot was found for me at Monsoon Family Clinic when I called with a worrying symptom.
+
+Review 7 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Staff were friendly, yet I waited almost an hour past my appointment time for a simple X-ray.
+
+Review 8 for Dr. Wilfred Saldanha, Radiology, Mumbai
+Rating: 7/10
+Clinic visited: Monsoon Family Clinic
+Description: Great image quality and a fast report, but the booking system sent me to the wrong location first. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Overall rating for Dr. Wilfred Saldanha, Radiology, Mumbai: 8.62/10 from 8 reviews

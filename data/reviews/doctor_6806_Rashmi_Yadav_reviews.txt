@@ -1,0 +1,54 @@
+Doctor: Dr. Rashmi Yadav
+Doctor ID: 6806
+Specialization: Psychiatry
+Gender: Female
+Years of experience: 17
+City: Delhi, India
+Clinics: Peepal Tree Clinic (clinic ID 883)
+
+Review 1 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 4/10
+Clinic visited: Peepal Tree Clinic
+Description: My questions were answered by Dr. Rashmi Yadav with short, vague replies, and I left without a clear plan. My first visit was fifteen minutes long and ended with a prescription and almost no discussion.
+
+Review 2 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Peepal Tree Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day. I like the measured approach, but sometimes I wanted more discussion of non-medication options. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 3 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Peepal Tree Clinic
+Description: Dr. Rashmi Yadav is knowledgeable, though I waited several weeks for my first appointment.
+
+Review 4 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 5/10
+Clinic visited: Peepal Tree Clinic
+Description: Helpful diagnosis, though the billing for my first long assessment was confusing. Dr. Rashmi Yadav was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 5 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Peepal Tree Clinic
+Description: Quick appointment and a fair price in Delhi, but the staff seemed overwhelmed and a bit curt on the phone. Good listener, yet the refill process at Peepal Tree Clinic is slow and requires several phone calls.
+
+Review 6 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 5/10
+Clinic visited: Peepal Tree Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. Supportive in crisis, but follow-up between visits could have been more regular. Worth trying, but I would not call it the best option in the area.
+
+Review 7 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Peepal Tree Clinic
+Description: Clear and non-judgmental about my sleep medication, with a plan for stopping it safely.
+
+Review 8 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Peepal Tree Clinic
+Description: Recovery from my severe anxiety has been steady, and I credit the combination of care and consistency. I have no hesitation sending my own relatives here.
+
+Review 9 for Dr. Rashmi Yadav, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Peepal Tree Clinic
+Description: The treatment plan from Dr. Rashmi Yadav made sense, but I wished it had been written down for me to take away. The new medication helped, although side effects were not explained as fully as I would have liked.
+
+Overall rating for Dr. Rashmi Yadav, Psychiatry, Delhi: 6.11/10 from 9 reviews

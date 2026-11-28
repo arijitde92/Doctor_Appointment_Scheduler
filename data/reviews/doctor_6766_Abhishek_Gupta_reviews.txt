@@ -1,0 +1,49 @@
+Doctor: Dr. Abhishek Gupta
+Doctor ID: 6766
+Specialization: Neurology
+Gender: Male
+Years of experience: 30
+City: Delhi, India
+Clinics: Neem Tree Health Centre (clinic ID 876); Qutub Wellness Clinic (clinic ID 878)
+
+Review 1 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 8/10
+Clinic visited: Neem Tree Health Centre
+Description: Getting a same-month appointment in Delhi for my sudden headaches was a real relief, and the work-up was prompt. The nurse was friendly and efficient, and the whole visit with Dr. Abhishek Gupta felt well organized from start to finish.
+
+Review 2 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 10/10
+Clinic visited: Qutub Wellness Clinic
+Description: Staff treated my teenage daughter with respect and gave her a private moment to ask questions. Excellent follow-up after my head injury, including a gradual return-to-work plan on paper.
+
+Review 3 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 8/10
+Clinic visited: Neem Tree Health Centre
+Description: Never once did I feel rushed, even though the clinic was clearly busy that morning.
+
+Review 4 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days. Supportive about my diagnosis, yet follow-up appointments with Dr. Abhishek Gupta at Neem Tree Health Centre are difficult to schedule.
+
+Review 5 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 6/10
+Clinic visited: Neem Tree Health Centre
+Description: Careful assessment of my memory issues, though I would have liked more information on support services.
+
+Review 6 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 8/10
+Clinic visited: Qutub Wellness Clinic
+Description: My epilepsy medication was adjusted carefully, with clear guidance on driving, sleep and what to do after a missed dose. Easy to talk to, quick to respond and clear about next steps, which is all I really ask of a doctor.
+
+Review 7 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: Dr. Abhishek Gupta explained my results well, although the visit felt short for such a complex condition. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 8 for Dr. Abhishek Gupta, Neurology, Delhi
+Rating: 9/10
+Clinic visited: Qutub Wellness Clinic
+Description: I came away understanding my condition better than I have in years of previous appointments.
+
+Overall rating for Dr. Abhishek Gupta, Neurology, Delhi: 7.88/10 from 8 reviews

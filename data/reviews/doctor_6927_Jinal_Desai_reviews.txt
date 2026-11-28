@@ -1,0 +1,49 @@
+Doctor: Dr. Jinal Desai
+Doctor ID: 6927
+Specialization: General
+Gender: Female
+Years of experience: 27
+City: Mumbai, India
+Clinics: Tulsi Health Centre (clinic ID 899)
+
+Review 1 for Dr. Jinal Desai, General, Mumbai
+Rating: 9/10
+Clinic visited: Tulsi Health Centre
+Description: I came in with a stubborn cough and left with a clear explanation, a short plan and advice on when to return. She was upfront about what could and could not be treated, and did not oversell any option. Highly recommended, and I have already told two colleagues about it.
+
+Review 2 for Dr. Jinal Desai, General, Mumbai
+Rating: 10/10
+Clinic visited: Tulsi Health Centre
+Description: Easy to talk to, quick to respond and clear about next steps, which is all I really ask of a doctor. I left feeling better than when I arrived, and I plan to return for my next visit.
+
+Review 3 for Dr. Jinal Desai, General, Mumbai
+Rating: 8/10
+Clinic visited: Tulsi Health Centre
+Description: I was called in within five minutes of my appointment time at Tulsi Health Centre, which is rare and much appreciated.
+
+Review 4 for Dr. Jinal Desai, General, Mumbai
+Rating: 6/10
+Clinic visited: Tulsi Health Centre
+Description: Dr. Jinal Desai is knowledgeable and thorough with my asthma and blood pressure, but the visits always feel a little hurried at the end. I got what I needed, but the next available appointment was three weeks away. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 5 for Dr. Jinal Desai, General, Mumbai
+Rating: 6/10
+Clinic visited: Tulsi Health Centre
+Description: Friendly manner and careful exam, though I had to ask twice for a copy of my blood work.
+
+Review 6 for Dr. Jinal Desai, General, Mumbai
+Rating: 8/10
+Clinic visited: Tulsi Health Centre
+Description: As a new patient in Mumbai, I felt welcomed at Tulsi Health Centre, and my whole history was reviewed in one relaxed visit.
+
+Review 7 for Dr. Jinal Desai, General, Mumbai
+Rating: 7/10
+Clinic visited: Tulsi Health Centre
+Description: The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Review 8 for Dr. Jinal Desai, General, Mumbai
+Rating: 7/10
+Clinic visited: Tulsi Health Centre
+Description: Good clinical judgment on my recurring chest infections, but the follow-up reminders from Tulsi Health Centre were inconsistent.
+
+Overall rating for Dr. Jinal Desai, General, Mumbai: 7.62/10 from 8 reviews

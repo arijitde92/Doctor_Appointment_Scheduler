@@ -1,0 +1,54 @@
+Doctor: Dr. Ravi Murthy
+Doctor ID: 6836
+Specialization: Orthopedic
+Gender: Male
+Years of experience: 4
+City: Bangalore, India
+Clinics: Sampige Clinic (clinic ID 887)
+
+Review 1 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 8/10
+Clinic visited: Sampige Clinic
+Description: The pain plan after my shoulder surgery was effective and kept my use of strong medication to a minimum. Five stars from me, and I would book again tomorrow.
+
+Review 2 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: The cast was applied well, but the instructions for showering and sleeping were rushed.
+
+Review 3 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: Thorough exam and honest advice, but the X-ray results were not discussed until a second visit.
+
+Review 4 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: Dr. Ravi Murthy was thoughtful and clear, though the front desk was disorganized and lost my first referral form. Very skilled with my knee, but Dr. Ravi Murthy's clinic runs behind and the wait was over an hour. Decent care overall, and I will probably return unless I find something closer.
+
+Review 5 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 8/10
+Clinic visited: Sampige Clinic
+Description: I appreciated that he offered more than one option and let me choose what suited my life. I appreciated Dr. Ravi Murthy's honest comparison between injections, therapy and surgery for my hip pain.
+
+Review 6 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: Follow-up scans were compared with the earlier ones, and Dr. Ravi Murthy showed me how the bone had healed.
+
+Review 7 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: Dr. Ravi Murthy explained surgery options clearly, though the physiotherapy referral took weeks to arrive. Helpful visit overall, although I only found out about an extra charge after I had paid.
+
+Review 8 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 8/10
+Clinic visited: Sampige Clinic
+Description: At my visit, Dr. Ravi Murthy took notes on my medication list, checked for interactions and explained the changes simply.
+
+Review 9 for Dr. Ravi Murthy, Orthopedic, Bangalore
+Rating: 4/10
+Clinic visited: Sampige Clinic
+Description: After my fracture, nobody explained the cast care, and I ended up back in the clinic with skin irritation. Dr. Ravi Murthy did not seem to have read my notes and asked me to repeat my whole history from the beginning. After this experience I am looking for a new doctor who will take time to listen.
+
+Overall rating for Dr. Ravi Murthy, Orthopedic, Bangalore: 7.22/10 from 9 reviews

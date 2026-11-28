@@ -1,0 +1,59 @@
+Doctor: Dr. Ritika Anand
+Doctor ID: 6798
+Specialization: Psychiatry
+Gender: Female
+Years of experience: 12
+City: Delhi, India
+Clinics: Chandni Health Clinic (clinic ID 881); Aravalli Care Clinic (clinic ID 882)
+
+Review 1 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Chandni Health Clinic
+Description: Dr. Ritika Anand looked me in the eye, listened to the whole story and only then started typing.
+
+Review 2 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Chandni Health Clinic
+Description: I appreciated that she offered more than one option and let me choose what suited my life. She reduced my dose slowly and gave me a written tapering plan, which made the process far less scary.
+
+Review 3 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Chandni Health Clinic
+Description: Never once did Dr. Ritika Anand make me feel weak for asking for help, and the stigma I carried really began to ease. I felt like a person rather than a case number, and she asked about my life as well as my symptoms.
+
+Review 4 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Aravalli Care Clinic
+Description: I can ring Aravalli Care Clinic with an urgent question and receive a thoughtful reply the same day. The receptionist at Aravalli Care Clinic remembered my name and had my forms ready, so check-in took less than a minute. Highly recommended, and I have already told two colleagues about it.
+
+Review 5 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Aravalli Care Clinic
+Description: Dr. Ritika Anand is knowledgeable, though I waited several weeks for my first appointment.
+
+Review 6 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Aravalli Care Clinic
+Description: Recovery from my severe anxiety has been steady, and I credit the combination of care and consistency. The staff accommodated my hearing difficulty by speaking clearly and writing down key instructions.
+
+Review 7 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Chandni Health Clinic
+Description: The diagnosis for my bipolar disorder came after a patient, thorough assessment that made sense of years of confusion. I came away understanding my condition better than I have in years of previous appointments.
+
+Review 8 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 10/10
+Clinic visited: Aravalli Care Clinic
+Description: A translator was arranged for my mother without us asking twice, and Dr. Ritika Anand spoke directly to her throughout. The ADHD assessment by Dr. Ritika Anand was careful and detailed, with clear written conclusions and realistic expectations.
+
+Review 9 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Chandni Health Clinic
+Description: Appointment reminders came by text and email, and rescheduling took two taps.
+
+Review 10 for Dr. Ritika Anand, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Aravalli Care Clinic
+Description: Dr. Ritika Anand was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Overall rating for Dr. Ritika Anand, Psychiatry, Delhi: 8.70/10 from 10 reviews

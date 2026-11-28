@@ -1,0 +1,54 @@
+Doctor: Dr. Alfiya Sayyed
+Doctor ID: 6904
+Specialization: Gastroenterology
+Gender: Female
+Years of experience: 23
+City: Mumbai, India
+Clinics: Seven Isles Medical Centre (clinic ID 896)
+
+Review 1 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 5/10
+Clinic visited: Seven Isles Medical Centre
+Description: Good care during my endoscopy, although the recovery area was crowded and noisy.
+
+Review 2 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 7/10
+Clinic visited: Seven Isles Medical Centre
+Description: The treatment plan helped my IBS somewhat, yet follow-up visits felt brief for the complexity of my case. Good bedside manner from Dr. Alfiya Sayyed, but the parking near Seven Isles Medical Centre is limited and I had to circle for fifteen minutes.
+
+Review 3 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 5/10
+Clinic visited: Seven Isles Medical Centre
+Description: Dr. Alfiya Sayyed is thorough, but I waited nearly two months to get the first available slot.
+
+Review 4 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 5/10
+Clinic visited: Seven Isles Medical Centre
+Description: Helpful and kind, but I received results by letter with no explanation and had to book another visit to understand them. Helpful visit overall, although I only found out about an extra charge after I had paid.
+
+Review 5 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 7/10
+Clinic visited: Seven Isles Medical Centre
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable. Skilled with the scope, but communication about the fasting time before the procedure was unclear.
+
+Review 6 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 5/10
+Clinic visited: Seven Isles Medical Centre
+Description: Quick appointment and a fair price in Mumbai, but the staff seemed overwhelmed and a bit curt on the phone. Knowledgeable about my reflux, Dr. Alfiya Sayyed still gave diet advice that felt generic and not tailored to my habits.
+
+Review 7 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 7/10
+Clinic visited: Seven Isles Medical Centre
+Description: The explanation of my results was clear, but the printed report came late and had a typo in my date of birth. The procedure itself went smoothly, but the pre-appointment paperwork was confusing and I had to call twice.
+
+Review 8 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Seven Isles Medical Centre
+Description: Dr. Alfiya Sayyed was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 9 for Dr. Alfiya Sayyed, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Seven Isles Medical Centre
+Description: Dr. Alfiya Sayyed was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Overall rating for Dr. Alfiya Sayyed, Gastroenterology, Mumbai: 5.89/10 from 9 reviews

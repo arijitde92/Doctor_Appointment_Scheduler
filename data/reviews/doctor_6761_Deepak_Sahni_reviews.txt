@@ -1,0 +1,49 @@
+Doctor: Dr. Deepak Sahni
+Doctor ID: 6761
+Specialization: Cardiology
+Gender: Male
+Years of experience: 15
+City: Delhi, India
+Clinics: Neem Tree Health Centre (clinic ID 876)
+
+Review 1 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 9/10
+Clinic visited: Neem Tree Health Centre
+Description: I was given a printed summary of the visit, which I shared with my family at home.
+
+Review 2 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 5/10
+Clinic visited: Neem Tree Health Centre
+Description: The echocardiogram staff were kind, but the results took over a week to be explained to me. Dr. Deepak Sahni was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out.
+
+Review 3 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 6/10
+Clinic visited: Neem Tree Health Centre
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time. Excellent medical knowledge and clear explanations, but appointments run late because of an overloaded schedule. Worth trying, but I would not call it the best option in the area.
+
+Review 4 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 9/10
+Clinic visited: Neem Tree Health Centre
+Description: My atrial fibrillation is well managed by Dr. Deepak Sahni, and I know exactly what symptoms mean I should call. I left feeling better than when I arrived, and I plan to return for my next visit.
+
+Review 5 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 10/10
+Clinic visited: Neem Tree Health Centre
+Description: Patient with my many questions about caffeine, alcohol and travel, and gave practical limits instead of blanket bans.
+
+Review 6 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: The treatment plan from Dr. Deepak Sahni made sense, but I wished it had been written down for me to take away.
+
+Review 7 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. Helpful with my cholesterol, Dr. Deepak Sahni still gave dietary advice that was a little generic.
+
+Review 8 for Dr. Deepak Sahni, Cardiology, Delhi
+Rating: 7/10
+Clinic visited: Neem Tree Health Centre
+Description: Reassuring about my palpitations, though I felt a bit more discussion of triggers would have helped. Clear explanations, but the follow-up call took a week longer than I had been told.
+
+Overall rating for Dr. Deepak Sahni, Cardiology, Delhi: 7.50/10 from 8 reviews

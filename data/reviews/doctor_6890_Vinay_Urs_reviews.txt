@@ -1,0 +1,59 @@
+Doctor: Dr. Vinay Urs
+Doctor ID: 6890
+Specialization: Pulmonology
+Gender: Male
+Years of experience: 25
+City: Bangalore, India
+Clinics: Lalbagh Family Clinic (clinic ID 894)
+
+Review 1 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 7/10
+Clinic visited: Lalbagh Family Clinic
+Description: The treatment plan from Dr. Vinay Urs made sense, but I wished it had been written down for me to take away. The sleep study was thorough, yet I waited several weeks for the report and a call to discuss it.
+
+Review 2 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 4/10
+Clinic visited: Lalbagh Family Clinic
+Description: The bill for my pulmonary function tests was far higher than the estimate I had been given. Not a place I would choose again, and I hope others have a better experience.
+
+Review 3 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 5/10
+Clinic visited: Lalbagh Family Clinic
+Description: I got what I needed, but the next available appointment was three weeks away. Pleasant manner and careful lung exam, though the waiting time at Lalbagh Family Clinic regularly exceeded forty minutes.
+
+Review 4 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 5/10
+Clinic visited: Lalbagh Family Clinic
+Description: I liked the advice I got from Dr. Vinay Urs, but I would have liked more time to ask follow-up questions before the visit ended. Helpful and honest about my prognosis, Dr. Vinay Urs could still have given me more written material to take home. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 5 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 8/10
+Clinic visited: Lalbagh Family Clinic
+Description: After a bad bout of pneumonia, the follow-up care was careful and I felt fully recovered by the final scan. Highly recommended, and I have already told two colleagues about it.
+
+Review 6 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 7/10
+Clinic visited: Lalbagh Family Clinic
+Description: Knowledgeable about my COPD, though the visits are short and I often think of questions afterwards. I would come back, but only if the waiting time improves.
+
+Review 7 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 7/10
+Clinic visited: Lalbagh Family Clinic
+Description: My CPAP fitting went well, but the supplier follow-up was slow and the first mask leaked. I will give it one more visit before I decide whether to stay.
+
+Review 8 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 7/10
+Clinic visited: Lalbagh Family Clinic
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first.
+
+Review 9 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 5/10
+Clinic visited: Lalbagh Family Clinic
+Description: Helpful visit overall, although I only found out about an extra charge after I had paid. Dr. Vinay Urs adjusted my asthma medication well, but the breathing test appointment was a month away.
+
+Review 10 for Dr. Vinay Urs, Pulmonology, Bangalore
+Rating: 7/10
+Clinic visited: Lalbagh Family Clinic
+Description: Good advice about triggers, but the clinic's phone line is difficult to get through to. I might recommend this doctor, with the caveat that you should expect delays.
+
+Overall rating for Dr. Vinay Urs, Pulmonology, Bangalore: 6.20/10 from 10 reviews

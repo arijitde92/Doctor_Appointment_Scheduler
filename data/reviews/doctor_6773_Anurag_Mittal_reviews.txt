@@ -1,0 +1,49 @@
+Doctor: Dr. Anurag Mittal
+Doctor ID: 6773
+Specialization: Pathology
+Gender: Male
+Years of experience: 11
+City: Delhi, India
+Clinics: Qutub Wellness Clinic (clinic ID 878)
+
+Review 1 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 9/10
+Clinic visited: Qutub Wellness Clinic
+Description: The staff and Dr. Anurag Mittal patiently went through my cholesterol and glucose numbers and explained what each meant for me.
+
+Review 2 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: Accurate results and quick service, but the report used a lot of jargon, and I needed my doctor to translate. I liked the advice I got from Dr. Anurag Mittal, but I would have liked more time to ask follow-up questions before the visit ended.
+
+Review 3 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 8/10
+Clinic visited: Qutub Wellness Clinic
+Description: The molecular test results were presented with a clear explanation of what they meant and what they did not. I left feeling better than when I arrived, and I plan to return for my next visit.
+
+Review 4 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: Helpful in clarifying a borderline result, though Dr. Anurag Mittal gave little guidance about whether to repeat it. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 5 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 8/10
+Clinic visited: Qutub Wellness Clinic
+Description: My test results arrived in the portal within two days, together with a short note that made sense. I was given a copy of the full report and a short consult to ask questions, which I rarely get from a lab.
+
+Review 6 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. The blood draw was painless, but the waiting area at Qutub Wellness Clinic was crowded in the early morning.
+
+Review 7 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days. Dr. Anurag Mittal answered my questions kindly, though the call back took three days.
+
+Review 8 for Dr. Anurag Mittal, Pathology, Delhi
+Rating: 6/10
+Clinic visited: Qutub Wellness Clinic
+Description: Results were on time, although the online portal was hard to navigate and I had to ask for a printed copy.
+
+Overall rating for Dr. Anurag Mittal, Pathology, Delhi: 7.38/10 from 8 reviews

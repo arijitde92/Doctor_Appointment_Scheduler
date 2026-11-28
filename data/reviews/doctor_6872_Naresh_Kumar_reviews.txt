@@ -1,0 +1,49 @@
+Doctor: Dr. Naresh Kumar
+Doctor ID: 6872
+Specialization: Pediatrics
+Gender: Male
+Years of experience: 3
+City: Bangalore, India
+Clinics: Nandi Health Centre (clinic ID 891)
+
+Review 1 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Nandi Health Centre
+Description: I got what I needed, but the next available appointment was three weeks away. The developmental screening was useful; the paperwork afterwards was confusing and took several calls to sort out.
+
+Review 2 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Nandi Health Centre
+Description: Our family has been coming for years, and he remembers each child's history and personality. The receptionist at Nandi Health Centre remembered my name and had my forms ready, so check-in took less than a minute.
+
+Review 3 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Nandi Health Centre
+Description: We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Review 4 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Nandi Health Centre
+Description: My teenager actually spoke up during the visit, and Dr. Naresh Kumar handled sensitive topics with respect.
+
+Review 5 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 6/10
+Clinic visited: Nandi Health Centre
+Description: Dr. Naresh Kumar is thorough with exams, but the after-hours phone line at Nandi Health Centre is hard to reach.
+
+Review 6 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Nandi Health Centre
+Description: Caring and gentle with my child, Dr. Naresh Kumar nonetheless ran forty minutes behind schedule at most appointments. I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day.
+
+Review 7 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Nandi Health Centre
+Description: I was given a printed summary of the visit, which I shared with my family at home.
+
+Review 8 for Dr. Naresh Kumar, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Nandi Health Centre
+Description: Everything was explained in plain English by Dr. Naresh Kumar, and nothing was left to guess.
+
+Overall rating for Dr. Naresh Kumar, Pediatrics, Bangalore: 7.38/10 from 8 reviews

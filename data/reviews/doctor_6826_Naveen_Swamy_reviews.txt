@@ -1,0 +1,64 @@
+Doctor: Dr. Naveen Swamy
+Doctor ID: 6826
+Specialization: Pathology
+Gender: Male
+Years of experience: 4
+City: Bangalore, India
+Clinics: Jacaranda Clinic (clinic ID 885)
+
+Review 1 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 6/10
+Clinic visited: Jacaranda Clinic
+Description: Dr. Naveen Swamy answered my questions kindly, though the call back took three days.
+
+Review 2 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 4/10
+Clinic visited: Jacaranda Clinic
+Description: Dr. Naveen Swamy was never available to talk about my result, and the front desk repeated that I should ask my referring physician. Dr. Naveen Swamy did not seem to have read my notes and asked me to repeat my whole history from the beginning.
+
+Review 3 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: The treatment plan from Dr. Naveen Swamy made sense, but I wished it had been written down for me to take away.
+
+Review 4 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 5/10
+Clinic visited: Jacaranda Clinic
+Description: Helpful visit overall, although I only found out about an extra charge after I had paid. Helpful in clarifying a borderline result, though Dr. Naveen Swamy gave little guidance about whether to repeat it.
+
+Review 5 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 5/10
+Clinic visited: Jacaranda Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day. Good explanation of the biopsy, but the invoice arrived before I understood what was being charged. Decent care overall, and I will probably return unless I find something closer.
+
+Review 6 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 3/10
+Clinic visited: Jacaranda Clinic
+Description: My sample was labelled incorrectly and I had to return for a repeat blood draw. My referral was sent to the wrong specialist and I lost a month before the mistake was found.
+
+Review 7 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: The doctor was kind, though the clinic's evening hours are very limited for working people. Professional staff and a clean lab, but the sample drop-off hours are limited and inconvenient for working people.
+
+Review 8 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: The blood draw was painless, but the waiting area at Jacaranda Clinic was crowded in the early morning. The nurse was lovely, yet the check-in process involved a lot of repeated paperwork.
+
+Review 9 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 5/10
+Clinic visited: Jacaranda Clinic
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first. Accurate results and quick service, but the report used a lot of jargon, and I needed my doctor to translate.
+
+Review 10 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 6/10
+Clinic visited: Jacaranda Clinic
+Description: Results were on time, although the online portal was hard to navigate and I had to ask for a printed copy.
+
+Review 11 for Dr. Naveen Swamy, Pathology, Bangalore
+Rating: 7/10
+Clinic visited: Jacaranda Clinic
+Description: The telehealth visit was convenient, though the connection dropped twice and we had to restart.
+
+Overall rating for Dr. Naveen Swamy, Pathology, Bangalore: 5.64/10 from 11 reviews

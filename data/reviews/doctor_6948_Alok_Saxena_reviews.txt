@@ -1,0 +1,49 @@
+Doctor: Dr. Alok Saxena
+Doctor ID: 6948
+Specialization: Pulmonology
+Gender: Male
+Years of experience: 23
+City: Mumbai, India
+Clinics: Western Ghats Clinic (clinic ID 902)
+
+Review 1 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Helpful visit overall, although I only found out about an extra charge after I had paid.
+
+Review 2 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: Dr. Alok Saxena explained my lung nodule follow-up schedule calmly, which took away weeks of worry. He was upfront about what could and could not be treated, and did not oversell any option. I feel lucky to have found this practice in my area.
+
+Review 3 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: My oxygen levels are monitored carefully at Western Ghats Clinic, and the home equipment was arranged without any hassle. I was impressed by how well the nurse, receptionist and doctor shared information, so I never had to repeat myself.
+
+Review 4 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: Knowledgeable about my COPD, though the visits are short and I often think of questions afterwards. A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable.
+
+Review 5 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: The spirometry test was explained step by step, and Dr. Alok Saxena put the results in context with a clear picture of my lung function. Even the billing team was helpful, and a mistake on my statement was corrected within a day.
+
+Review 6 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 10/10
+Clinic visited: Western Ghats Clinic
+Description: The advice was realistic and fit my budget, with generic medicine suggested where it was suitable.
+
+Review 7 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 4/10
+Clinic visited: Western Ghats Clinic
+Description: My referral was sent to the wrong specialist and I lost a month before the mistake was found. The breathing test appointment was cancelled the day before, and the next slot was six weeks away.
+
+Review 8 for Dr. Alok Saxena, Pulmonology, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Helpful and honest about my prognosis, Dr. Alok Saxena could still have given me more written material to take home. Dr. Alok Saxena was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out. I will give it one more visit before I decide whether to stay.
+
+Overall rating for Dr. Alok Saxena, Pulmonology, Mumbai: 7.50/10 from 8 reviews

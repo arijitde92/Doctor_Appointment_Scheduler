@@ -1,0 +1,59 @@
+Doctor: Dr. Divya Pillai
+Doctor ID: 6873
+Specialization: Pediatrics
+Gender: Female
+Years of experience: 23
+City: Bangalore, India
+Clinics: Kanakambara Clinic (clinic ID 892)
+
+Review 1 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Kanakambara Clinic
+Description: I came away understanding my condition better than I have in years of previous appointments.
+
+Review 2 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable.
+
+Review 3 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Kanakambara Clinic
+Description: When I emailed a question, I received a thoughtful reply the next morning, which is far better than I expected. I phoned after hours about a fever and was called back within the hour with calm, sensible advice. I will be coming back for all my future check-ups.
+
+Review 4 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Kanakambara Clinic
+Description: My teenager actually spoke up during the visit, and Dr. Divya Pillai handled sensitive topics with respect. My whole family is switching over after seeing how good the care was.
+
+Review 5 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait. Everything about the care was decent, but the cost was higher than I expected for a short appointment.
+
+Review 6 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 10/10
+Clinic visited: Kanakambara Clinic
+Description: My child's asthma action plan from Dr. Divya Pillai was written out clearly so that school staff could follow it too.
+
+Review 7 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: My follow-up call came exactly when promised, with a clear next step and a number to ring if anything changed. She explained my child's ear infection in terms we both understood and told us exactly which signs meant coming back.
+
+Review 8 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: The growth chart review was detailed, and I appreciated that Dr. Divya Pillai talked to my child as well as to me. My test results arrived in the portal within two days, together with a short note that made sense.
+
+Review 9 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 10/10
+Clinic visited: Kanakambara Clinic
+Description: Kind to anxious parents, Dr. Divya Pillai never showed a hint of impatience when I felt silly asking about a rash. The office has a dedicated phone line for urgent concerns, and a real person answered within a minute.
+
+Review 10 for Dr. Divya Pillai, Pediatrics, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: Our family has been coming for years, and she remembers each child's history and personality. The waiting room at Kanakambara Clinic was clean, quiet and comfortable, with enough seating and water available. I would happily recommend this doctor to friends and family.
+
+Overall rating for Dr. Divya Pillai, Pediatrics, Bangalore: 8.30/10 from 10 reviews

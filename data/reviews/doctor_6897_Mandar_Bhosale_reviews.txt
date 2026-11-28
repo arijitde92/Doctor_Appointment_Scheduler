@@ -1,0 +1,59 @@
+Doctor: Dr. Mandar Bhosale
+Doctor ID: 6897
+Specialization: Pediatrics
+Gender: Male
+Years of experience: 21
+City: Mumbai, India
+Clinics: Sea Breeze Clinic (clinic ID 895); Seven Isles Medical Centre (clinic ID 896)
+
+Review 1 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 6/10
+Clinic visited: Sea Breeze Clinic
+Description: Prescriptions were sent promptly, but nobody checked back on whether the treatment had worked.
+
+Review 2 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 7/10
+Clinic visited: Sea Breeze Clinic
+Description: I got what I needed, but the next available appointment was three weeks away. We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait.
+
+Review 3 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 7/10
+Clinic visited: Sea Breeze Clinic
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable. Good advice on sleep routines, but I would have liked a bit more time to ask about behavior.
+
+Review 4 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 8/10
+Clinic visited: Seven Isles Medical Centre
+Description: I phoned after hours about a fever and was called back within the hour with calm, sensible advice.
+
+Review 5 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 7/10
+Clinic visited: Seven Isles Medical Centre
+Description: The developmental screening was useful; the paperwork afterwards was confusing and took several calls to sort out. Booking was easy online, but the confirmation email contained the wrong address for Seven Isles Medical Centre.
+
+Review 6 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 6/10
+Clinic visited: Seven Isles Medical Centre
+Description: Dr. Mandar Bhosale was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 7 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 6/10
+Clinic visited: Seven Isles Medical Centre
+Description: Friendly with the kids, yet some of my questions about alternative diets got a hurried answer. Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first.
+
+Review 8 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 6/10
+Clinic visited: Seven Isles Medical Centre
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Review 9 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 3/10
+Clinic visited: Seven Isles Medical Centre
+Description: The referral to a specialist never arrived, and I had to chase it myself for weeks. After this experience I am looking for a new doctor who will take time to listen.
+
+Review 10 for Dr. Mandar Bhosale, Pediatrics, Mumbai
+Rating: 4/10
+Clinic visited: Sea Breeze Clinic
+Description: Dr. Mandar Bhosale spoke mostly to the computer, and my child clung to me throughout the whole appointment.
+
+Overall rating for Dr. Mandar Bhosale, Pediatrics, Mumbai: 6.00/10 from 10 reviews

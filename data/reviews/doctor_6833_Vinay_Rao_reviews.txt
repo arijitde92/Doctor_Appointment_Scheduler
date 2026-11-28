@@ -1,0 +1,64 @@
+Doctor: Dr. Vinay Rao
+Doctor ID: 6833
+Specialization: Neurology
+Gender: Male
+Years of experience: 1
+City: Bangalore, India
+Clinics: Hoysala Medical Centre (clinic ID 886); Sampige Clinic (clinic ID 887)
+
+Review 1 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 4/10
+Clinic visited: Sampige Clinic
+Description: The prescription from Dr. Vinay Rao was not the one we discussed, and I only noticed when I got home.
+
+Review 2 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 6/10
+Clinic visited: Sampige Clinic
+Description: The treatment plan from Dr. Vinay Rao made sense, but I wished it had been written down for me to take away. Highly knowledgeable and kind, but the waiting list for a new appointment stretched to nearly two months.
+
+Review 3 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 6/10
+Clinic visited: Sampige Clinic
+Description: I liked the advice I got from Dr. Vinay Rao, but I would have liked more time to ask follow-up questions before the visit ended.
+
+Review 4 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: He coordinated with my regular doctor so my medicine list was consistent in both offices.
+
+Review 5 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 5/10
+Clinic visited: Hoysala Medical Centre
+Description: The nerve test was well done, but the technician and doctor gave slightly different explanations.
+
+Review 6 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 8/10
+Clinic visited: Hoysala Medical Centre
+Description: The EEG appointment ran on time, and Dr. Vinay Rao reviewed the tracing with me the same week. The waiting room at Hoysala Medical Centre was clean, quiet and comfortable, with enough seating and water available.
+
+Review 7 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 7/10
+Clinic visited: Sampige Clinic
+Description: Dr. Vinay Rao explained my results well, although the visit felt short for such a complex condition.
+
+Review 8 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 5/10
+Clinic visited: Sampige Clinic
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. The migraine plan has helped, though the first medication caused side effects that were not fully explained. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 9 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 9/10
+Clinic visited: Sampige Clinic
+Description: The memory assessment for my father at Sampige Clinic was gentle and respectful, and the family received a clear written summary.
+
+Review 10 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 5/10
+Clinic visited: Hoysala Medical Centre
+Description: Careful assessment of my memory issues, though I would have liked more information on support services.
+
+Review 11 for Dr. Vinay Rao, Neurology, Bangalore
+Rating: 8/10
+Clinic visited: Hoysala Medical Centre
+Description: My epilepsy medication was adjusted carefully, with clear guidance on driving, sleep and what to do after a missed dose. The office has a dedicated phone line for urgent concerns, and a real person answered within a minute.
+
+Overall rating for Dr. Vinay Rao, Neurology, Bangalore: 6.55/10 from 11 reviews

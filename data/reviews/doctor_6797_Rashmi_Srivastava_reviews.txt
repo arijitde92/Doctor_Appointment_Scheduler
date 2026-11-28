@@ -1,0 +1,59 @@
+Doctor: Dr. Rashmi Srivastava
+Doctor ID: 6797
+Specialization: Pediatrics
+Gender: Female
+Years of experience: 9
+City: Delhi, India
+Clinics: Chandni Health Clinic (clinic ID 881); Aravalli Care Clinic (clinic ID 882)
+
+Review 1 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 5/10
+Clinic visited: Chandni Health Clinic
+Description: Dr. Rashmi Srivastava was thoughtful and clear, though the front desk was disorganized and lost my first referral form. Caring and gentle with my child, Dr. Rashmi Srivastava nonetheless ran forty minutes behind schedule at most appointments.
+
+Review 2 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Aravalli Care Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment.
+
+Review 3 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 10/10
+Clinic visited: Chandni Health Clinic
+Description: I asked about the cost before the visit and received an honest estimate that matched the final bill. My child left with a sticker and a smile, which tells me everything about how the visit went.
+
+Review 4 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 8/10
+Clinic visited: Aravalli Care Clinic
+Description: When I emailed a question, I received a thoughtful reply the next morning, which is far better than I expected. Vaccination visits with Dr. Rashmi Srivastava are painless and well explained, and my questions about the schedule were answered without any pressure. I will be recommending this clinic to anyone who asks me for advice.
+
+Review 5 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 4/10
+Clinic visited: Chandni Health Clinic
+Description: We were left waiting over an hour with a sick, crying baby and received no apology. Dr. Rashmi Srivastava did not seem to have read my notes and asked me to repeat my whole history from the beginning.
+
+Review 6 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Aravalli Care Clinic
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait. I might recommend this doctor, with the caveat that you should expect delays.
+
+Review 7 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 3/10
+Clinic visited: Aravalli Care Clinic
+Description: I waited over an hour past my appointment time and nobody at the desk offered an update or an apology.
+
+Review 8 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 8/10
+Clinic visited: Chandni Health Clinic
+Description: The advice was realistic and fit my budget, with generic medicine suggested where it was suitable. Our newborn check-ups with Dr. Rashmi Srivastava were reassuring; every question about feeding and sleep got a calm, practical answer.
+
+Review 9 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 6/10
+Clinic visited: Aravalli Care Clinic
+Description: Good advice on sleep routines, but I would have liked a bit more time to ask about behavior. The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time.
+
+Review 10 for Dr. Rashmi Srivastava, Pediatrics, Delhi
+Rating: 6/10
+Clinic visited: Chandni Health Clinic
+Description: Dr. Rashmi Srivastava is thorough with exams, but the after-hours phone line at Chandni Health Clinic is hard to reach. Decent care overall, and I will probably return unless I find something closer.
+
+Overall rating for Dr. Rashmi Srivastava, Pediatrics, Delhi: 6.40/10 from 10 reviews

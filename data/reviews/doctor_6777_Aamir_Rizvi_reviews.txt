@@ -1,0 +1,64 @@
+Doctor: Dr. Aamir Rizvi
+Doctor ID: 6777
+Specialization: Pediatrics
+Gender: Male
+Years of experience: 24
+City: Delhi, India
+Clinics: Qutub Wellness Clinic (clinic ID 878); Raisina Medical Centre (clinic ID 879)
+
+Review 1 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Raisina Medical Centre
+Description: Good advice on sleep routines, but I would have liked a bit more time to ask about behavior. Helpful visit overall, although I only found out about an extra charge after I had paid. Decent care overall, and I will probably return unless I find something closer.
+
+Review 2 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: Dr. Aamir Rizvi was patient in the room, but the paperwork and billing afterward took several phone calls to straighten out. Dr. Aamir Rizvi is thorough with exams, but the after-hours phone line at Qutub Wellness Clinic is hard to reach.
+
+Review 3 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: I got what I needed, but the next available appointment was three weeks away. Prescriptions were sent promptly, but nobody checked back on whether the treatment had worked. Worth trying, but I would not call it the best option in the area.
+
+Review 4 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 6/10
+Clinic visited: Raisina Medical Centre
+Description: The developmental screening was useful; the paperwork afterwards was confusing and took several calls to sort out. Good enough that I will stay for now, though I will keep an eye on how things go.
+
+Review 5 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Raisina Medical Centre
+Description: I liked the advice I got from Dr. Aamir Rizvi, but I would have liked more time to ask follow-up questions before the visit ended. Caring and gentle with my child, Dr. Aamir Rizvi nonetheless ran forty minutes behind schedule at most appointments. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 6 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 6/10
+Clinic visited: Qutub Wellness Clinic
+Description: Friendly with the kids, yet some of my questions about alternative diets got a hurried answer. The telehealth visit was convenient, though the connection dropped twice and we had to restart. I would come back, but only if the waiting time improves.
+
+Review 7 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 8/10
+Clinic visited: Qutub Wellness Clinic
+Description: I came away understanding my condition better than I have in years of previous appointments. He explained my child's ear infection in terms we both understood and told us exactly which signs meant coming back.
+
+Review 8 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 5/10
+Clinic visited: Qutub Wellness Clinic
+Description: We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait. Good bedside manner from Dr. Aamir Rizvi, but the parking near Qutub Wellness Clinic is limited and I had to circle for fifteen minutes. I will give it one more visit before I decide whether to stay.
+
+Review 9 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 7/10
+Clinic visited: Qutub Wellness Clinic
+Description: Booking was easy online, but the confirmation email contained the wrong address for Qutub Wellness Clinic.
+
+Review 10 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 6/10
+Clinic visited: Qutub Wellness Clinic
+Description: Quick appointment and a fair price in Delhi, but the staff seemed overwhelmed and a bit curt on the phone.
+
+Review 11 for Dr. Aamir Rizvi, Pediatrics, Delhi
+Rating: 8/10
+Clinic visited: Qutub Wellness Clinic
+Description: My teenager actually spoke up during the visit, and Dr. Aamir Rizvi handled sensitive topics with respect.
+
+Overall rating for Dr. Aamir Rizvi, Pediatrics, Delhi: 6.73/10 from 11 reviews

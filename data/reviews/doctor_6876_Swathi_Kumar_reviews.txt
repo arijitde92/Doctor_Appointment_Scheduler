@@ -1,0 +1,59 @@
+Doctor: Dr. Swathi Kumar
+Doctor ID: 6876
+Specialization: Psychology
+Gender: Female
+Years of experience: 14
+City: Bangalore, India
+Clinics: Kanakambara Clinic (clinic ID 892)
+
+Review 1 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: I came in skeptical about therapy and left each session feeling lighter. My confidence at work has noticeably grown. Staff treated my teenage daughter with respect and gave her a private moment to ask questions.
+
+Review 2 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 8/10
+Clinic visited: Kanakambara Clinic
+Description: Helped me set boundaries with my family without any blame, and I have kept using those scripts for months. Everything was explained in plain English by Dr. Swathi Kumar, and nothing was left to guess.
+
+Review 3 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: My trauma work felt well paced, although the schedule changed several times at Kanakambara Clinic. A solid doctor held back by poor admin, and I would give it a three-out-of-five recommendation.
+
+Review 4 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: I appreciated the thoroughness, though the appointment ran so long that I was late for the next thing in my day. Helpful for my stress, though the cost per session adds up and insurance covered only part of it.
+
+Review 5 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 6/10
+Clinic visited: Kanakambara Clinic
+Description: Good tools for managing worry, but cancellations with short notice were handled inflexibly. The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. Decent care overall, and I will probably return unless I find something closer.
+
+Review 6 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: Booking was easy online, but the confirmation email contained the wrong address for Kanakambara Clinic. Insightful and kind, though progress with Dr. Swathi Kumar felt slow, and I wished for more structured homework between sessions.
+
+Review 7 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: Dr. Swathi Kumar listens well, though some sessions felt like a recap of the previous one without much new direction. Dr. Swathi Kumar was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 8 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 9/10
+Clinic visited: Kanakambara Clinic
+Description: I never felt judged by Dr. Swathi Kumar when talking about my burnout, and the sessions gave me language for things I could not explain before. My follow-up call came exactly when promised, with a clear next step and a number to ring if anything changed.
+
+Review 9 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 8/10
+Clinic visited: Kanakambara Clinic
+Description: I asked about the cost before the visit and received an honest estimate that matched the final bill. Online sessions through Kanakambara Clinic worked just as well as in-person ones, and the video link never once failed.
+
+Review 10 for Dr. Swathi Kumar, Psychology, Bangalore
+Rating: 7/10
+Clinic visited: Kanakambara Clinic
+Description: The first assessment was thorough, but I waited almost three weeks for a follow-up slot.
+
+Overall rating for Dr. Swathi Kumar, Psychology, Bangalore: 7.30/10 from 10 reviews

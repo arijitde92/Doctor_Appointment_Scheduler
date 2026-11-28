@@ -1,0 +1,59 @@
+Doctor: Dr. Mandar Patil
+Doctor ID: 6952
+Specialization: Psychiatry
+Gender: Male
+Years of experience: 25
+City: Mumbai, India
+Clinics: Western Ghats Clinic (clinic ID 902)
+
+Review 1 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: The advice was realistic and fit my budget, with generic medicine suggested where it was suitable. He always asks about my sleep, appetite and mood before touching my prescriptions, which makes me feel truly looked after.
+
+Review 2 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 10/10
+Clinic visited: Western Ghats Clinic
+Description: Excellent at explaining how therapy and medication work together, and Dr. Mandar Patil coordinated with my counselor. I will be coming back for all my future check-ups.
+
+Review 3 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: My family was included in a session at my request, and Dr. Mandar Patil handled it with great tact. A translator was arranged for my mother without us asking twice, and Dr. Mandar Patil spoke directly to her throughout.
+
+Review 4 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: Helpful diagnosis, though the billing for my first long assessment was confusing. Good bedside manner from Dr. Mandar Patil, but the parking near Western Ghats Clinic is limited and I had to circle for fifteen minutes.
+
+Review 5 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Dr. Mandar Patil is knowledgeable, though I waited several weeks for my first appointment. I would come back, but only if the waiting time improves.
+
+Review 6 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first.
+
+Review 7 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 10/10
+Clinic visited: Western Ghats Clinic
+Description: My depression finally has a treatment plan from Dr. Mandar Patil that works, with regular check-ins and careful dose changes. Highly recommended, and I have already told two colleagues about it.
+
+Review 8 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: Telehealth follow-ups at Western Ghats Clinic are punctual and calm, and refills are dealt with quickly.
+
+Review 9 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 9/10
+Clinic visited: Western Ghats Clinic
+Description: Getting to Western Ghats Clinic by public transport in Mumbai was easy, and there is a step-free entrance for wheelchairs. I felt heard by Dr. Mandar Patil during a very hard time, and nobody rushed me out of the room. I would happily recommend this doctor to friends and family.
+
+Review 10 for Dr. Mandar Patil, Psychiatry, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: The doctor was kind, though the clinic's evening hours are very limited for working people. The new medication helped, although side effects were not explained as fully as I would have liked.
+
+Overall rating for Dr. Mandar Patil, Psychiatry, Mumbai: 8.30/10 from 10 reviews

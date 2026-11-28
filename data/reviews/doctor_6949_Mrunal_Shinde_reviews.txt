@@ -1,0 +1,64 @@
+Doctor: Dr. Mrunal Shinde
+Doctor ID: 6949
+Specialization: Gastroenterology
+Gender: Female
+Years of experience: 21
+City: Mumbai, India
+Clinics: Western Ghats Clinic (clinic ID 902)
+
+Review 1 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: Helpful and kind, but I received results by letter with no explanation and had to book another visit to understand them. Friendly reception and a thorough exam, but the prescription was sent to the wrong pharmacy first.
+
+Review 2 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. I would come back, but only if the waiting time improves.
+
+Review 3 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: A competent and pleasant visit, though the waiting area was noisy and the seating uncomfortable.
+
+Review 4 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: The procedure itself went smoothly, but the pre-appointment paperwork was confusing and I had to call twice. The explanation of my results was clear, but the printed report came late and had a typo in my date of birth.
+
+Review 5 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Quick appointment and a fair price in Mumbai, but the staff seemed overwhelmed and a bit curt on the phone.
+
+Review 6 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 5/10
+Clinic visited: Western Ghats Clinic
+Description: Good care during my endoscopy, although the recovery area was crowded and noisy. Good communication in the visit, but messages left through the portal sometimes went unanswered for days.
+
+Review 7 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 6/10
+Clinic visited: Western Ghats Clinic
+Description: Skilled with the scope, but communication about the fasting time before the procedure was unclear.
+
+Review 8 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: I get regular check-ups for my Crohn's disease, and Dr. Mrunal Shinde adjusts my treatment carefully and always explains why. A translator was arranged for my mother without us asking twice, and Dr. Mrunal Shinde spoke directly to her throughout.
+
+Review 9 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: The medical care was good, but the waiting room was crowded and I sat for almost forty minutes past my appointment time. Dr. Mrunal Shinde is thorough, but I waited nearly two months to get the first available slot.
+
+Review 10 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 7/10
+Clinic visited: Western Ghats Clinic
+Description: Clear explanations, but the follow-up call took a week longer than I had been told. Knowledgeable about my reflux, Dr. Mrunal Shinde still gave diet advice that felt generic and not tailored to my habits.
+
+Review 11 for Dr. Mrunal Shinde, Gastroenterology, Mumbai
+Rating: 8/10
+Clinic visited: Western Ghats Clinic
+Description: The colonoscopy prep instructions were clear and easy to follow, and the procedure itself was comfortable and well managed. Prescriptions from Dr. Mrunal Shinde were sent to my pharmacy before I even left the building, and the dosage instructions were written down.
+
+Overall rating for Dr. Mrunal Shinde, Gastroenterology, Mumbai: 6.55/10 from 11 reviews

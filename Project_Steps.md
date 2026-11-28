@@ -4,8 +4,8 @@
 
 ### Create Project
 
-1. Create a GCP Project called "abcd-project" with project id "abcd-project-1234" from <https://console.cloud.google.com>. Add proper billing account.
-2. In glcoud CLI, make sure you are authenticated using `gcloud auth login` and set the project using `gcloud config set project abcd-project-1234`
+1. Create a GCP Project called "doctor-appointment-scheduler" with project id "doctor-appointment-1234" from <https://console.cloud.google.com>. Add proper billing account.
+2. In glcoud CLI, make sure you are authenticated using `gcloud auth login` and set the project using `gcloud config set project doctor-appointment-1234`
 
 ### Enable APIs
 
@@ -25,17 +25,17 @@ compute.googleapis.com
 1. `gcloud iam service-accounts create agent-sa`
 2. Set roles
 
-`gcloud projects add-iam-policy-binding abcd-project-1234 --member="serviceAccount:agent-sa@abcd-project-1234.iam.gserviceaccount.com" --role="roles/aiplatform.user"`
+`gcloud projects add-iam-policy-binding doctor-appointment-1234 --member="serviceAccount:agent-sa@doctor-appointment-1234.iam.gserviceaccount.com" --role="roles/aiplatform.user"`
 
-`gcloud projects add-iam-policy-binding abcd-project-1234 --member="serviceAccount:agent-sa@abcd-project-1234.iam.gserviceaccount.com" --role="roles/cloudsql.client"`
+`gcloud projects add-iam-policy-binding doctor-appointment-1234 --member="serviceAccount:agent-sa@doctor-appointment-1234.iam.gserviceaccount.com" --role="roles/cloudsql.client"`
 
-`gcloud projects add-iam-policy-binding abcd-project-1234 --role="roles/storage.admin" --member="serviceAccount:agent-sa@abcd-project-1234.iam.gserviceaccount.com"`
+`gcloud projects add-iam-policy-binding doctor-appointment-1234 --role="roles/storage.admin" --member="serviceAccount:agent-sa@doctor-appointment-1234.iam.gserviceaccount.com"`
 
-`gcloud projects add-iam-policy-binding abcd-project-1234 --role="roles/run.admin" --member="serviceAccount:agent-sa@abcd-project-1234.iam.gserviceaccount.com"`
+`gcloud projects add-iam-policy-binding doctor-appointment-1234 --role="roles/run.admin" --member="serviceAccount:agent-sa@doctor-appointment-1234.iam.gserviceaccount.com"`
 
 3. Download key
 
-`gcloud iam service-accounts keys create key.json --iam-account=agent-sa@abcd-project-1234.iam.gserviceaccount.com`
+`gcloud iam service-accounts keys create key.json --iam-account=agent-sa@doctor-appointment-1234.iam.gserviceaccount.com`
 
 ## Phase 2 -- GitHub + Project Setup
 
@@ -46,33 +46,48 @@ compute.googleapis.com
 
 ### Local Directory structure creation
 
-Create below directory structure
+The repository is laid out like this:
 
 ```text
 Doctor_Appointment_Scheduler/
-├── agents
-│   ├── doctor_matcher
-│   ├── root_agent
-│   └── scheduler
-├── api
-│   └── main.py
-├── configs
-├── data
-│   ├── reviews
-│   └── seed_sql
+├── agents/                      ADK agents (Python package "agents")
+│   ├── root_agent/              Care Coordinator: delegates to the agents below
+│   ├── doctor_matcher/          doctors, clinics, availability, distance
+│   ├── doctor_rag_agent/        patient-review summaries
+│   ├── scheduler_agent/         Google Calendar booking
+│   ├── tools/
+│   │   ├── cloudsql_mcp/        tools.yaml for the MCP Toolbox
+│   │   ├── maps_mcp/            Google Maps Grounding Lite MCP
+│   │   ├── calendar_mcp/        Composio Google Calendar MCP
+│   │   └── rag_tool/            Vertex AI RAG corpus + query tool
+│   └── requirements.txt
+├── backend/                     FastAPI app (ADK API + /app-api), tests, requirements
+├── frontend/                    React UI (src/) + Express BFF (server/)
+├── data/
+│   ├── seed_sql/                generated SQL + populate_data.sh
+│   └── reviews/                 generated review files (one per doctor)
+├── data_creation_artifacts/     clinics_list.csv, generators, data strategy
+├── deploy/                      Cloud Run deploy scripts (.ps1 and .sh), monitoring dashboard
+├── assets/                      images and videos
+├── Dockerfile                   backend image
+├── Project_Steps.md
 ├── README.md
-├── requirements.txt
-|── .gitignore.txt
-└── tools
-    ├── calendar_mcp
-    ├── cloudsql_mcp
-    ├── maps_mcp
-    └── rag_tool
+└── requirements.txt             installs backend/requirements.txt
 ```
 
 ### Python Virtual Environment Creation
 
-Create a virtual environment and activate it
+Create a virtual environment with Python 3.12, activate it and install the dependencies.
+
+Windows PowerShell:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+macOS / Linux:
 
 ```bash
 python -m venv venv
@@ -126,7 +141,7 @@ gcloud command:
 
 ```bash
 gcloud storage buckets add-iam-policy-binding gs://doctor-agent-sql-seed \
-        --member="serviceAccount:agent-sa@abcd-project-1234.iam.gserviceaccount.com" \
+        --member="serviceAccount:agent-sa@doctor-appointment-1234.iam.gserviceaccount.com" \
         --role="roles/storage.objectAdmin"
 ```
 
@@ -176,7 +191,7 @@ Populate the below values
 ```text
 GOOGLE_CLOUD_PROJECT=<YOUR PROJECT ID>
 GOOGLE_CLOUD_LOCATION=<YOUR REGION>
-GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_GENAI_USE_ENTERPRISE=true
 REGION=<Same as GOOGLE_CLOUD_LOCATION>
 DB_USER=<YOUR DB USERNAME>
 DB_PASSWORD=<YOUR DB PASSWORD>
@@ -204,7 +219,7 @@ Create a file named [tools.yaml](tools/cloudsql_mcp/tools.yaml) in the tools/clo
 ```bash
 export GOOGLE_CLOUD_PROJECT=<Your Project ID>
 export GOOGLE_CLOUD_LOCATION=global
-export GOOGLE_GENAI_USE_VERTEXAI=true
+export GOOGLE_GENAI_USE_ENTERPRISE=true
 export DB_USER=<your-mysql-user>
 export DB_PASSWORD=<your-mysql-password>
 export REGION=<your-cloud-sql-and-cloud-run-region>
@@ -292,7 +307,7 @@ export MAPS_API_KEY=<your-maps-api-key>
 
 ### Create Maps MCP Tool
 
-See [tools.py](tools/maps_mcp/tools.py) — connects to the Google Maps Grounding Lite MCP endpoint (`https://mapstools.googleapis.com/mcp`) using `MCPToolset` with the `MAPS_API_KEY` for authentication. Provides access to `compute_routes`, `search_places`, and `lookup_weather` tools.
+See [tools.py](tools/maps_mcp/tools.py) — connects to the Google Maps Grounding Lite MCP endpoint (`https://mapstools.googleapis.com/mcp`) using `McpToolset` with the `MAPS_API_KEY` for authentication. Provides access to `compute_routes`, `search_places`, and `lookup_weather` tools.
 
 ### Add Clinic Location Tool
 
@@ -392,7 +407,7 @@ References
 gcloud secrets create tools-yaml --data-file=agents/tools/cloudsql_mcp/tools.yaml
 ```
 
-### Add Secret Accesor Permission to Service Account
+### Add Secret Accessor Permission to Service Account
 ```bash
 export PROJECT_ID=$(gcloud config get-value project)
 
@@ -401,7 +416,7 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
   --role="roles/secretmanager.secretAccessor"
 ```
 
-### Deplpy Toolbox to Cloud Run using official Toolbox Image
+### Deploy Toolbox to Cloud Run using official Toolbox Image
 ```bash
 # Load variables again just in case
 set -a
@@ -414,7 +429,7 @@ gcloud run deploy toolbox \
   --image $IMAGE \
   --service-account "agent-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com" \
   --region $REGION \
-  --set-secrets "/app/tools.yaml=tools:latest" \
+  --set-secrets "/app/tools.yaml=tools-yaml:latest" \
   --set-env-vars="GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT},REGION=${REGION},DB_USER=${DB_USER},DB_PASSWORD=${DB_PASSWORD}" \
   --args="--config=/app/tools.yaml","--address=0.0.0.0","--port=8080" \
   --allow-unauthenticated
@@ -426,20 +441,364 @@ In my case it is <https://toolbox-173427564927.asia-south1.run.app>
 
 Reference - <https://mcp-toolbox.dev/documentation/deploy-to/cloud-run/>
 
-### Deploy Agent to Cloud Run
-```bash
-export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
-export GOOGLE_CLOUD_LOCATION="asia-south1"
-export AGENT_PATH="agents"
-export SERVICE_NAME="doctor-appointment-app"
-export APP_NAME="Doctor_Appointment_Scheduler"
+### Deploy the App to Cloud Run (backend + frontend)
 
-PYTHONPATH=. adk deploy cloud_run \
-  --project=$GOOGLE_CLOUD_PROJECT \
-  --region=$GOOGLE_CLOUD_LOCATION \
-  --service_name=$SERVICE_NAME \
-  --app_name=$APP_NAME \
-  --with_ui \
-  $AGENT_PATH \
-  -- --env-vars-file=.env
+The app runs as **two Cloud Run services**:
+
+| Service | What it runs | Access |
+|---|---|---|
+| `doctor-appointment-api` | [backend/main.py](backend/main.py): FastAPI + Google ADK API server (no dev UI). Sessions are stored in Cloud SQL. | **Private** (`--no-allow-unauthenticated`) |
+| `doctor-appointment-web` | [frontend/](frontend): React UI + a small Express server that serves it and proxies `/api/*` to the backend with a Google ID token. | Public |
+
+```text
+Browser ──▶ doctor-appointment-web (public)
+              Express BFF: /api/sessions, /api/chat (SSE)  ── ID token (web-sa) ──▶
+            doctor-appointment-api (private, agent-sa)
+              ADK agents ──▶ Toolbox (Cloud SQL) · Maps MCP · Vertex AI RAG · Composio Calendar
+              ADK sessions ──▶ Cloud SQL doctor-db / adk_sessions (unix socket)
+```
+
+The browser can only reach three narrow endpoints on the frontend, never the ADK API directly. The backend accepts requests only from the frontend's service account (`roles/run.invoker`).
+
+All deploy scripts read the `.env` file described in Phase 4. Make sure it also contains:
+
+```text
+TOOLBOX_URL=<URL of the toolbox Cloud Run service deployed above>
+RAG_CORPUS_RESOURCE_NAME=<corpus resource name printed in Phase 5>
+GCS_REVIEWS_BUCKET_URI=<gs:// URI of the reviews>
+```
+
+The scripts pass `--project` explicitly using `GOOGLE_CLOUD_PROJECT`, so they don't depend on your active `gcloud config` project.
+
+Each script has two versions in [deploy/](deploy) that do the same thing: `.ps1` for Windows PowerShell (5.1 or 7) and `.sh` for bash (macOS, Linux, Cloud Shell, Git Bash). Run them from the repo root.
+
+On Windows:
+
+- Use the `.ps1` scripts. Typing `bash deploy/...` in PowerShell usually starts WSL rather than Git Bash, and WSL has neither your `gcloud` sign-in nor this checkout's path.
+- If PowerShell says running scripts is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first. It only applies to that window.
+- Every `.ps1` script accepts `-DryRun`. It still runs the read-only lookups, such as "does this database exist?", and prints each command that would change something instead of running it.
+- The data-loading scripts ([populate_data.sh](data/seed_sql/populate_data.sh) and [upload_reviews.sh](deploy/upload_reviews.sh)) are bash only. Run them from PowerShell with Git Bash, for example `& "$env:ProgramFiles\Git\bin\bash.exe" data/seed_sql/populate_data.sh --reset`.
+
+#### 1. One-time setup
+
+```powershell
+.\deploy\setup_gcp.ps1          # Windows PowerShell
+```
+
+```bash
+bash deploy/setup_gcp.sh        # bash
+```
+
+[setup_gcp.ps1](deploy/setup_gcp.ps1) / [setup_gcp.sh](deploy/setup_gcp.sh) does the following, and is safe to re-run:
+
+- Enables the Cloud Run, Cloud Build, Artifact Registry, Secret Manager, Cloud SQL Admin, Cloud Trace, Cloud Monitoring, Telemetry, Cloud Logging and Cloud Resource Manager APIs.
+- Creates the `adk_sessions` database on the `doctor-db` instance. ADK creates its session tables on first use. `DB_USER` must have privileges on this database.
+- Stores `DB_PASSWORD`, `COMPOSIO_API_KEY`, `MAPS_API_KEY` and the Google AI Studio key (`GOOGLE_API_KEY`, or `GEMINI_API_KEY` if that is unset) in Secret Manager (`db-password`, `composio-api-key`, `maps-api-key`, `gemini-api-key`) and grants `agent-sa` access to them.
+- Creates the frontend service account `web-sa`, which has no project roles.
+- Grants `agent-sa` the `roles/cloudtrace.agent` and `roles/monitoring.metricWriter` roles so the backend can write traces and metrics (see [Phase 10](#phase-10----observability-cloud-trace-cloud-monitoring-and-logs)).
+
+#### 2. Deploy the backend (private)
+
+```powershell
+.\deploy\deploy_backend.ps1     # Windows PowerShell
+```
+
+```bash
+bash deploy/deploy_backend.sh   # bash
+```
+
+[deploy_backend.ps1](deploy/deploy_backend.ps1) / [deploy_backend.sh](deploy/deploy_backend.sh) builds the root [Dockerfile](Dockerfile) with Cloud Build (`gcloud run deploy --source .`) and deploys it with these settings:
+
+- `--service-account agent-sa@...` (Vertex AI, Cloud SQL client and Secret Manager access)
+- `--no-allow-unauthenticated`
+- `--add-cloudsql-instances PROJECT:REGION:doctor-db`. `backend/main.py` connects to `adk_sessions` through `/cloudsql/...` with `mysql+aiomysql`.
+- Non-secret configuration through `--env-vars-file`, a YAML file generated from `.env`. Secrets come from `--set-secrets`.
+- When `GOOGLE_GENAI_USE_ENTERPRISE=false`, the agents call Gemini through Google AI Studio, and the `gemini-api-key` secret is passed as `GOOGLE_API_KEY`. The review tool always uses Vertex AI RAG Engine through `agent-sa`.
+- `TRACE_TO_CLOUD=true` (default) exports agent traces to Cloud Trace, and `ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS=false` (default) keeps conversation text out of them. `METRICS_TO_CLOUD=true` (default) exports token-usage and latency metrics to Cloud Monitoring. Override any of them in `.env`.
+- `--timeout 3600`, so long agent runs can stream over SSE.
+
+#### 3. Deploy the frontend (public)
+
+```powershell
+.\deploy\deploy_frontend.ps1    # Windows PowerShell
+```
+
+```bash
+bash deploy/deploy_frontend.sh  # bash
+```
+
+[deploy_frontend.ps1](deploy/deploy_frontend.ps1) / [deploy_frontend.sh](deploy/deploy_frontend.sh) works in three steps:
+
+1. It looks up the backend URL.
+2. It grants `web-sa` the `roles/run.invoker` role on the backend.
+3. It deploys [frontend/Dockerfile](frontend/Dockerfile) with `BACKEND_URL` and `ADK_APP_NAME=agents`.
+
+The Express server mints and refreshes the ID token automatically with `google-auth-library`.
+
+#### 4. Verify
+
+Windows PowerShell (use `curl.exe`: in Windows PowerShell 5.1, `curl` is an alias for `Invoke-WebRequest`):
+
+```powershell
+$Project = "<GOOGLE_CLOUD_PROJECT from .env>"
+$Region = "<REGION from .env>"
+
+# The backend must reject unauthenticated calls (expect 403)
+$api = gcloud run services describe doctor-appointment-api --project $Project --region $Region --format "value(status.url)"
+curl.exe -s -o NUL -w "%{http_code}`n" "$api/list-apps"
+
+# The frontend is public
+gcloud run services describe doctor-appointment-web --project $Project --region $Region --format "value(status.url)"
+```
+
+bash:
+
+```bash
+# The backend must reject unauthenticated calls (expect 403)
+curl -s -o /dev/null -w "%{http_code}\n" "$(gcloud run services describe doctor-appointment-api --project $GOOGLE_CLOUD_PROJECT --region $REGION --format 'value(status.url)')/list-apps"
+
+# The frontend is public
+gcloud run services describe doctor-appointment-web --project $GOOGLE_CLOUD_PROJECT --region $REGION --format 'value(status.url)'
+```
+
+Open the frontend URL and go through the full flow: search, reviews, open slots and booking. Reload the page mid-conversation. The chat is restored from Cloud SQL.
+
+#### 5. Retire the old ADK dev-UI service (optional)
+
+The earlier `adk deploy cloud_run --with_ui` service is no longer needed once the new services are verified:
+
+```bash
+gcloud run services delete doctor-appointment-app --project <GOOGLE_CLOUD_PROJECT> --region <REGION>
+```
+
+Reference - <https://adk.dev/deploy/cloud-run/> · <https://cloud.google.com/run/docs/authenticating/service-to-service>
+
+## Phase 9 -- Local Development
+
+1. **Toolbox**: either run `./toolbox --tools-file agents/tools/cloudsql_mcp/tools.yaml` locally (`TOOLBOX_URL=http://127.0.0.1:5000`) or point `TOOLBOX_URL` at the deployed toolbox.
+2. **Backend** (from the repo root, with the venv active and `gcloud auth application-default login` done):
+
+   ```bash
+   pip install -r requirements.txt
+   uvicorn backend.main:app --port 8000
+   ```
+
+   Without `INSTANCE_CONNECTION_NAME` or `SESSION_SERVICE_URI`, sessions are stored in a local SQLite file (`.adk_sessions.db`).
+   Patient accounts, consultation logs and appointments go to `.careconnect_app.db` (SQLite) unless `INSTANCE_CONNECTION_NAME` or `APP_DB_URI` is set. Backend tests: `pip install -r backend/requirements-dev.txt` then `pytest backend`.
+3. **Frontend** (Node 22+):
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev          # Vite on http://localhost:5173 + Express BFF on :8080 -> backend :8000
+   ```
+
+   Other scripts: `npm test` (unit tests), `npm run typecheck`, `npm run build && npm start` (production build on :8080).
+
+The ADK developer UI is still available locally for debugging: `adk web .` from the repo root, then pick the `agents` app.
+
+Tracing and metrics are off locally by default. To send local runs to Cloud Trace or Cloud Monitoring, run `gcloud auth application-default login` first, then start the backend with `TRACE_TO_CLOUD=true` and/or `METRICS_TO_CLOUD=true`. Without Application Default Credentials the backend fails at startup when either is on. Local metrics take their region from `REGION` and report as `job="doctor-appointment-api-local"`, so they stay out of the dashboard.
+
+## Phase 10 -- Observability (Cloud Trace, Cloud Monitoring and logs)
+
+The deployed backend sends three kinds of telemetry:
+
+- **Traces** ([Cloud Trace](https://cloud.google.com/trace/docs)): one trace per chat message, showing each agent step, LLM call and tool call with timings and token counts. Use these to look at one conversation.
+- **Metrics** ([Cloud Monitoring](https://cloud.google.com/monitoring/docs)): ADK's GenAI metrics, aggregated into totals, averages and percentiles: token usage, LLM latency per response, agent, tool and turn latency. A dashboard shows them (see [Metrics and dashboard](#metrics-and-dashboard)).
+- **Logs** (Cloud Logging): all three Cloud Run services send their logs automatically.
+
+### How it is wired
+
+- [backend/main.py](backend/main.py) passes `trace_to_cloud=TRACE_TO_CLOUD` to ADK's `get_fast_api_app`. ADK then adds a Cloud Trace exporter (`opentelemetry-exporter-gcp-trace`, listed in [backend/requirements.txt](backend/requirements.txt)) for project `GOOGLE_CLOUD_PROJECT`.
+- With `METRICS_TO_CLOUD=true`, the same file installs an OpenTelemetry meter provider before the app is built. It uses the OTLP/HTTP exporter (`opentelemetry-exporter-otlp-proto-http`) to send ADK's metrics to the Telemetry API (`telemetry.googleapis.com`), which stores them in Cloud Monitoring. `opentelemetry-resourcedetector-gcp` labels the metrics with the Cloud Run service, region and instance.
+- `FlushTelemetryMiddleware` in the same file exports telemetry before each response's last chunk. Cloud Run throttles CPU as soon as a response ends, so without this the exporters' background threads never run and nothing arrives. Spans are flushed on every response. Metrics are flushed at most every `METRICS_FLUSH_INTERVAL_S` seconds (default 10), because Cloud Monitoring rejects points for the same series written less than 5 s apart. The metric reader's own background export is turned off for the same reason. Metric values are cumulative, so a skipped flush loses nothing; the next one carries the totals. Both are flushed again when Cloud Run shuts the instance down. This keeps request-based billing; the alternative would be `--no-cpu-throttling`, which bills idle instance time.
+- With tracing on, the backend defaults `OTEL_TRACES_SAMPLER` to `always_on`. Cloud Run adds a `traceparent` header to every request, usually marked "not sampled". OpenTelemetry's default sampler follows that parent, which would drop every agent span. Because the agent spans continue Cloud Run's trace ID, they appear in the same trace as Cloud Run's own request span.
+- [deploy/setup_gcp.ps1](deploy/setup_gcp.ps1) / [.sh](deploy/setup_gcp.sh) enables the Cloud Trace, Cloud Monitoring, Telemetry, Logging and Resource Manager APIs, and grants `agent-sa` the `roles/cloudtrace.agent` and `roles/monitoring.metricWriter` roles. ADK looks the project up through the Resource Manager API at startup; without it, ADK logs a "Failed to look up the project's other identifier" warning.
+- [deploy/deploy_backend.ps1](deploy/deploy_backend.ps1) / [.sh](deploy/deploy_backend.sh) sets `TRACE_TO_CLOUD=true`, `METRICS_TO_CLOUD=true` and `ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS=false` on the service.
+- [deploy/setup_monitoring.ps1](deploy/setup_monitoring.ps1) / [.sh](deploy/setup_monitoring.sh) creates the `consultations_started` log-based metric and the dashboard.
+
+| Setting | Default on Cloud Run | Effect |
+|---|---|---|
+| `TRACE_TO_CLOUD` | `true` | Export agent spans to Cloud Trace |
+| `METRICS_TO_CLOUD` | `true` | Export ADK metrics to Cloud Monitoring |
+| `METRICS_FLUSH_INTERVAL_S` | `10` | Minimum seconds between metric exports (never below 5.5) |
+| `ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS` | `false` | Add prompts and model responses to spans. Off by default because conversations contain health needs and locations; anyone with Cloud Trace access could read them. |
+| `OTEL_TRACES_SAMPLER` | `always_on` (set by `backend/main.py`) | Which messages are traced. With heavy traffic, set e.g. `OTEL_TRACES_SAMPLER=traceidratio` and `OTEL_TRACES_SAMPLER_ARG=0.1` to keep 10%. Cloud Trace bills by spans ingested; a chat message produces roughly 10–30 spans. |
+
+To change any of these, add it to `.env` and deploy the backend again (`.\deploy\deploy_backend.ps1` in PowerShell, `bash deploy/deploy_backend.sh` in bash).
+
+### Metrics and dashboard
+
+Create (or update) the dashboard once the backend is deployed:
+
+```powershell
+.\deploy\setup_monitoring.ps1   # Windows PowerShell
+```
+
+```bash
+bash deploy/setup_monitoring.sh # bash
+```
+
+It prints the dashboard URL. You can also find it under Monitoring → Dashboards → **Doctor Appointment Scheduler - Agents and LLM**. The definition is [deploy/monitoring/dashboard.json](deploy/monitoring/dashboard.json); edit it and re-run the script to change the dashboard.
+
+| Tile | What it shows |
+|---|---|
+| Consultations (24h) | New consultations: one per ADK session, i.e. each **New consultation** in the UI once its first message is sent |
+| Total tokens (24h), Tokens by type, Tokens by agent | Input and output tokens across all Gemini calls, and which agent used them |
+| Avg tokens per consultation (24h) | Total tokens ÷ consultations |
+| LLM calls (24h) | Number of Gemini calls |
+| Avg / p95 LLM latency, Avg LLM latency per response by agent, LLM latency percentiles | Latency of each Gemini response (`generate_content` call) |
+| Chat message (turn) latency | Time from a user message to the final reply (average and p95) |
+| Avg tool latency by tool | `find-doctors`, `compute_routes`, `query_doctor_reviews`, calendar tools, … |
+| Input tokens served from cache (%) | Share of input tokens Gemini served from its implicit cache (billed at a lower rate) |
+| Avg LLM calls per agent turn | How many Gemini calls each agent makes per turn |
+
+Scorecards cover the last 24 hours. Charts follow the dashboard's time range.
+
+**Sources:**
+
+- **ADK metrics** (in Cloud Monitoring as `prometheus.googleapis.com/gen_ai.*`):
+
+  | Metric | Measures | Split by |
+  |---|---|---|
+  | `gen_ai.client.token.usage` | Tokens per Gemini call (histogram) | `gen_ai.agent.name`, `gen_ai.token.type` (input / output), model |
+  | `gen_ai.client.operation.duration` | Seconds per Gemini call (histogram) | agent, model |
+  | `gen_ai.invoke_workflow.duration` | Seconds per chat message (histogram) | |
+  | `gen_ai.invoke_agent.duration` | Seconds per agent turn (histogram) | agent |
+  | `gen_ai.execute_tool.duration` | Seconds per tool call (histogram) | agent, `gen_ai.tool.name` |
+  | `gen_ai.invoke_agent.inference_calls`, `gen_ai.invoke_agent.tool_calls` | Model and tool calls per agent turn (histogram) | agent |
+  | `gen_ai.client.inference.usage.input_tokens`, `.output_tokens`, `.reasoning.output_tokens`, `.cache_read.input_tokens` | Token counters | model |
+
+- **`consultations_started`:** a log-based counter matching ADK's `New session created` log line in `doctor-appointment-api`. It only counts from when it was created; there is no backfill.
+
+The dashboard queries use PromQL. Metric names contain dots, so they are quoted, and the `job` label is the Cloud Run service name. Histograms expose `_sum`, `_count` and `_bucket` series:
+
+```promql
+# Total tokens in the last 24 h
+sum(increase({"gen_ai.client.token.usage_sum", job="doctor-appointment-api"}[1d]))
+
+# Average LLM latency per response, by agent
+sum by ("gen_ai.agent.name") (increase({"gen_ai.client.operation.duration_sum", job="doctor-appointment-api"}[1h]))
+  / sum by ("gen_ai.agent.name") (increase({"gen_ai.client.operation.duration_count", job="doctor-appointment-api"}[1h]))
+```
+
+Run your own queries in Monitoring → Metrics Explorer → PromQL, or use these for alerting policies, e.g. p95 LLM latency above 10 s, or daily tokens over a budget.
+
+**Limits:**
+
+- Metrics aren't split by session ID, since a series per conversation would be expensive. For one conversation's tokens and latency, use its trace (below).
+- The review tool's own Gemini call (inside `query_doctor_reviews`) runs through the Vertex AI SDK, not ADK. Its tokens aren't counted; its time is in the tool's latency.
+- Percentiles are estimated from histogram buckets, so p95 is approximate.
+
+### What a trace contains
+
+One trace per chat message (one ADK invocation):
+
+| Span | What it shows | Useful attributes |
+|---|---|---|
+| `invoke_workflow root_agent` | The whole turn | `gen_ai.conversation.id` (the ADK session ID) |
+| `invoke_agent <agent>` | Time spent in each agent (`root_agent`, `doctor_matcher`, `doctor_rag_agent`, `scheduler_agent`) | `gen_ai.agent.name`, `gen_ai.conversation.id` |
+| `generate_content <model>` | One Gemini call | `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.usage.reasoning.output_tokens`, `gen_ai.usage.cache_read.input_tokens` (input tokens served from Gemini's implicit cache, billed at a lower rate), `gen_ai.request.model`, `gen_ai.agent.name`, `gen_ai.conversation.id` |
+| `execute_tool <tool>` | One tool call, such as `find-doctors`, `compute_routes`, `query_doctor_reviews` or `transfer_to_agent` | `gen_ai.tool.name` |
+| `MCP ...` | Calls to the MCP servers (Toolbox, Maps, Composio) | |
+
+The review tool's own Gemini call (in [rag_tool.py](agents/tools/rag_tool/rag_tool.py), made through the Vertex AI SDK) is not a `generate_content` span. Its time is in the `execute_tool query_doctor_reviews` span, but its tokens are not counted.
+
+### View traces
+
+1. Open [Trace Explorer](https://console.cloud.google.com/traces/explorer) in project `doctor-appointment-1234`.
+2. Filter by span name, e.g. `generate_content`, or by attribute, e.g. `gen_ai.conversation.id` = a session ID, to see one conversation's calls.
+3. Open a trace for the waterfall view of the turn.
+
+To find a conversation's session ID, open the app in the browser and check DevTools → Application → Local Storage → `careconnect.sessionId` (`careconnect.userId` holds the user ID).
+
+You can also start from a log entry. Each Cloud Run request log entry has a `trace` field, and Logs Explorer links it to the trace. Traces can take a minute or two to appear in Trace Explorer searches; opening a trace by its ID works sooner.
+
+The backend logs `First trace flush: ok=True in …` once after each deploy. That line confirms the export works. A `Trace flush did not finish within 10s` warning means spans may be delayed or lost.
+
+### Token usage per conversation without Cloud Trace
+
+Every model reply stored in the session (Cloud SQL `adk_sessions`) has a `usageMetadata` field (`promptTokenCount`, `candidatesTokenCount`, `thoughtsTokenCount`, `totalTokenCount`) and a `modelVersion`. Fetch the session from the private backend:
+
+```bash
+U=$(gcloud run services describe doctor-appointment-api --region $REGION --project $GOOGLE_CLOUD_PROJECT --format 'value(status.url)')
+T=$(gcloud auth print-identity-token)
+curl -s -H "Authorization: Bearer $T" "$U/apps/agents/users/<userId>/sessions/<sessionId>"
+```
+
+`GET $U/apps/agents/users/<userId>/sessions` lists a user's sessions.
+
+### Logs
+
+Cloud Run sends each service's stdout/stderr and an HTTP request log to Cloud Logging. Open a service in the Cloud Run console and use the **Logs** tab, or query them:
+
+```bash
+# Backend errors from the last day
+gcloud logging read 'resource.type=cloud_run_revision AND resource.labels.service_name=doctor-appointment-api AND severity>=ERROR' \
+  --project $GOOGLE_CLOUD_PROJECT --freshness=1d
+
+# Request log: method, URL, status and latency
+gcloud logging read 'resource.type=cloud_run_revision AND resource.labels.service_name=doctor-appointment-api AND log_id("run.googleapis.com/requests")' \
+  --project $GOOGLE_CLOUD_PROJECT --limit=20 \
+  --format='table(timestamp,httpRequest.requestMethod,httpRequest.requestUrl,httpRequest.status,httpRequest.latency)'
+```
+
+Change `service_name` to `doctor-appointment-web` or `toolbox` for the other services. The backend logs at `LOG_LEVEL` (default `INFO`). Python tracebacks are plain text, so each traceback line is a separate log entry.
+
+References - <https://adk.dev/integrations/cloud-trace/> · <https://cloud.google.com/trace/docs/trace-explorer>
+
+## Phase 11 -- Patient Accounts, Dashboard and Calendar Booking
+
+Every consultation now belongs to a signed-in patient. The browser never sends a user id: the BFF resolves an HttpOnly session cookie to a user and uses that user's id for every backend and ADK call.
+
+### Data model (Cloud SQL database `careconnect_app`)
+
+Created by `deploy/setup_gcp.ps1` (or `.sh`); the backend creates the tables at startup ([backend/app_api/models.py](backend/app_api/models.py)).
+
+| Table | Purpose |
+|---|---|
+| `users` | First/last name, phone, email (unique), current address, date of birth, Argon2 password hash |
+| `auth_sessions` | One row per login: SHA-256 of the session token, expiry (12 h absolute, 2 h idle), revoked time, IP, user agent |
+| `consultations` | One row per consultation (= ADK session id), linked to the user and the login session |
+| `consultation_messages` | Full conversation log: patient messages, agent replies, tool calls and tool results |
+| `appointments` | Appointments booked in the app: doctor, clinic, date, slot, status (`pending` / `confirmed` / `failed` / `cancelled`), Google Calendar link. A unique `slot_lock` prevents double-booking; unconfirmed holds expire after 30 minutes |
+
+Conversation logging is an ADK plugin ([backend/app_api/log_plugin.py](backend/app_api/log_plugin.py)) loaded with `get_fast_api_app(extra_plugins=[...])`, so the agents are unchanged.
+
+### API
+
+The backend routes live under `/app-api` ([backend/app_api/routes.py](backend/app_api/routes.py)) and are only reachable through the BFF (the backend is private on Cloud Run). The BFF ([frontend/server/index.mjs](frontend/server/index.mjs)) exposes:
+
+| Route | Purpose |
+|---|---|
+| `POST /api/auth/register`, `POST /api/auth/login` | Create an account / sign in; sets the `cc_session` cookie (HttpOnly, SameSite=Lax, Secure on HTTPS) |
+| `POST /api/auth/logout`, `GET /api/auth/me` | Revoke the session and clear the cookie / current user |
+| `POST /api/sessions`, `GET /api/sessions/:id`, `POST /api/chat` | Consultations, scoped to the signed-in user |
+| `GET /api/consultations`, `GET /api/consultations/:id/messages` | Consultation history and transcripts |
+| `GET/POST /api/appointments`, `PATCH /api/appointments/:id`, `GET /api/appointments/booked-slots` | Appointments and per-date slot occupancy |
+
+State-changing requests from another origin are rejected, login is rate limited, and all `/api` responses and the SPA shell are sent with `Cache-Control: no-store`.
+
+### Frontend
+
+- Routes (React Router): `/` home, `/login`, `/register`, `/about`, `/contact`, and the signed-in `/dashboard` and `/consult`.
+- Logging out revokes the session on the server, clears local data, signs out other tabs and replaces the history entry. Signed-in pages re-check the session on load, on back/forward-cache restores and when the tab becomes visible, so Back after logout lands on the login page.
+- Booking: **Book at this clinic** → month calendar → time-slot pop-up → the slot is reserved (`pending`) → the scheduler agent creates the Google Calendar event → the appointment becomes `confirmed` (or `failed`, which frees the slot).
+- Dashboard: appointment calendar with doctor names, details, consultation transcripts, and **Book again**, which starts a new consultation with that doctor pre-selected; the agent lists the doctor's clinics and the normal clinic → date → time flow follows.
+- The contact address shown in the footer and on the Contact page is `CONTACT_EMAIL` in [frontend/src/config/catalog.ts](frontend/src/config/catalog.ts).
+
+### Deploy
+
+Run these in order. The backend fails to start if the `careconnect_app` database doesn't exist yet. The new frontend needs the backend's `/app-api` routes.
+
+```powershell
+.\deploy\setup_gcp.ps1          # creates the careconnect_app database (safe to re-run)
+.\deploy\deploy_backend.ps1     # passes APP_DB_NAME to the backend
+.\deploy\deploy_frontend.ps1
+```
+
+```bash
+bash deploy/setup_gcp.sh
+bash deploy/deploy_backend.sh
+bash deploy/deploy_frontend.sh
 ```

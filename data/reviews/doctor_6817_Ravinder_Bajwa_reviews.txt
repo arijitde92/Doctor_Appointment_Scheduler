@@ -1,0 +1,69 @@
+Doctor: Dr. Ravinder Bajwa
+Doctor ID: 6817
+Specialization: Psychiatry
+Gender: Male
+Years of experience: 30
+City: Delhi, India
+Clinics: Banyan Health Clinic (clinic ID 884)
+
+Review 1 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Banyan Health Clinic
+Description: Supportive in crisis, but follow-up between visits could have been more regular.
+
+Review 2 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Banyan Health Clinic
+Description: Careful with prescribing and very kind, but the appointments are short and often feel like medication checks only.
+
+Review 3 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 7/10
+Clinic visited: Banyan Health Clinic
+Description: Clear explanations, but the follow-up call took a week longer than I had been told.
+
+Review 4 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: He always asks about my sleep, appetite and mood before touching my prescriptions, which makes me feel truly looked after. Never once did I feel rushed, even though the clinic was clearly busy that morning.
+
+Review 5 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Banyan Health Clinic
+Description: I like the measured approach, but sometimes I wanted more discussion of non-medication options.
+
+Review 6 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Banyan Health Clinic
+Description: The waiting room at Banyan Health Clinic was clean, quiet and comfortable, with enough seating and water available.
+
+Review 7 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 5/10
+Clinic visited: Banyan Health Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. Good listener, yet the refill process at Banyan Health Clinic is slow and requires several phone calls.
+
+Review 8 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 8/10
+Clinic visited: Banyan Health Clinic
+Description: My anxiety medication was reviewed carefully, and when it did not suit me we switched without any fuss. Everything was explained in plain English by Dr. Ravinder Bajwa, and nothing was left to guess.
+
+Review 9 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Banyan Health Clinic
+Description: The treatment plan from Dr. Ravinder Bajwa made sense, but I wished it had been written down for me to take away.
+
+Review 10 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 9/10
+Clinic visited: Banyan Health Clinic
+Description: Easy to talk to, quick to respond and clear about next steps, which is all I really ask of a doctor.
+
+Review 11 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 6/10
+Clinic visited: Banyan Health Clinic
+Description: The telehealth visit was convenient, though the connection dropped twice and we had to restart. Helpful diagnosis, though the billing for my first long assessment was confusing.
+
+Review 12 for Dr. Ravinder Bajwa, Psychiatry, Delhi
+Rating: 10/10
+Clinic visited: Banyan Health Clinic
+Description: Recovery from my severe anxiety has been steady, and I credit the combination of care and consistency.
+
+Overall rating for Dr. Ravinder Bajwa, Psychiatry, Delhi: 7.25/10 from 12 reviews

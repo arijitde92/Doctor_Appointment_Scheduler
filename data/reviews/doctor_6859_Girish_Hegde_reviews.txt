@@ -1,0 +1,59 @@
+Doctor: Dr. Girish Hegde
+Doctor ID: 6859
+Specialization: Radiology
+Gender: Male
+Years of experience: 4
+City: Bangalore, India
+Clinics: Cubbon Care Clinic (clinic ID 890)
+
+Review 1 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: Good communication in the visit, but messages left through the portal sometimes went unanswered for days. Professional technologist, though the changing room was cramped and the lockers did not work.
+
+Review 2 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Cubbon Care Clinic
+Description: Reviewing my X-ray together with Dr. Girish Hegde on the screen made it much easier to understand my arthritis. I would happily recommend this doctor to friends and family.
+
+Review 3 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 9/10
+Clinic visited: Cubbon Care Clinic
+Description: The report from Dr. Girish Hegde was detailed but written so a non-medical person could follow it, with a short summary at the top.
+
+Review 4 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Cubbon Care Clinic
+Description: I appreciated that he offered more than one option and let me choose what suited my life.
+
+Review 5 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Cubbon Care Clinic
+Description: My test results arrived in the portal within two days, together with a short note that made sense.
+
+Review 6 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 10/10
+Clinic visited: Cubbon Care Clinic
+Description: The office has a dedicated phone line for urgent concerns, and a real person answered within a minute. I have no hesitation sending my own relatives here.
+
+Review 7 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 10/10
+Clinic visited: Cubbon Care Clinic
+Description: Dr. Girish Hegde looked me in the eye, listened to the whole story and only then started typing. I get claustrophobic in scanners, and the team offered a mild option and a mirror setup that made the MRI manageable.
+
+Review 8 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: Booking was easy online, but the confirmation email contained the wrong address for Cubbon Care Clinic. The scan itself was quick and the equipment was modern, but the check-in process was slow and disorganized.
+
+Review 9 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 7/10
+Clinic visited: Cubbon Care Clinic
+Description: The report from Dr. Girish Hegde was thorough, though full of technical terms that needed my regular doctor to translate.
+
+Review 10 for Dr. Girish Hegde, Radiology, Bangalore
+Rating: 8/10
+Clinic visited: Cubbon Care Clinic
+Description: I was called in within five minutes of my appointment time at Cubbon Care Clinic, which is rare and much appreciated. The MRI technologist explained every noise and kept me informed through the headphones, and Dr. Girish Hegde sent a clear report within a day.
+
+Overall rating for Dr. Girish Hegde, Radiology, Bangalore: 8.30/10 from 10 reviews

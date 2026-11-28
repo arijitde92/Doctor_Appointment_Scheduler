@@ -1,0 +1,59 @@
+Doctor: Dr. Jithin Kartha
+Doctor ID: 6884
+Specialization: Pediatrics
+Gender: Male
+Years of experience: 21
+City: Bangalore, India
+Clinics: Sandalwood Family Clinic (clinic ID 893)
+
+Review 1 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 8/10
+Clinic visited: Sandalwood Family Clinic
+Description: I phoned after hours about a fever and was called back within the hour with calm, sensible advice.
+
+Review 2 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 6/10
+Clinic visited: Sandalwood Family Clinic
+Description: Dr. Jithin Kartha is thorough with exams, but the after-hours phone line at Sandalwood Family Clinic is hard to reach.
+
+Review 3 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Sandalwood Family Clinic
+Description: We love the doctor, but the clinic is busy and a walk-in sick visit usually means a long wait.
+
+Review 4 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 5/10
+Clinic visited: Sandalwood Family Clinic
+Description: Prescriptions were sent promptly, but nobody checked back on whether the treatment had worked. The nurse was lovely, yet the check-in process involved a lot of repeated paperwork. I am undecided about returning, since the care was good but the logistics were frustrating.
+
+Review 5 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Sandalwood Family Clinic
+Description: The developmental screening was useful; the paperwork afterwards was confusing and took several calls to sort out. Dr. Jithin Kartha was thoughtful and clear, though the front desk was disorganized and lost my first referral form.
+
+Review 6 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Sandalwood Family Clinic
+Description: Good advice on sleep routines, but I would have liked a bit more time to ask about behavior.
+
+Review 7 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Sandalwood Family Clinic
+Description: Caring and gentle with my child, Dr. Jithin Kartha nonetheless ran forty minutes behind schedule at most appointments.
+
+Review 8 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 7/10
+Clinic visited: Sandalwood Family Clinic
+Description: Everything about the care was decent, but the cost was higher than I expected for a short appointment. I might recommend this doctor, with the caveat that you should expect delays.
+
+Review 9 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 4/10
+Clinic visited: Sandalwood Family Clinic
+Description: My questions were answered by Dr. Jithin Kartha with short, vague replies, and I left without a clear plan.
+
+Review 10 for Dr. Jithin Kartha, Pediatrics, Bangalore
+Rating: 6/10
+Clinic visited: Sandalwood Family Clinic
+Description: Friendly with the kids, yet some of my questions about alternative diets got a hurried answer. I will give it one more visit before I decide whether to stay.
+
+Overall rating for Dr. Jithin Kartha, Pediatrics, Bangalore: 6.40/10 from 10 reviews
