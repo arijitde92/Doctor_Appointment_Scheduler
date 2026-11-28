@@ -1,0 +1,93 @@
+# Deploys the backend (private API) and frontend (public web) to Cloud Run
+# whenever main changes: a direct push, or a pull request merged into main
+# (a merge lands on main as a push, so both cases fire this one trigger).
+#
+# It runs the same scripts as a manual deploy (deploy/deploy_backend.sh, then
+# deploy/deploy_frontend.sh). Runtime secrets stay in Secret Manager; GitHub
+# only holds non-secret config as repository variables, and signs in to Google
+# Cloud with Workload Identity Federation (no service-account keys).
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables):
+#   required: GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SERVICE_ACCOUNT,
+#             GOOGLE_CLOUD_PROJECT, REGION, TOOLBOX_URL, DB_USER, COMPOSIO_USER_ID
+#   optional: GOOGLE_CLOUD_LOCATION, GOOGLE_GENAI_USE_ENTERPRISE,
+#             GCS_REVIEWS_BUCKET_URI, RAG_CORPUS_DISPLAY_NAME, RAG_CORPUS_RESOURCE_NAME
+
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+
+# Never run two deploys at once; a newer push waits for the running one.
+concurrency:
+  group: cloud-run-deploy-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # needed to mint the OIDC token for Workload Identity Federation
+
+jobs:
+  deploy:
+    name: Deploy backend and frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLOUDSDK_CORE_DISABLE_PROMPTS: "1"
+      GOOGLE_CLOUD_PROJECT: ${{ vars.GOOGLE_CLOUD_PROJECT }}
+      REGION: ${{ vars.REGION }}
+      GOOGLE_CLOUD_LOCATION: ${{ vars.GOOGLE_CLOUD_LOCATION }}
+      GOOGLE_GENAI_USE_ENTERPRISE: ${{ vars.GOOGLE_GENAI_USE_ENTERPRISE }}
+      TOOLBOX_URL: ${{ vars.TOOLBOX_URL }}
+      DB_USER: ${{ vars.DB_USER }}
+      COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID }}
+      GCS_REVIEWS_BUCKET_URI: ${{ vars.GCS_REVIEWS_BUCKET_URI }}
+      RAG_CORPUS_DISPLAY_NAME: ${{ vars.RAG_CORPUS_DISPLAY_NAME }}
+      RAG_CORPUS_RESOURCE_NAME: ${{ vars.RAG_CORPUS_RESOURCE_NAME }}
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+
+      - name: Check the deploy scripts are present
+        id: preflight
+        run: |
+          if [[ -f deploy/deploy_backend.sh && -f deploy/deploy_frontend.sh && -f Dockerfile && -f frontend/Dockerfile ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::deploy/ scripts or Dockerfiles are not on main yet; skipping the deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Authenticate to Google Cloud
+        if: steps.preflight.outputs.ready == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        if: steps.preflight.outputs.ready == 'true'
+        uses: google-github-actions/setup-gcloud@v3
+
+      # Backend first: the frontend deploy reads the backend URL and grants
+      # web-sa permission to invoke it.
+      - name: Deploy backend (doctor-appointment-api)
+        if: steps.preflight.outputs.ready == 'true'
+        run: bash deploy/deploy_backend.sh
+
+      - name: Deploy frontend (doctor-appointment-web)
+        if: steps.preflight.outputs.ready == 'true'
+        run: bash deploy/deploy_frontend.sh
+
+      - name: Summary
+        if: steps.preflight.outputs.ready == 'true'
+        run: |
+          api_url="$(gcloud run services describe doctor-appointment-api --project "$GOOGLE_CLOUD_PROJECT" --region "$REGION" --format 'value(status.url)')"
+          web_url="$(gcloud run services describe doctor-appointment-web --project "$GOOGLE_CLOUD_PROJECT" --region "$REGION" --format 'value(status.url)')"
+          {
+            echo "### Deployed \`${GITHUB_SHA::7}\` to Cloud Run ($REGION)"
+            echo "- Frontend (public): $web_url"
+            echo "- Backend (private): $api_url"
+          } >> "$GITHUB_STEP_SUMMARY"
