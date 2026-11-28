@@ -25,6 +25,7 @@ Most doctor discovery and appointment booking experiences are fragmented. Users 
 - What do other patients say about the doctor?
 - Is the doctor available at my preferred time?
 - How do I confirm the appointment quickly?
+- How do I move or cancel it if my plans change?
 
 This project addresses that fragmentation by combining search, reasoning, review retrieval, route estimation, and scheduling into one unified AI-assisted workflow.
 
@@ -35,6 +36,7 @@ This project addresses that fragmentation by combining search, reasoning, review
 - Grounded responses using structured data and retrieval instead of generic chatbot answers
 - Better decision-making through doctor reviews, clinic details, and travel-time awareness
 - Reduced user effort by directly creating the appointment in Google Calendar
+- The whole appointment lifecycle in one place: book, reschedule and cancel, with Google Calendar kept in sync
 
 ### What Makes It Different
 
@@ -53,7 +55,9 @@ Unlike a typical healthcare chatbot or doctor directory, this solution is action
 - Patient accounts (register / log in / log out) with per-user isolation of consultations and appointments
 - Calendar-based booking: pick a date on a month calendar, then a time slot in a pop-up; double-booking is prevented
 - A personal dashboard with an appointment calendar, consultation transcripts and one-click rebooking of a past doctor
-- Reschedule or cancel an upcoming appointment from the dashboard or by asking in the chat. Cancelling always asks for confirmation in a pop-up, then plain Python (no LLM) frees the slot, records the cancellation and deletes the Google Calendar event; the assistant is told about every cancellation
+- Rescheduling: from the dashboard or by asking in the chat. The assistant finds other free slots with the same doctor at the same clinic, the Google Calendar event is moved to the new time and the old slot is released
+- Cancellation: from the dashboard or by asking in the chat. A confirmation pop-up always comes first. Then deterministic Python code (no LLM) frees the slot, records the cancellation and deletes the Google Calendar event
+- The assistant always knows the patient's current appointments and recent cancellations, even in a new consultation
 
 ## User Interface
 
@@ -62,18 +66,49 @@ The patient-facing web app in [frontend/](frontend) is built with React, TypeScr
 - **Home, About and Contact pages.** A marketing home page explains the service, with **Log in** and **Register** on separate pages. The site footer links to About Us and Contact Us, and the contact address is a `mailto:` link that opens the default email app.
 - **Accounts.** Registration stores first and last name, phone, email, current address and date of birth. The password must have at least 8 characters with an uppercase letter, a lowercase letter, a number and a special character; a live checklist ticks off each rule and the confirm field shows whether the passwords match.
 - **Guided intake.** Pick a speciality and a city from a list grouped by country, which shows the city's time zone (the list starts on a city in your own time zone when there is one). Optionally share your location (pre-filled with your saved address, typed, or with "Use my current location"), and choose preferred days. The app turns this into the first message to the agents.
-- **Consultation chat.** Responses stream in as they are generated and render markdown tables. Each reply is labelled with the agent that wrote it (Care Coordinator, Doctor Matcher, Review Analyst, Appointment Scheduler). A collapsible **agent activity timeline** shows each step, such as "Searching Cardiology in Kolkata · Cloud SQL" or "Calculating distance & travel time · Google Maps".
+- **Consultation chat.** Responses stream in as they are generated and render markdown tables. Each reply is labelled with the agent that wrote it (Care Coordinator, Doctor Matcher, Review Analyst, Appointment Scheduler). A collapsible **agent activity timeline** shows each step, such as "Searching Cardiology in Kolkata · Cloud SQL" or "Calculating distance & travel time · Google Maps". You can also ask in the chat to reschedule or cancel an appointment. A cancellation asked for in the chat opens the same confirmation pop-up as the dashboard, and nothing is cancelled until you click **Yes, cancel**.
 - **Live results panel**, built from the agents' tool results:
   - Doctor cards with experience and clinics, plus distance and travel time when a location was shared
   - A 7-slot availability grid per doctor, clinic and day
   - Appointment cards that move from *requested* to *confirmed*, with an "Open in Google Calendar" link
 - **Calendar booking.** "Book at this clinic" opens a month calendar (next 60 days). Choosing a date opens a time-slot pop-up that combines the doctor's weekly schedule (fetched by the agent) with slots already booked through the app on that date. Dates and times are in the clinic's local time, and each slot also shows your own time when it differs. Confirming reserves the slot, then asks the scheduler agent to create the Google Calendar event in the clinic's time zone.
-- **Dashboard.** Appointments on a month calendar with the doctor's name, status colours, details (with the clinic's local time and yours), recent consultations with their full transcripts, and **Book again**, which opens a new consultation with that doctor already selected so you only choose the clinic, date and time. Upcoming appointments also have **Reschedule** (opens a chat where the assistant finds other free slots with the same doctor and clinic) and **Cancel appointment** (confirmation pop-up, then the slot is released and the Google Calendar event removed).
-- **One-click actions.** "Patient reviews", availability checks and bookings all send ordinary chat messages to the root agent. The agents, tools and prompts are unchanged.
+- **Dashboard.** Appointments on a month calendar with the doctor's name, status colours, details (with the clinic's local time and yours), recent consultations with their full transcripts, and **Book again**, which opens a new consultation with that doctor already selected so you only choose the clinic, date and time. Upcoming appointments also have **Reschedule** (opens a chat where the assistant finds other free slots with the same doctor and clinic) and **Cancel appointment** (confirmation pop-up, then the slot is released and the Google Calendar event removed). After a cancellation, a notice says whether the calendar event was removed, or asks you to delete it yourself if Google Calendar couldn't be reached.
+- **One-click actions.** "Patient reviews", availability checks, bookings and **Reschedule** all send ordinary chat messages to the root agent. **Cancel appointment** on the dashboard is the exception: it calls the API directly and never goes through an agent.
 - **Persistent consultations.** Sessions live in Cloud SQL, so reloading the page restores the full conversation and results. Every message, agent reply and tool call is also logged per user, per login session and per consultation.
 - **Secure logout.** Sessions are HttpOnly cookies revoked on the server at logout; signed-in pages and API responses are never cached, so the Back button can't show a signed-in page afterwards.
 
 The UI derives everything from the ADK event stream ([frontend/src/lib/adkEvents.ts](frontend/src/lib/adkEvents.ts)), so live streaming and session restore share the same code.
+
+## Rescheduling and Cancelling Appointments
+
+Patients can reschedule or cancel any upcoming appointment that is *confirmed* or *pending*. Both actions are on the dashboard's appointment card, and both can also be asked for in the chat.
+
+### Cancel
+
+1. **Confirm.** A pop-up shows the doctor, date, time and clinic and asks *Keep appointment* or *Yes, cancel*. Closing it keeps the appointment.
+2. **Update the database.** Deterministic Python code in [backend/app_api/cancellation.py](backend/app_api/cancellation.py), with no LLM involved, does the following in one transaction:
+   - checks that the appointment belongs to the signed-in patient and is not already cancelled, failed or in the past;
+   - sets its status to `cancelled`;
+   - frees the time slot, so it can be booked again straight away;
+   - records the cancellation in the `appointment_events` table.
+3. **Remove the calendar event.** [backend/app_api/calendar_sync.py](backend/app_api/calendar_sync.py) deletes the Google Calendar event through the Composio SDK and stores the outcome. If Google Calendar can't be reached, the appointment stays cancelled and the patient is asked to delete the event themselves.
+
+| Where | How it starts | Who confirms |
+| --- | --- | --- |
+| Dashboard | **Cancel appointment** button → `POST /api/appointments/:id/cancel` | The app's pop-up |
+| Chat | "Cancel my appointment with Dr. …" → the root agent calls its `cancel_appointment` tool | The same pop-up, through ADK's tool confirmation (`require_confirmation=True`). The tool only runs after **Yes, cancel** |
+
+Both paths use the same cancellation function. The chat tool always cancels for the signed-in patient, so the model can't act on another patient's appointment.
+
+### Reschedule
+
+1. **Reschedule** on the dashboard opens a new consultation with the doctor and clinic already selected. In the chat, you can also simply ask to move an appointment.
+2. The Care Coordinator asks which days suit you, then the Doctor Matcher checks free slots with the same doctor at the same clinic.
+3. You pick a new date and time in the booking calendar. The scheduler agent moves the existing Google Calendar event to the new time, and the old appointment is released.
+
+### What the assistant knows
+
+Before each reply, [backend/app_api/appointment_context.py](backend/app_api/appointment_context.py), an ADK plugin, gives the root agent the patient's upcoming appointments and their cancellations from the last 30 days, read live from the database. So the assistant knows about a cancellation made on the dashboard, even in a consultation that started earlier.
 
 ## Technologies Used
 
@@ -88,7 +123,8 @@ This project uses a modular Google Cloud and MCP-first architecture so each part
 - MCP Toolbox for exposing Cloud SQL queries as MCP tools
 - Google Maps Grounding Lite MCP for route, distance, and travel-time estimation
 - Google Cloud Storage for storing doctor review documents used by the RAG pipeline
-- Composio for Google Calendar MCP connectivity and OAuth-backed action execution
+- Composio for Google Calendar MCP connectivity and OAuth-backed action execution; the backend also calls the Composio SDK directly to delete the event when an appointment is cancelled
+- ADK tool confirmation (`require_confirmation`) so the patient approves every cancellation asked for in the chat
 - FastAPI (via ADK's `get_fast_api_app`) for the backend API layer
 - React 19 + TypeScript + Vite + Tailwind CSS + React Router for the patient-facing UI, served by a small Express 5 backend-for-frontend
 - SQLAlchemy (async) for patient accounts, consultation logs and appointments, with Argon2 password hashing
@@ -124,12 +160,25 @@ flowchart TD
     H -- "Book at this clinic" --> K["Pick a date (next 60 days, from the clinic's today)"]
     K --> L["Pick a slot: clinic time plus your own time; slots already booked in the app are unavailable"]
     L --> M["Slot reserved: appointment pending, with the clinic's time zone"]
-    M --> N["Scheduler agent creates the Google Calendar event in the clinic's time zone via Composio"]
+    M --> N["Scheduler agent creates the Google Calendar event in the clinic's time zone via Composio (a reschedule moves the existing event instead)"]
     N --> O{"Event created?"}
     O -- Yes --> P["Appointment confirmed, with the calendar link"]
     O -- No --> Q["Booking failed; the slot is released"]
-    P --> R["Dashboard: appointment calendar, consultation transcripts, Book again"]
+    P -- "If it was a reschedule" --> W["Old appointment cancelled and its slot released"]
+    P --> R["Dashboard: appointment calendar, consultation transcripts, Book again, Reschedule, Cancel"]
+    W --> R
     R -- "Book again" --> C
+    R -- "Reschedule" --> S["Care Coordinator asks which days suit; Doctor Matcher finds free slots with the same doctor and clinic"]
+    H -- "Reschedule an appointment" --> S
+    S --> K
+    R -- "Cancel appointment" --> T{"Confirmation pop-up"}
+    H -- "Cancel an appointment" --> X["Root agent calls its cancel_appointment tool; ADK waits for the patient's confirmation"]
+    X --> T
+    T -- "Keep" --> R
+    T -- "Yes, cancel" --> U["Python, no LLM: status cancelled, slot released, cancellation recorded"]
+    U --> V["Google Calendar event deleted via Composio"]
+    V --> R
+    U -.-> Y["The assistant sees upcoming and recently cancelled appointments in every consultation"]
 ```
 
 ## Architecture Diagram
@@ -149,6 +198,8 @@ flowchart LR
         matcher["Doctor Matcher agent"]
         reviews["Doctor RAG agent (Review Analyst)"]
         scheduler["Scheduler agent"]
+        cancelsvc["Cancellation service (Python, no LLM)"]
+        apptctx["Appointment context plugin"]
     end
 
     gemini["Gemini 3.5 Flash"]
@@ -157,10 +208,11 @@ flowchart LR
     maps["Google Maps Grounding Lite MCP"]
     rag["Vertex AI RAG Engine (text-embedding-005)"]
     gcs[("Cloud Storage: review files")]
-    composio["Composio MCP"]
+    composio["Composio (MCP + SDK)"]
     gcal["Google Calendar"]
-    appdb[("Cloud SQL: careconnect_app + adk_sessions (accounts, consultations, appointments, chat sessions)")]
+    appdb[("Cloud SQL: careconnect_app + adk_sessions (accounts, consultations, appointments, appointment events, chat sessions)")]
     obs["Cloud Trace + Cloud Monitoring"]
+    secrets["Secret Manager"]
 
     user --> ui --> bff
     bff -- "Google ID token (web-sa)" --> fastapi
@@ -173,8 +225,15 @@ flowchart LR
     reviews --> rag --> gcs
     scheduler --> composio --> gcal
     fastapi --> appdb
+    fastapi -- "dashboard cancel" --> cancelsvc
+    root -- "cancel_appointment tool, after the patient confirms" --> cancelsvc
+    cancelsvc --> appdb
+    cancelsvc -- "delete event" --> composio
+    appdb -.-> apptctx
+    apptctx -. "upcoming and cancelled appointments" .-> root
     root -. "all agents" .-> gemini
     fastapi -. "OpenTelemetry" .-> obs
+    fastapi -. "API keys, DB password" .-> secrets
 ```
 
 ## Deployment
@@ -182,7 +241,7 @@ flowchart LR
 ```text
 Browser ──▶ doctor-appointment-web  (Cloud Run, public)
               React UI + Express BFF: /api/auth/*, /api/sessions, /api/chat (SSE),
-              /api/appointments, /api/consultations  (HttpOnly session cookie)
+              /api/appointments (incl. /:id/cancel), /api/consultations  (HttpOnly session cookie)
                 │  Google ID token (service account web-sa, roles/run.invoker)
                 ▼
             doctor-appointment-api  (Cloud Run, private)
@@ -193,7 +252,8 @@ Browser ──▶ doctor-appointment-web  (Cloud Run, public)
                 ├─ Composio ─▶ Google Calendar
                 ├─ ADK sessions ─▶ Cloud SQL database adk_sessions
                 ├─ /app-api: accounts, login sessions, consultation logs,
-                │  appointments ─▶ Cloud SQL database careconnect_app
+                │  appointments and cancellations ─▶ Cloud SQL database careconnect_app
+                │  (a cancellation also deletes the calendar event via Composio)
                 └─ OpenTelemetry ─▶ Cloud Trace (spans) · Cloud Monitoring (metrics)
 ```
 
@@ -275,7 +335,7 @@ The root [requirements.txt](requirements.txt) installs everything the backend an
     ```
 
 11. Run the React UI locally (`cd frontend`, `npm install`, `npm run dev`), then open <http://localhost:5173>.
-12. Run the tests: `pip install -r backend/requirements-dev.txt` then `pytest backend`, and `npm test` in `frontend`.
+12. Run the tests: `pip install -r backend/requirements-dev.txt`, then `pytest backend` and `pytest agents/tests`, and `npm test` in `frontend`.
 13. Deploy to Cloud Run with the scripts in [deploy/](deploy): `.ps1` for Windows PowerShell, `.sh` for bash (see [Deployment](#deployment)).
 
 ### Core Project References
@@ -290,6 +350,9 @@ The root [requirements.txt](requirements.txt) installs everything the backend an
 - Doctor matcher agent: [agents/doctor_matcher/agent.py](agents/doctor_matcher/agent.py)
 - Review agent: [agents/doctor_rag_agent/agent.py](agents/doctor_rag_agent/agent.py)
 - Scheduler agent: [agents/scheduler_agent/agent.py](agents/scheduler_agent/agent.py)
+- Cancellation (deterministic): [backend/app_api/cancellation.py](backend/app_api/cancellation.py), [backend/app_api/calendar_sync.py](backend/app_api/calendar_sync.py)
+- Chat cancel tool: [agents/tools/appointments/tools.py](agents/tools/appointments/tools.py)
+- Appointment context for the assistant: [backend/app_api/appointment_context.py](backend/app_api/appointment_context.py)
 
 ## Repository Highlights
 
