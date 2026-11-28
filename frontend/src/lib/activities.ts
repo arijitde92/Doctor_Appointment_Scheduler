@@ -20,6 +20,34 @@ export function calendarSlugs(args: Record<string, unknown> = {}): string[] {
 /** Calendar actions that create or move an appointment's event. */
 export const CALENDAR_WRITE_SLUGS = ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_PATCH_EVENT", "GOOGLECALENDAR_UPDATE_EVENT"];
 
+// ─────────────────────────────────────────────────────────────────────────────
+// One-line status for the patient
+// ─────────────────────────────────────────────────────────────────────────────
+/** What a finished turn did, in plain words, keyed by tool name. Order = display order. */
+const SUMMARY_STEPS: Array<{ phrase: string; matches: (name: string) => boolean }> = [
+  { phrase: "found matching doctors", matches: (n) => n === "find-doctors" || n === "get-doctor-details" || n === "get-doctor-clinics" },
+  { phrase: "looked up clinic addresses", matches: (n) => n === "get-clinic-location" || n === "search_places" },
+  { phrase: "worked out travel times", matches: (n) => n === "compute_routes" },
+  { phrase: "checked availability", matches: (n) => n === "get-doctor-availability" },
+  { phrase: "read patient reviews", matches: (n) => n === "query_doctor_reviews" },
+  { phrase: "updated your preferred days", matches: (n) => n === "set_preferred_days" },
+  { phrase: "opened the calendar", matches: (n) => n === "show_date_picker" },
+  { phrase: "updated your Google Calendar", matches: (n) => n.startsWith("COMPOSIO_") || n.startsWith("GOOGLECALENDAR_") },
+];
+
+/**
+ * One sentence summing up a turn's tool calls, e.g. "Found matching doctors,
+ * worked out travel times and checked availability". Null when there is
+ * nothing worth showing (only hand-offs between assistants).
+ */
+export function summarizeSteps(toolNames: readonly string[]): string | null {
+  const phrases = SUMMARY_STEPS.filter((step) => toolNames.some((name) => step.matches(name))).map((s) => s.phrase);
+  const other = toolNames.some((n) => n !== "transfer_to_agent" && n !== "lookup_weather" && !SUMMARY_STEPS.some((s) => s.matches(n)));
+  if (!phrases.length) return other ? "Done" : null;
+  const sentence = phrases.length === 1 ? phrases[0] : `${phrases.slice(0, -1).join(", ")} and ${phrases[phrases.length - 1]}`;
+  return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+}
+
 /** Human-friendly label for a tool call made by one of the agents. */
 export function describeToolCall(name: string, args: Record<string, unknown> = {}): ActivityLabel {
   switch (name) {

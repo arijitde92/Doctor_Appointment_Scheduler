@@ -114,6 +114,25 @@ export function bookingPrompt(details: BookingDetails): string {
   return lines.join("\n");
 }
 
+/** Booking-message fields the app and agents use internally; never shown to the patient. */
+const INTERNAL_BOOKING_LABELS = ["reference", "reschedules"];
+
+/**
+ * A user message as the patient should see it: booking messages lose their
+ * internal Reference / Reschedules lines (appointment ids the scheduler needs).
+ * Every other message is returned unchanged.
+ */
+export function displayMessage(text: string): string {
+  if (!text.startsWith(BOOKING_HEADER)) return text;
+  return text
+    .split("\n")
+    .filter((line) => {
+      const match = /^-\s*([A-Za-z][A-Za-z ]*):/.exec(line.trim());
+      return !match || !INTERNAL_BOOKING_LABELS.includes(match[1].trim().toLowerCase());
+    })
+    .join("\n");
+}
+
 /** Parse a message produced by bookingPrompt (used when replaying a session). */
 export function parseBookingPrompt(text: string): BookingDetails | null {
   if (!text.startsWith(BOOKING_HEADER)) return null;

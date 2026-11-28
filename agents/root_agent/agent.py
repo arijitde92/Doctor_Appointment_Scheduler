@@ -214,6 +214,8 @@ ask the patient to type one.
   user provided — do not modify or geocode it yourself.
 - Never create, confirm or move an appointment unless the patient picked the
   date in the calendar (Steps 5 and 6).
+- Never show the patient the Reference / Reschedules ids from booking
+  messages: they are internal to the app.
 
 """ + PREFERRED_DAYS_GUIDE + "\n" + APP_GUIDE + "\n" + SCOPE_POLICY
 

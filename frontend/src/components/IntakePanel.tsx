@@ -16,7 +16,7 @@ import { useId, useState, type FormEvent } from "react";
 
 import { DAYS, SPECIALIZATIONS, type Day } from "../config/catalog";
 import { intakePrompt } from "../lib/prompts";
-import { browserTimeZone, CITIES_BY_COUNTRY, defaultCity, findCity, zoneLabel, zoneOffsetMinutes } from "../lib/timezones";
+import { CITIES_BY_COUNTRY, defaultCity, findCity, zoneLabel } from "../lib/timezones";
 import { Button, Card } from "./ui";
 
 const STEPS = [
@@ -51,8 +51,6 @@ export function IntakePanel({
   const [specialization, setSpecialization] = useState("");
   const [city, setCity] = useState<string>(() => defaultCity());
   const cityInfo = findCity(city);
-  const you = browserTimeZone();
-  const differsFromYou = !!cityInfo && !!you && zoneOffsetMinutes(cityInfo.timeZone) !== zoneOffsetMinutes(you);
   const [location, setLocation] = useState(defaultLocation ?? "");
   const [locating, setLocating] = useState(false);
   const [locationNote, setLocationNote] = useState<string | null>(
@@ -169,7 +167,6 @@ export function IntakePanel({
                   {cityInfo.country} · Time zone{" "}
                   <span className="font-medium text-slate-700">{zoneLabel(cityInfo.timeZone)}</span>. Appointment times are the
                   clinic's local time.
-                  {differsFromYou && " Your own time is shown when you pick a slot."}
                 </span>
               </p>
             )}

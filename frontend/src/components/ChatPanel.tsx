@@ -3,6 +3,7 @@ import { CalendarCheck, CircleAlert, HeartPulse, Loader2, MessageSquareQuote, Ro
 import { useEffect, useLayoutEffect, useRef, type ComponentType, type ReactNode } from "react";
 
 import { agentName } from "../config/catalog";
+import { displayMessage } from "../lib/prompts";
 import type { DatePickerWidget, Turn } from "../lib/types";
 import { ActivityTimeline } from "./ActivityTimeline";
 import { Composer } from "./Composer";
@@ -62,7 +63,7 @@ function TurnView({
       {turn.userText && (
         <div className="flex justify-end animate-fade-in">
           <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-700 px-4 py-2.5 text-[0.9375rem] leading-relaxed whitespace-pre-wrap text-white shadow-sm sm:max-w-[75%]">
-            {turn.userText}
+            {displayMessage(turn.userText)}
           </div>
         </div>
       )}

@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { allowedWeekdays, datePickerHint } from "../components/booking/DatePickerDialog";
+import { summarizeSteps } from "./activities";
 import { conversationReducer, hydrate, initialConversation, type ConversationAction } from "./adkEvents";
 import { upcomingDates, toIsoDate } from "./dates";
-import { bookingPrompt, intakePrompt, parseBookingPrompt, parsePreferredDays, preferredDaysSentence } from "./prompts";
+import { bookingPrompt, displayMessage, intakePrompt, parseBookingPrompt, parsePreferredDays, preferredDaysSentence } from "./prompts";
 import { parseAvailability, parseCalendarResult, parseRoute, toolboxRows } from "./results";
 import { createSseParser, readSseStream } from "./sse";
 import type { AdkEvent, ConversationState } from "./types";
@@ -325,6 +326,35 @@ describe("prompts & dates", () => {
     expect(parsePreferredDays("What do patients say about Dr. Ava Ryan?")).toBeNull();
     // Typed with a curly apostrophe; the last sentence wins.
     expect(parsePreferredDays("I’d prefer an appointment on a Monday. No wait, I’d prefer an appointment on a Friday.")).toEqual(["Friday"]);
+  });
+
+  it("sums up a turn's tool calls in one plain line", () => {
+    // The Kolkata search from the screenshot: 1 search, 10 addresses, 10 routes, 11 availability checks.
+    const names = [
+      "transfer_to_agent",
+      "find-doctors",
+      ...Array(10).fill("get-clinic-location"),
+      ...Array(10).fill("compute_routes"),
+      ...Array(11).fill("get-doctor-availability"),
+    ];
+    expect(summarizeSteps(names)).toBe(
+      "Found matching doctors, looked up clinic addresses, worked out travel times and checked availability",
+    );
+    expect(summarizeSteps(["query_doctor_reviews"])).toBe("Read patient reviews");
+    expect(summarizeSteps(["COMPOSIO_SEARCH_TOOLS", "COMPOSIO_MULTI_EXECUTE_TOOL"])).toBe("Updated your Google Calendar");
+    expect(summarizeSteps(["transfer_to_agent"])).toBeNull();
+    expect(summarizeSteps([])).toBeNull();
+  });
+
+  it("hides internal ids when showing a booking message", () => {
+    const text = bookingPrompt({ doctor: "Ava Ryan", clinic: "Ranelagh", date: "2026-12-10", time: "3:00 PM", timeZone: "Europe/Dublin", reference: "103a3c88", reschedules: "old-1" });
+    const shown = displayMessage(text);
+    expect(shown).not.toContain("Reference");
+    expect(shown).not.toContain("Reschedules");
+    expect(shown).toContain("- Time zone: Europe/Dublin");
+    // The message the agent receives (and that is replayed) keeps them.
+    expect(parseBookingPrompt(text)).toMatchObject({ reference: "103a3c88", reschedules: "old-1" });
+    expect(displayMessage("Reference this please")).toBe("Reference this please");
   });
 
   it("round-trips the reschedule line", () => {

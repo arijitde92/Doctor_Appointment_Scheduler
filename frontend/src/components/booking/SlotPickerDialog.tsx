@@ -6,7 +6,7 @@ import { SLOT_TIMES } from "../../config/catalog";
 import { ApiError, bookedSlots } from "../../lib/api";
 import { formatLongDate, weekdayName } from "../../lib/calendar";
 import { toIsoDate } from "../../lib/dates";
-import { clinicTimeZone, viewerTime, zonedInstant, zoneLabel } from "../../lib/timezones";
+import { clinicTimeZone, zonedInstant, zoneLabel } from "../../lib/timezones";
 import type { AvailabilityResult } from "../../lib/types";
 import { Modal } from "../Modal";
 import { Button } from "../ui";
@@ -175,7 +175,6 @@ export function SlotPickerDialog({
                   const time = SLOT_TIMES[i];
                   const available = state === "available";
                   const isSelected = selected === i;
-                  const yours = viewerTime(iso, time.start, timeZone);
                   return (
                     <button
                       key={i}
@@ -196,11 +195,6 @@ export function SlotPickerDialog({
                       <span className={clsx("block text-[0.6875rem]", isSelected ? "text-brand-100" : "opacity-80")}>
                         {available ? `until ${time.end}` : state === "taken" ? "Just booked" : "Booked"}
                       </span>
-                      {yours && available && (
-                        <span className={clsx("mt-0.5 block text-[0.625rem]", isSelected ? "text-brand-100" : "text-slate-500")}>
-                          {yours} your time
-                        </span>
-                      )}
                     </button>
                   );
                 })}

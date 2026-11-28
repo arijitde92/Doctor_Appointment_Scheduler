@@ -114,7 +114,9 @@ Create one event with GOOGLECALENDAR_CREATE_EVENT:
 ## Confirming
 After success, confirm with a short summary: doctor, clinic and address, the
 date and the time with its zone (e.g. "Monday, 30 November 2026 at 11:00 AM
-(America/New_York)"), and the calendar link. If a tool fails, say so clearly
+(America/New_York)"), and the calendar link. Never mention the Reference or
+Reschedules ids, event ids or any other internal id to the patient: they are
+for the app only. If a tool fails, say so clearly
 and suggest trying again. Never claim success without a successful tool
 result.
 

@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CalendarClock,
   CalendarDays,
+  CheckCircle2,
   CircleAlert,
   Clock,
   ExternalLink,
@@ -15,7 +16,6 @@ import {
   Plus,
   Repeat2,
   Stethoscope,
-  Wrench,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -27,9 +27,11 @@ import { MonthCalendar } from "../components/MonthCalendar";
 import { PageShell } from "../components/layout/PageShell";
 import { Button, Card, SectionTitle } from "../components/ui";
 import { agentName } from "../config/catalog";
+import { summarizeSteps } from "../lib/activities";
 import { consultationMessages, listAppointments, listConsultations } from "../lib/api";
 import { formatLongDate, parseIsoDate, startOfDay } from "../lib/calendar";
-import { isValidTimeZone, todayInZone, viewerTime, zoneCity, zonedInstant, zoneLabel } from "../lib/timezones";
+import { displayMessage } from "../lib/prompts";
+import { isValidTimeZone, todayInZone, zoneCity, zonedInstant, zoneLabel } from "../lib/timezones";
 import type { Appointment, AppointmentStatus, ConsultationSummary, LogMessage } from "../lib/types";
 import type { ConsultNavState } from "./ConsultPage";
 
@@ -447,7 +449,6 @@ function AppointmentDetails({ a, today, onRebook, onClose }: { a: Appointment; t
   const date = parseIsoDate(a.appointmentDate);
   const pastVisit = isPast(a, today);
   const zone = isValidTimeZone(a.timeZone) ? a.timeZone : undefined;
-  const yours = viewerTime(a.appointmentDate, a.startTime, zone);
   return (
     <Card className="overflow-hidden animate-fade-in">
       <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-5">
@@ -480,7 +481,6 @@ function AppointmentDetails({ a, today, onRebook, onClose }: { a: Appointment; t
             {zone && (
               <dd className="text-xs text-slate-500">
                 Clinic local time · {zoneLabel(zone, zonedInstant(a.appointmentDate, a.startTime, zone) ?? undefined)}
-                {yours && ` · ${yours} your time`}
               </dd>
             )}
           </div>
@@ -518,6 +518,34 @@ function AppointmentDetails({ a, today, onRebook, onClose }: { a: Appointment; t
   );
 }
 
+/**
+ * Transcript rows for the patient: messages and replies as they are, and each
+ * run of tool calls between them folded into one plain-language summary line.
+ */
+function transcriptItems(messages: LogMessage[]): Array<LogMessage | { id: string; summary: string }> {
+  const items: Array<LogMessage | { id: string; summary: string }> = [];
+  let tools: string[] = [];
+  let firstId = "";
+  const flush = () => {
+    const summary = summarizeSteps(tools);
+    if (summary) items.push({ id: `steps-${firstId}`, summary });
+    tools = [];
+  };
+  for (const m of messages) {
+    if (m.kind === "tool_call" || m.kind === "tool_result") {
+      if (m.kind === "tool_call" && m.toolName) {
+        if (!tools.length) firstId = String(m.id);
+        tools.push(m.toolName);
+      }
+      continue;
+    }
+    flush();
+    items.push(m);
+  }
+  flush();
+  return items;
+}
+
 function TranscriptDialog({ consultation, onClose }: { consultation: ConsultationSummary; onClose: () => void }) {
   const [messages, setMessages] = useState<LogMessage[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -548,10 +576,15 @@ function TranscriptDialog({ consultation, onClose }: { consultation: Consultatio
         </p>
       ) : (
         <ol className="flex flex-col gap-3">
-          {messages.map((m) =>
-            m.kind === "user" ? (
+          {transcriptItems(messages).map((m) =>
+            "summary" in m ? (
+              <li key={m.id} className="flex items-center gap-1.5 pl-1 text-xs text-slate-500">
+                <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600" aria-hidden />
+                {m.summary}
+              </li>
+            ) : m.kind === "user" ? (
               <li key={m.id} className="flex justify-end">
-                <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-2 text-sm whitespace-pre-wrap text-white">{m.content}</p>
+                <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-2 text-sm whitespace-pre-wrap text-white">{displayMessage(m.content)}</p>
               </li>
             ) : m.kind === "agent" ? (
               <li key={m.id} className="max-w-[90%]">
@@ -559,11 +592,6 @@ function TranscriptDialog({ consultation, onClose }: { consultation: Consultatio
                 <div className="rounded-2xl rounded-tl-md bg-slate-100 px-3.5 py-2">
                   <Markdown text={m.content} />
                 </div>
-              </li>
-            ) : m.kind === "tool_call" ? (
-              <li key={m.id} className="flex items-center gap-1.5 pl-1 text-xs text-slate-400">
-                <Wrench className="size-3" aria-hidden />
-                {agentName(m.author)} used <code className="rounded bg-slate-100 px-1 text-slate-600">{m.toolName}</code>
               </li>
             ) : null,
           )}
