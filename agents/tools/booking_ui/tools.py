@@ -11,6 +11,42 @@ from __future__ import annotations
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
 
+def normalize_days(days: list[str] | None) -> list[str]:
+    """Valid weekday names from ``days``, capitalised, in week order, no duplicates."""
+    wanted = {str(d).strip().lower() for d in days or []}
+    return [d for d in WEEKDAYS if d.lower() in wanted]
+
+
+def set_preferred_days(days: list[str]) -> dict:
+    """Updates the patient's preferred appointment days in the app.
+
+    The app shows these days as selected in its "Preferred days" filter, and
+    its booking calendars only offer dates on these days.
+
+    Call this when the patient changes which days suit them in their own
+    words, e.g. "only weekends now" or "Mondays work too", or agrees to add a
+    day you asked about. Do not call it for a message that already contains
+    "I'd prefer an appointment on a ..." or "Any day works for me.": those come
+    from the app's filter, which is already up to date.
+
+    Args:
+        days: The FULL new list of preferred days in English, e.g.
+            ["Monday", "Tuesday"]. Include days the patient keeps, not just
+            the change. An empty list means any day.
+
+    Returns:
+        The days now in effect ("any day" when all or none are chosen).
+    """
+    chosen = normalize_days(days)
+    any_day = not chosen or len(chosen) == len(WEEKDAYS)
+    return {
+        "status": "updated",
+        "preferred_days": list(WEEKDAYS) if any_day else chosen,
+        "any_day": any_day,
+        "next": "Continue with the patient's request using these days.",
+    }
+
+
 def show_date_picker(
     doctor_id: int,
     clinic_id: int,
@@ -28,8 +64,10 @@ def show_date_picker(
     Args:
         doctor_id: The doctor's doctor_id.
         clinic_id: The clinic_id of the clinic the appointment is at.
-        weekday: Only if the patient asked for a day of the week: that day in
-            English, e.g. "Thursday". The calendar then offers only that day.
+        weekday: Only if the patient asked for one specific day of the week:
+            that day in English, e.g. "Thursday". The calendar then offers
+            only that day. Otherwise leave it out: the calendar already
+            limits itself to the patient's preferred days.
         slot_index: Only if the patient named a time: the slot to preselect,
             0 = 10:00 AM, 1 = 11:00 AM, 2 = 12:00 PM, 3 = 1:00 PM, 4 = 2:00 PM,
             5 = 3:00 PM, 6 = 4:00 PM.

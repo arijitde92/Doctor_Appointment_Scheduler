@@ -14,12 +14,22 @@ import { useDocumentTitle } from "../components/layout/PageShell";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { Button } from "../components/ui";
-import { SLOT_TIMES } from "../config/catalog";
+import { DAYS, SLOT_TIMES, type Day } from "../config/catalog";
 import { useConversation } from "../hooks/useConversation";
 import { createAppointment, updateAppointment } from "../lib/api";
 import { weekdayName } from "../lib/calendar";
 import { toIsoDate } from "../lib/dates";
-import { availabilityPrompt, bookingPrompt, parseBookingPrompt, rebookPrompt, stripDr } from "../lib/prompts";
+import {
+  availabilityPrompt,
+  bookingPrompt,
+  isAnyDay,
+  normalizeDays,
+  parseBookingPrompt,
+  parsePreferredDays,
+  preferredDaysSentence,
+  rebookPrompt,
+  stripDr,
+} from "../lib/prompts";
 import { clinicTimeZone } from "../lib/timezones";
 import type { DatePickerWidget, RebookRequest, User } from "../lib/types";
 
@@ -63,14 +73,36 @@ function Consultation({ user }: { user: User }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [drawerOpen]);
 
+  // ── Preferred days: the sidebar chips are the live preference ───────────
+  // The calendars follow them. Changes stated in the chat (or by the
+  // assistant's set_preferred_days) flow into the chips; chip changes reach
+  // the assistant with the next message.
+  const [days, setDays] = useState<Day[]>([...DAYS]);
+  const conversationDays = state.preferredDays;
+  const conversationDaysKey = conversationDays?.join() ?? "";
+  useEffect(() => {
+    if (conversationDays) setDays(normalizeDays(conversationDays));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversationDaysKey]);
+
+  /** Add the chips' preference to a message if the assistant doesn't know it yet. */
+  const withPreferredDays = useCallback(
+    (text: string) => {
+      if (sameDays(days, conversationDays)) return text;
+      if (parsePreferredDays(text) !== null || parseBookingPrompt(text)) return text;
+      return `${text}\n\n${preferredDaysSentence(days)}`;
+    },
+    [days, conversationDays],
+  );
+
   /** Send a message and bring the conversation into view on small screens. */
   const ask = useCallback(
     (text: string) => {
       setTab("chat");
       setDrawerOpen(false);
-      void send(text);
+      void send(withPreferredDays(text));
     },
-    [send],
+    [send, withPreferredDays],
   );
 
   const newConsultation = useCallback(() => {
@@ -171,9 +203,11 @@ function Consultation({ user }: { user: User }) {
     (widget: DatePickerWidget): BookingTarget | undefined => {
       const doctor = state.doctors[widget.doctorId];
       const clinic = state.clinics[widget.clinicId];
-      return doctor && clinic ? { doctor, clinic, weekday: widget.weekday, slotIndex: widget.slotIndex } : undefined;
+      return doctor && clinic
+        ? { doctor, clinic, weekday: widget.weekday, weekdays: days, slotIndex: widget.slotIndex }
+        : undefined;
     },
-    [state.doctors, state.clinics],
+    [state.doctors, state.clinics, days],
   );
 
   const renderWidget: RenderWidget = (widget, turnIndex) => (
@@ -222,7 +256,7 @@ function Consultation({ user }: { user: User }) {
             "lg:hidden xl:flex",
           )}
         >
-          <IntakePanel busy={busy} onSubmit={ask} defaultLocation={user.address} />
+          <IntakePanel busy={busy} onSubmit={ask} defaultLocation={user.address} days={days} onDaysChange={setDays} />
         </aside>
 
         <ChatPanel
@@ -239,7 +273,7 @@ function Consultation({ user }: { user: User }) {
           state={state}
           busy={busy}
           onAsk={ask}
-          onBook={(target) => setFlow({ step: "date", target })}
+          onBook={(target) => setFlow({ step: "date", target: { ...target, weekdays: days } })}
           className={clsx("w-full lg:w-[380px] lg:shrink-0 xl:w-[400px]", tab === "results" ? "flex" : "hidden", "lg:flex")}
         />
       </main>
@@ -276,7 +310,7 @@ function Consultation({ user }: { user: User }) {
                 <X className="size-5" aria-hidden />
               </button>
             </div>
-            <IntakePanel busy={busy} onSubmit={ask} defaultLocation={user.address} />
+            <IntakePanel busy={busy} onSubmit={ask} defaultLocation={user.address} days={days} onDaysChange={setDays} />
           </div>
         </div>
       )}
@@ -297,7 +331,9 @@ function Consultation({ user }: { user: User }) {
           date={flow.date}
           availability={flowAvailability}
           busy={busy}
-          onRequestAvailability={() => send(availabilityPrompt(flow.target.doctor, flow.target.clinic, weekdayName(flow.date)))}
+          onRequestAvailability={() =>
+            send(withPreferredDays(availabilityPrompt(flow.target.doctor, flow.target.clinic, weekdayName(flow.date))))
+          }
           onChangeDate={() => setFlow({ step: "date", target: flow.target, date: flow.date, rescheduleOf: flow.rescheduleOf })}
           onClose={() => setFlow(null)}
           onConfirm={(slotIndex) => confirmBooking(flow.target, flow.date, slotIndex, flow.rescheduleOf)}
@@ -305,6 +341,12 @@ function Consultation({ user }: { user: User }) {
       )}
     </div>
   );
+}
+
+/** Same preference? Undefined, none and all seven all mean "any day". */
+function sameDays(a: readonly string[] | undefined, b: readonly string[] | undefined): boolean {
+  const key = (d: readonly string[] | undefined) => (isAnyDay(d) ? "any" : normalizeDays(d ?? []).join());
+  return key(a) === key(b);
 }
 
 function TabButton({

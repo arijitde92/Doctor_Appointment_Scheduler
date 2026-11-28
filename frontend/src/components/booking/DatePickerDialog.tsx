@@ -1,8 +1,9 @@
 import { Building2, CalendarDays, Globe2, Stethoscope } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { addDays, startOfDay } from "../../lib/calendar";
-import { stripDr } from "../../lib/prompts";
+import type { Day } from "../../config/catalog";
+import { addDays, startOfDay, weekdayName } from "../../lib/calendar";
+import { isAnyDay, normalizeDays, stripDr } from "../../lib/prompts";
 import { clinicTimeZone, todayInZone, zoneLabel } from "../../lib/timezones";
 import type { Clinic, Doctor } from "../../lib/types";
 import { Modal } from "../Modal";
@@ -15,8 +16,13 @@ export const BOOKING_WINDOW_DAYS = 60;
 export interface BookingTarget {
   doctor: Doctor;
   clinic: Clinic;
-  /** Restrict the calendar to one weekday (opened from an availability card). */
+  /**
+   * Restrict the calendar to this one weekday (an availability card, or a day
+   * the patient asked for). Takes precedence over `weekdays`.
+   */
   weekday?: string;
+  /** The patient's preferred weekdays; the calendar offers only these. */
+  weekdays?: readonly string[];
   /** Slot to preselect in the time pop-up. */
   slotIndex?: number;
 }
@@ -94,10 +100,25 @@ export function DatePickerDialog({
   );
 }
 
+/**
+ * Weekdays the calendar offers: the single requested `weekday` if set, else
+ * the preferred `weekdays`. Null means any day.
+ */
+export function allowedWeekdays(target: BookingTarget): Day[] | null {
+  const days = normalizeDays(target.weekday ? [target.weekday] : (target.weekdays ?? []));
+  return isAnyDay(days) ? null : days;
+}
+
 export function datePickerHint(target: BookingTarget): string {
-  return target.weekday
-    ? `Showing ${target.weekday}s in the next ${BOOKING_WINDOW_DAYS} days.`
+  const days = allowedWeekdays(target);
+  return days
+    ? `Showing ${listDays(days.map((d) => `${d}s`))} in the next ${BOOKING_WINDOW_DAYS} days.`
     : `Pick any day in the next ${BOOKING_WINDOW_DAYS} days. Next, you'll choose a time.`;
+}
+
+/** ["Mondays", "Fridays", "Sundays"] -> "Mondays, Fridays and Sundays". */
+function listDays(items: string[]): string {
+  return items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
 /**
@@ -123,15 +144,15 @@ export function DatePicker({
   // Same-day bookings are excluded: the slot may already have passed.
   const first = addDays(today, 1);
   const last = addDays(today, BOOKING_WINDOW_DAYS);
-  const weekday = target.weekday?.toLowerCase();
+  const allowedKey = allowedWeekdays(target)?.join() ?? "";
 
   const isOutside = useMemo(
-    () => (date: Date) =>
-      date < first ||
-      date > last ||
-      (!!weekday && date.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase() !== weekday),
+    () => {
+      const allowed = allowedKey ? new Set(allowedKey.split(",")) : null;
+      return (date: Date) => date < first || date > last || (!!allowed && !allowed.has(weekdayName(date)));
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [weekday, first.getTime(), last.getTime()],
+    [allowedKey, first.getTime(), last.getTime()],
   );
   const isDisabled = useMemo(() => (date: Date) => disabled || isOutside(date), [disabled, isOutside]);
 

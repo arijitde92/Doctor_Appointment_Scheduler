@@ -22,7 +22,7 @@ from tools.booking_ui.booking_message import (  # noqa: E402
     parse_booking_message,
     require_user_picked_date,
 )
-from tools.booking_ui.tools import show_date_picker  # noqa: E402
+from tools.booking_ui.tools import set_preferred_days, show_date_picker  # noqa: E402
 
 # Exactly what frontend/src/lib/prompts.ts bookingPrompt() produces.
 BOOKING = "\n".join(
@@ -155,3 +155,16 @@ def test_show_date_picker_normalises_hints():
     assert result["weekday"] == "Thursday" and result["slot_index"] == 5
     bad = show_date_picker(197, 27, weekday="someday", slot_index=9)
     assert "weekday" not in bad and "slot_index" not in bad
+
+
+def test_set_preferred_days_normalises_to_week_order():
+    result = set_preferred_days(["sunday", " Monday", "Funday", "monday"])
+    assert result["preferred_days"] == ["Monday", "Sunday"]
+    assert result["any_day"] is False
+
+
+def test_set_preferred_days_treats_none_or_all_as_any_day():
+    every = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    assert set_preferred_days([])["any_day"] is True
+    assert set_preferred_days(["Someday"])["any_day"] is True
+    assert set_preferred_days(every[::-1]) == {**set_preferred_days([]), "preferred_days": every}

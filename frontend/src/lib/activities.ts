@@ -48,6 +48,8 @@ export function describeToolCall(name: string, args: Record<string, unknown> = {
       return { label: "Reading patient reviews", source: "Vertex AI RAG" };
     case "show_date_picker":
       return { label: "Opening the calendar" };
+    case "set_preferred_days":
+      return { label: "Updating your preferred days" };
     case "COMPOSIO_SEARCH_TOOLS":
       return { label: "Preparing Google Calendar", source: "Google Calendar" };
     case "COMPOSIO_MULTI_EXECUTE_TOOL": {

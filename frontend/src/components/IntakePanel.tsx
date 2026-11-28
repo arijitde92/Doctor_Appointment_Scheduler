@@ -33,11 +33,19 @@ export function IntakePanel({
   busy,
   onSubmit,
   defaultLocation,
+  days,
+  onDaysChange,
 }: {
   busy: boolean;
   onSubmit: (prompt: string) => void;
   /** Pre-filled from the patient's saved address; they can edit or clear it. */
   defaultLocation?: string;
+  /**
+   * Preferred weekdays, in week order (all seven = "Any"). Owned by the page:
+   * the conversation can change them, and the booking calendars follow them.
+   */
+  days: readonly Day[];
+  onDaysChange: (days: Day[]) => void;
 }) {
   const id = useId();
   const [specialization, setSpecialization] = useState("");
@@ -46,8 +54,6 @@ export function IntakePanel({
   const you = browserTimeZone();
   const differsFromYou = !!cityInfo && !!you && zoneOffsetMinutes(cityInfo.timeZone) !== zoneOffsetMinutes(you);
   const [location, setLocation] = useState(defaultLocation ?? "");
-  // Selected weekdays, kept in week order. All seven selected = "Any".
-  const [days, setDays] = useState<Day[]>([...DAYS]);
   const [locating, setLocating] = useState(false);
   const [locationNote, setLocationNote] = useState<string | null>(
     defaultLocation ? "Using the address from your profile. Edit or clear it if you prefer." : null,
@@ -58,11 +64,11 @@ export function IntakePanel({
 
   /** "Any" selects every day; pressing it again clears the selection. */
   function toggleAny() {
-    setDays(anyDay ? [] : [...DAYS]);
+    onDaysChange(anyDay ? [] : [...DAYS]);
   }
 
   function toggleDay(d: Day) {
-    setDays((prev) => DAYS.filter((x) => (x === d ? !prev.includes(d) : prev.includes(x))));
+    onDaysChange(DAYS.filter((x) => (x === d ? !days.includes(d) : days.includes(x))));
   }
 
   function useMyLocation() {

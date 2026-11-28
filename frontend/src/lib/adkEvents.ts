@@ -6,7 +6,8 @@
  * after a reload therefore share exactly the same code path.
  */
 import { CALENDAR_WRITE_SLUGS, calendarSlugs, describeToolCall } from "./activities";
-import { parseBookingPrompt } from "./prompts";
+import { DAYS } from "../config/catalog";
+import { normalizeDays, parseBookingPrompt, parsePreferredDays } from "./prompts";
 import {
   matchClinicForRoute,
   mcpPayload,
@@ -104,8 +105,10 @@ export function hydrate(events: AdkEvent[]): ConversationState {
 function startTurn(state: ConversationState, id: string, text: string): ConversationState {
   const turn: Turn = { id, userText: text, activities: [], replies: [], widgets: [], status: "running" };
   const booking = parseBookingPrompt(text);
+  const days = booking ? null : parsePreferredDays(text);
   return {
     ...state,
+    preferredDays: days ?? state.preferredDays,
     turns: [...state.turns, turn],
     bookings: booking
       ? [{ id, details: booking, status: "pending", appointmentId: booking.reference }, ...state.bookings]
@@ -195,6 +198,11 @@ export function applyEvent(input: ConversationState, event: AdkEvent): Conversat
         author,
         status: call.name === "transfer_to_agent" ? "done" : "running",
       };
+      if (call.name === "set_preferred_days" && Array.isArray(args.days)) {
+        const days = normalizeDays(args.days);
+        // Nothing valid (or an empty list) means "any day".
+        state = { ...state, preferredDays: days.length ? days : [...DAYS] };
+      }
       const widget = call.name === "show_date_picker" ? datePickerWidget(id, args) : null;
       state = updateLastTurn(
         { ...state, pendingCalls: { ...state.pendingCalls, [id]: { name: call.name, args, author } } },

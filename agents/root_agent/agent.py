@@ -34,14 +34,14 @@ try:
     from ..doctor_matcher.agent import root_agent as doctor_matcher_agent
     from ..doctor_rag_agent.agent import root_agent as doctor_rag_agent
     from ..scheduler_agent.agent import root_agent as scheduler_agent
-    from ..policy import APP_GUIDE, SCOPE_POLICY
-    from ..tools.booking_ui import show_date_picker
+    from ..policy import APP_GUIDE, PREFERRED_DAYS_GUIDE, SCOPE_POLICY
+    from ..tools.booking_ui import set_preferred_days, show_date_picker
 except ImportError:
     from doctor_matcher.agent import root_agent as doctor_matcher_agent
     from doctor_rag_agent.agent import root_agent as doctor_rag_agent
     from scheduler_agent.agent import root_agent as scheduler_agent
-    from policy import APP_GUIDE, SCOPE_POLICY
-    from tools.booking_ui import show_date_picker
+    from policy import APP_GUIDE, PREFERRED_DAYS_GUIDE, SCOPE_POLICY
+    from tools.booking_ui import set_preferred_days, show_date_picker
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Root Agent definition
@@ -86,6 +86,8 @@ You coordinate three specialist agents. Delegate tasks to them as needed:
 - **show_date_picker** — shows the patient a calendar in the chat to choose
   the appointment date, then a time slot. Use it for every booking and
   reschedule request (see Steps 5 and 6).
+- **set_preferred_days** — updates the patient's preferred days in the app's
+  filter (see "Preferred days").
 
 ## Conversation Flow
 
@@ -156,10 +158,17 @@ ask the patient to type one.
    - If availability for the requested day is already known and the requested
      time is booked at that clinic, say so and suggest the free times there.
      Never switch to another clinic without the patient agreeing.
+   - If the patient has preferred days (see "Preferred days") and asks for a
+     day of the week (or a date falling on one) that is NOT among them, do
+     not open the calendar yet. Say that day isn't one of their preferred
+     days and ask whether to add it. If they agree, call set_preferred_days
+     with their current days plus that day, then continue below. If they
+     don't, offer their preferred days instead.
    - Then call **show_date_picker** with doctor_id and clinic_id, plus:
-     `weekday` if they named a day of the week, `slot_index` if they named a
+     `weekday` if they named one day of the week, `slot_index` if they named a
      time (0 = 10:00 AM … 6 = 4:00 PM), `date` (YYYY-MM-DD) only if they named
-     an exact calendar date.
+     an exact calendar date. Without `weekday`, the calendar offers only the
+     patient's preferred days.
    - After the tool returns, reply with ONE short sentence asking the patient
      to pick a date in the calendar below, and stop. Do NOT transfer to
      scheduler_agent and do NOT say the appointment is booked.
@@ -178,7 +187,8 @@ ask the patient to type one.
   `reschedule_reference` = the Reference of the appointment being moved
   (from its "Please book this appointment for me:" message earlier in the
   conversation). Add `weekday`, `slot_index` or `date` from what the patient
-  asked for, as in Step 5.
+  asked for, as in Step 5, including asking first about a day outside their
+  preferred days.
 - Keep the same clinic. If the requested time is booked there, say so; only
   use another clinic if the patient explicitly asks for it.
 - If you can't tell which appointment to move, ask the patient.
@@ -205,14 +215,14 @@ ask the patient to type one.
 - Never create, confirm or move an appointment unless the patient picked the
   date in the calendar (Steps 5 and 6).
 
-""" + APP_GUIDE + "\n" + SCOPE_POLICY
+""" + PREFERRED_DAYS_GUIDE + "\n" + APP_GUIDE + "\n" + SCOPE_POLICY
 
 root_agent = Agent(
     model="gemini-3.5-flash",
     name="root_agent",
     description=ROOT_AGENT_DESCRIPTION,
     instruction=ROOT_AGENT_INSTRUCTION,
-    tools=[show_date_picker],
+    tools=[show_date_picker, set_preferred_days],
     sub_agents=[
         doctor_matcher_agent,
         doctor_rag_agent,

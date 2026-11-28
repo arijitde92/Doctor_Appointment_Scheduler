@@ -168,6 +168,12 @@ export interface ConversationState {
   resultsVersion: number;
   /** Doctor chosen up front (rebooking from the dashboard). */
   selectedDoctorId?: number;
+  /**
+   * Weekdays the patient prefers, in week order, as last stated in the
+   * conversation (intake form, a chat message or the assistant's
+   * set_preferred_days). Undefined until stated; all seven = any day.
+   */
+  preferredDays?: string[];
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

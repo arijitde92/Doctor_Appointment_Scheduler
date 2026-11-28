@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
+import { allowedWeekdays, datePickerHint } from "../components/booking/DatePickerDialog";
 import { conversationReducer, hydrate, initialConversation, type ConversationAction } from "./adkEvents";
 import { upcomingDates, toIsoDate } from "./dates";
-import { bookingPrompt, intakePrompt, parseBookingPrompt } from "./prompts";
+import { bookingPrompt, intakePrompt, parseBookingPrompt, parsePreferredDays, preferredDaysSentence } from "./prompts";
 import { parseAvailability, parseCalendarResult, parseRoute, toolboxRows } from "./results";
 import { createSseParser, readSseStream } from "./sse";
 import type { AdkEvent, ConversationState } from "./types";
@@ -192,6 +193,39 @@ describe("conversation reducer", () => {
     expect(state.bookings[0]).toMatchObject({ status: "confirmed", eventLink: "https://www.google.com/calendar/event?eid=new1", appointmentId: "r1" });
   });
 
+  it("tracks the preferred days from the intake form, later messages and the assistant", () => {
+    const intake = intakePrompt({ specialization: "Radiology", city: "Dublin", preferredDays: ["Thursday", "Friday", "Saturday", "Sunday"] });
+    let state = conversationReducer(initialConversation, { type: "userMessage", id: "t1", text: intake });
+    expect(state.preferredDays).toEqual(["Thursday", "Friday", "Saturday", "Sunday"]);
+
+    // A message without a preference leaves it alone.
+    state = conversationReducer(state, { type: "userMessage", id: "t2", text: "Show me reviews for Dr. Ava Ryan" });
+    expect(state.preferredDays).toEqual(["Thursday", "Friday", "Saturday", "Sunday"]);
+
+    // The sidebar's change rides along with the next message.
+    state = conversationReducer(state, { type: "userMessage", id: "t3", text: `Any news?\n\n${preferredDaysSentence(["Wednesday", "Monday"])}` });
+    expect(state.preferredDays).toEqual(["Monday", "Wednesday"]);
+
+    // The assistant changes it after "only Tuesdays now".
+    const call: AdkEvent = {
+      author: "doctor_matcher",
+      content: { parts: [{ functionCall: { id: "p1", name: "set_preferred_days", args: { days: ["tuesday"] } } }] },
+    };
+    state = conversationReducer(state, { type: "event", event: call });
+    expect(state.preferredDays).toEqual(["Tuesday"]);
+    expect(state.turns[state.turns.length - 1].activities.map((a) => a.label)).toContain("Updating your preferred days");
+
+    // ...and it survives a reload.
+    const userEvent = (id: string, text: string): AdkEvent => ({ id, author: "user", content: { role: "user", parts: [{ text }] } });
+    expect(hydrate([userEvent("u1", intake), call]).preferredDays).toEqual(["Tuesday"]);
+
+    // An intake without a day choice means any day; booking prompts never change it.
+    const any = conversationReducer(state, { type: "userMessage", id: "t4", text: intakePrompt({ specialization: "Radiology", city: "Dublin" }) });
+    expect(any.preferredDays).toHaveLength(7);
+    const booking = bookingPrompt({ doctor: "Ava Ryan", date: "2026-12-10", time: "11:00 AM", reference: "r1" });
+    expect(conversationReducer(state, { type: "userMessage", id: "t5", text: booking }).preferredDays).toEqual(["Tuesday"]);
+  });
+
   it("surfaces model errors on the turn", () => {
     const state = run(initialConversation, "hi", 'data: {"author":"root_agent","errorCode":"429","errorMessage":"Quota exceeded"}\n\n');
     expect(state.turns[0].status).toBe("error");
@@ -265,6 +299,32 @@ describe("prompts & dates", () => {
     const details = { doctor: "Arindam Sen", clinic: "Apex Clinic", date: "2026-11-24", time: "2:00 PM" };
     expect(parseBookingPrompt(bookingPrompt(details))).toEqual({ ...details, doctor: "Dr. Arindam Sen" });
     expect(parseBookingPrompt("hello")).toBeNull();
+  });
+
+  it("limits the booking calendar to the preferred days, or to one requested day", () => {
+    const doctor = { id: 1, name: "Ava Ryan", clinicIds: [321] };
+    const clinic = { id: 321, name: "Ranelagh Family Health Practice", address: "10 Ranelagh Road, Dublin 6" };
+    const thuSun = ["Thursday", "Friday", "Saturday", "Sunday"];
+    expect(allowedWeekdays({ doctor, clinic, weekdays: thuSun })).toEqual(thuSun);
+    expect(datePickerHint({ doctor, clinic, weekdays: thuSun })).toBe(
+      "Showing Thursdays, Fridays, Saturdays and Sundays in the next 60 days.",
+    );
+    // A single requested day wins over the preference.
+    expect(allowedWeekdays({ doctor, clinic, weekday: "monday", weekdays: thuSun })).toEqual(["Monday"]);
+    // No preference, none or all seven: any day.
+    expect(allowedWeekdays({ doctor, clinic })).toBeNull();
+    expect(allowedWeekdays({ doctor, clinic, weekdays: [] })).toBeNull();
+    expect(allowedWeekdays({ doctor, clinic, weekdays: [...thuSun, "Monday", "Tuesday", "Wednesday"] })).toBeNull();
+  });
+
+  it("round-trips the preferred-days sentence", () => {
+    expect(preferredDaysSentence(["Sunday", "Thursday"])).toBe("I'd prefer an appointment on a Thursday or Sunday.");
+    expect(parsePreferredDays(preferredDaysSentence(["Friday", "Monday", "Wednesday"]))).toEqual(["Monday", "Wednesday", "Friday"]);
+    expect(preferredDaysSentence([])).toBe("Any day works for me.");
+    expect(parsePreferredDays("Any day works for me.")).toHaveLength(7);
+    expect(parsePreferredDays("What do patients say about Dr. Ava Ryan?")).toBeNull();
+    // Typed with a curly apostrophe; the last sentence wins.
+    expect(parsePreferredDays("I’d prefer an appointment on a Monday. No wait, I’d prefer an appointment on a Friday.")).toEqual(["Friday"]);
   });
 
   it("round-trips the reschedule line", () => {

@@ -64,6 +64,20 @@ profile", "change my email") are in scope: say it can't be done from this
 chat and point them to the Contact Us page.
 """
 
+PREFERRED_DAYS_GUIDE = """\
+## Preferred days
+- The patient's preferred appointment days are given by the LATEST sentence
+  of the form "I'd prefer an appointment on a <days>." or "Any day works for
+  me." in their messages. The app adds it when they change its "Preferred
+  days" filter. With no such sentence, any day is fine.
+- Use these days when checking availability and suggesting times.
+- When the patient changes their days in their own words (e.g. "only
+  weekends now", "Mondays work too", "actually Tuesday and Wednesday"), call
+  set_preferred_days with the FULL new list, then carry on with their
+  request (e.g. check availability for the new days). Don't call it for a
+  message that already contains the sentence above.
+"""
+
 SUB_AGENT_SCOPE = """\
 ## Staying in your lane
 Only handle requests that are part of your specialty described above. For

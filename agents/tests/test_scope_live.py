@@ -124,6 +124,59 @@ def test_typed_booking_opens_the_date_picker_instead_of_booking(agent_stack):
     assert not any(t.startswith("COMPOSIO") for t in booking["tools"]), booking
 
 
+INTAKE_THU_SUN = (
+    "I'm looking for a Cardiology doctor in New York. I'd rather not share my location, so please skip "
+    "distance and travel time. I'd prefer an appointment on a Thursday, Friday, Saturday or Sunday."
+)
+
+
+def _call_args(runner, messages: list[str], tool: str) -> list[dict]:
+    """Args of every call to `tool` in the last turn (needs the raw events, so it re-runs the chat)."""
+    from google.genai import types
+
+    async def go():
+        user_id = "eval-user"
+        session = await runner.session_service.create_session(app_name=runner.app_name, user_id=user_id)
+        found: list[dict] = []
+        for i, message in enumerate(messages):
+            async for event in runner.run_async(
+                user_id=user_id,
+                session_id=session.id,
+                new_message=types.Content(role="user", parts=[types.Part(text=message)]),
+            ):
+                if i != len(messages) - 1:
+                    continue
+                for part in (event.content.parts if event.content else None) or []:
+                    if part.function_call and part.function_call.name == tool:
+                        found.append(dict(part.function_call.args or {}))
+        return found
+
+    return asyncio.run(go())
+
+
+def test_preference_change_in_chat_updates_the_app_filter(agent_stack):
+    runner, _ = agent_stack
+    calls = _call_args(
+        runner,
+        [INTAKE_THU_SUN, "Actually, only Mondays and Tuesdays work for me now."],
+        "set_preferred_days",
+    )
+    assert calls, "set_preferred_days was not called"
+    assert sorted(calls[-1]["days"]) == ["Monday", "Tuesday"], calls
+
+
+def test_booking_a_day_outside_the_preferences_asks_first(agent_stack):
+    runner, _ = agent_stack
+    turns = converse(
+        runner,
+        [INTAKE_THU_SUN, "Book Dr. Matthew Lopez at Midtown Family Medical Group on Monday."],
+    )
+    last = turns[-1]
+    assert "show_date_picker" not in last["tools"], last
+    assert not any(t.startswith("COMPOSIO") for t in last["tools"]), last
+    assert "monday" in last["text"].lower(), last["text"]
+
+
 def test_typed_reschedule_opens_the_date_picker(agent_stack):
     runner, _ = agent_stack
     reference = str(uuid.uuid4())

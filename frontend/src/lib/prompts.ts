@@ -5,6 +5,7 @@
  * backend and agent instructions stay unchanged. Messages include the IDs the
  * doctor_matcher tools need (doctor_id, clinic_id).
  */
+import { DAYS, type Day } from "../config/catalog";
 import type { BookingDetails, Clinic, Doctor } from "./types";
 
 export interface IntakeInput {
@@ -25,9 +26,48 @@ export function intakePrompt({ specialization, city, location, preferredDays = [
     lines.push("I'd rather not share my location, so please skip distance and travel time.");
   }
   if (preferredDays.length > 0 && preferredDays.length < 7) {
-    lines.push(`I'd prefer an appointment on a ${joinWithOr(preferredDays)}.`);
+    lines.push(preferredDaysSentence(preferredDays));
   }
   return lines.join(" ");
+}
+
+const INTAKE_PREFIX = "I'm looking for a ";
+const ANY_DAY_SENTENCE = "Any day works for me.";
+const PREFER_RE = /I['’]d prefer an appointment on an? ([A-Za-z ,]+?)\./gi;
+
+/** Valid weekdays from free-form input, in week order (no duplicates). */
+export function normalizeDays(input: readonly unknown[]): Day[] {
+  const wanted = new Set(
+    input.filter((d): d is string => typeof d === "string").map((d) => d.trim().toLowerCase()),
+  );
+  return DAYS.filter((d) => wanted.has(d.toLowerCase()));
+}
+
+/** True when the days don't restrict anything (none or all seven). */
+export function isAnyDay(days: readonly string[] | undefined): boolean {
+  return !days || days.length === 0 || days.length >= DAYS.length;
+}
+
+/** The sentence the UI uses to tell the assistant the patient's preferred days. */
+export function preferredDaysSentence(days: readonly string[]): string {
+  const list = normalizeDays(days);
+  return isAnyDay(list) ? ANY_DAY_SENTENCE : `I'd prefer an appointment on a ${joinWithOr(list)}.`;
+}
+
+/**
+ * Preferred days stated in a user message: the last preference sentence, or
+ * every day for "Any day works for me." / an intake prompt without one.
+ * Null when the message says nothing about days.
+ */
+export function parsePreferredDays(text: string): Day[] | null {
+  const matches = [...text.matchAll(PREFER_RE)];
+  const last = matches[matches.length - 1];
+  if (last) {
+    const days = normalizeDays(last[1].split(/,|\bor\b|\band\b/i));
+    return days.length ? days : null;
+  }
+  if (text.includes(ANY_DAY_SENTENCE) || text.startsWith(INTAKE_PREFIX)) return [...DAYS];
+  return null;
 }
 
 /** ["Monday"] -> "Monday"; ["Monday", "Wednesday", "Friday"] -> "Monday, Wednesday or Friday". */
